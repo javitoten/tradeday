@@ -2460,6 +2460,126 @@ html.td-scroll-lock,html.td-scroll-lock body,html.td-scroll-lock .main-content,h
    el navegador no debe mostrar el cursor de texto (I-beam) al pasar por encima, solo la manita.
    Se excluyen los campos donde SÍ se puede escribir (input, textarea, select). */
 [onclick]:not(input):not(textarea):not(select){cursor:pointer;-webkit-user-select:none;user-select:none}
+/* ══ Certificados de fondeo + Resumen mensual (1-dic-2026) ══ */
+.cert-stats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.cert-stat{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--text2)}
+.cert-stat b{color:var(--text);font-weight:700}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cert-item{position:relative;background:var(--bg3);border:1px solid var(--border2);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.cert-item:hover{transform:translateY(-2px);border-color:var(--border3)}
+.cert-img{aspect-ratio:4/3;background:var(--bg4);cursor:zoom-in;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:28px}
+.cert-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cert-meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.cert-kind{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);border-radius:999px;padding:3px 8px}
+.cert-firm{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cert-sub{font-size:12px;color:var(--text2)}
+.cert-sub .pos{color:var(--green);font-weight:700}
+.cert-del{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:none;background:#000a;color:#fff;cursor:pointer;opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center}
+.cert-item:hover .cert-del,.cert-del:focus{opacity:1}
+@media (hover:none){.cert-del{opacity:.85}}
+.cert-empty{display:flex;align-items:center;gap:14px;padding:18px;border:1px dashed var(--border3);border-radius:14px;color:var(--text2);font-size:13px;line-height:1.5}
+.cert-empty i{font-size:30px;color:var(--amber)}
+.cert-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:1.5px dashed var(--border3);border-radius:14px;background:var(--bg3);cursor:pointer;color:var(--text2);font-size:13px;overflow:hidden;position:relative}
+.cert-drop:hover{border-color:var(--green)}
+.cert-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.cert-drop i{font-size:26px;color:var(--green)}
+.cert-kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cert-kinds button{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.cert-kinds button i{font-size:17px;color:var(--k)}
+.cert-kinds button.on{border-color:var(--k);color:var(--text);background:color-mix(in srgb,var(--k) 12%,var(--bg3))}
+.cert-chk{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--text2);cursor:pointer;line-height:1.45}
+.cert-chk input{margin-top:2px;accent-color:var(--green)}
+.rc-open-btn{display:inline-flex;align-items:center;gap:7px}
+.rc-pick{display:flex;flex-direction:column;gap:6px}
+.rc-pick button{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
+.rc-pick button:hover{border-color:var(--green)}
+.rc-pick button span{font-size:12px;color:var(--text3);font-weight:500}
+
+.rc-ov{position:fixed;inset:0;z-index:9000;background:#000000e6;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .3s}
+.rc-ov.in{opacity:1}
+.rc-ph{position:relative;width:min(430px,100%);height:min(780px,calc(100dvh - 36px));background:#07080B;border:1px solid #ffffff14;border-radius:26px;overflow:hidden;color:#F0F2F5;user-select:none;-webkit-user-select:none;transform:scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.rc-ov.in .rc-ph{transform:none}
+@media (max-width:520px){.rc-ov{padding:0}.rc-ph{width:100%;height:100dvh;border-radius:0;border:none}}
+.rc-bg{position:absolute;inset:0;pointer-events:none;transition:background .6s}
+.rc-bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:4}
+.rc-bars span{flex:1;height:3px;border-radius:2px;background:#ffffff2a;overflow:hidden}
+.rc-bars i{display:block;height:100%;width:0;background:#fff}
+.rc-top{position:absolute;top:24px;left:14px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:4}
+.rc-brand{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#C9CED6}
+.rc-brand .logo-mark{width:24px;height:24px;border-radius:7px}
+.rc-top-r{display:flex;gap:6px;align-items:center}
+.rc-skip{background:#ffffff1a;border:none;color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.rc-skip:hover{background:#ffffff2e}
+.rc-x{width:30px;height:30px;border-radius:50%;border:none;background:#ffffff1a;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rc-slides{position:absolute;inset:0;z-index:2}
+.rc-sl{position:absolute;inset:0;padding:78px 24px 34px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.rc-sl.on{opacity:1;visibility:visible}
+.rc-sl .rc-a{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rc-sl.on .rc-a{opacity:1;transform:none}
+.rc-sl.on .rc-a.d1{transition-delay:.12s}.rc-sl.on .rc-a.d2{transition-delay:.26s}.rc-sl.on .rc-a.d3{transition-delay:.4s}.rc-sl.on .rc-a.d4{transition-delay:.55s}.rc-sl.on .rc-a.d5{transition-delay:.7s}
+.rc-k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9BA3AF}
+.rc-h{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:10px 0 8px}
+.rc-big{font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:12px 0 8px;font-variant-numeric:tabular-nums}
+.rc-p{font-size:15px;color:#B4BAC4;line-height:1.5}
+.rc-g{color:#22C55E}.rc-r{color:#EF4444}.rc-v{color:#A78BFA}.rc-am{color:#F59E0B}.rc-b{color:#60A5FA}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rc-c{background:#ffffff0c;border:1px solid #ffffff0f;border-radius:16px;padding:13px 14px;min-width:0}
+.rc-c small{display:block;font-size:11.5px;color:#9BA3AF;font-weight:600}
+.rc-c b{display:block;font-size:22px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.rc-c em{display:block;font-style:normal;font-size:11.5px;color:#7C838F;margin-top:2px}
+.rc-spark{width:100%;height:120px;margin-top:16px;overflow:visible}
+.rc-spark path.ln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.rc-sl.on .rc-spark path.ln{transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .3s;stroke-dashoffset:0}
+.rc-spark path.ar{opacity:0;transition:opacity .8s 1.2s}
+.rc-sl.on .rc-spark path.ar{opacity:1}
+.rc-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.rc-cal .wd{font-size:10px;color:#7C838F;text-align:center;font-weight:700}
+.rc-cal .d{aspect-ratio:1;border-radius:7px;background:#ffffff08;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#ffffff70;transform:scale(.4);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .35s}
+.rc-sl.on .rc-cal .d{transform:none;opacity:1}
+.rc-cal .d.e{background:none}
+.rc-cal .d.w{background:#22C55E;color:#052C14;font-weight:700}
+.rc-cal .d.l{background:#EF4444;color:#2C0505;font-weight:700}
+.rc-cal .d.z{background:#9BA3AF55;color:#fff}
+.rc-cal .d.j{box-shadow:inset 0 0 0 1.5px #A78BFA}
+.rc-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#9BA3AF;margin-top:10px}
+.rc-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rc-meter{height:12px;border-radius:999px;background:#ffffff12;overflow:hidden;margin-top:12px}
+.rc-meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8B5CF6,#A78BFA);transition:width 1.3s cubic-bezier(.4,0,.2,1) .35s}
+.rc-pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff10;border:1px solid #ffffff12;border-radius:999px;padding:6px 11px;font-size:12.5px;margin:4px 5px 0 0;color:#D7DBE0}
+.rc-pill b{color:#fff}
+.rc-shot{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#ffffff0a;border:1px solid #ffffff14;margin-top:14px;display:flex;align-items:center;justify-content:center;color:#ffffff40;font-size:34px}
+.rc-shot img{width:100%;height:100%;object-fit:cover}
+.rc-certs{display:flex;gap:8px;margin-top:18px;justify-content:center}
+.rc-certs div{flex:0 0 var(--w);aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#ffffff0c;border:1px solid #F59E0B55;transform:rotate(var(--r));box-shadow:0 10px 30px #0008}
+.rc-certs img{width:100%;height:100%;object-fit:cover}
+.rc-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.rc-conf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;opacity:0}
+.rc-sl.on .rc-conf i{animation:rcConf 2.8s cubic-bezier(.3,.6,.4,1) forwards;animation-delay:var(--dl)}
+@keyframes rcConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),110vh) rotate(var(--rt))}}
+.rc-ins{position:relative;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.rc-ins .rc-c{padding:14px 15px}
+.rc-ins .rc-c div{font-size:15px;line-height:1.45;margin-top:5px;color:#E3E6EA}
+.rc-lock{position:absolute;inset:-6px;border-radius:18px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);background:#07080Baa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.rc-lock i{font-size:28px;color:#F59E0B}
+.rc-lock p{font-size:14px;color:#D7DBE0;max-width:260px;line-height:1.45;margin:0}
+.rc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;background:#ffffff16;color:#fff}
+.rc-btn:hover{background:#ffffff24}
+.rc-btn.pri{background:#22C55E;color:#052C14}
+.rc-btn.pri:hover{background:#2fd56a}
+.rc-btn.gold{background:#F59E0B;color:#1A1000}
+.rc-goals{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.rc-goals button{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid #ffffff14;background:#ffffff0a;color:#E3E6EA;font-size:13.5px;font-weight:600;cursor:pointer}
+.rc-goals button i{font-size:17px;color:#9BA3AF}
+.rc-goals button.on{border-color:#22C55E;background:#22C55E1a;color:#fff}
+.rc-goals button.on i{color:#22C55E}
+.rc-acts{display:flex;gap:8px;margin-top:16px}
+.rc-acts .rc-btn{flex:1}
+.rc-mini{font-size:12px;color:#7C838F;margin-top:10px;display:flex;align-items:center;gap:7px}
+.rc-mini input{accent-color:#22C55E}
+.rc-goalres{display:flex;align-items:center;gap:14px;margin-top:16px;background:#ffffff0c;border-radius:16px;padding:16px}
+.rc-goalres i{font-size:40px}
+.rc-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;color:#ffffff55;z-index:3;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.rc-sl,.rc-sl .rc-a,.rc-cal .d,.rc-meter i,.rc-spark path{transition:none!important}.rc-sl.on .rc-conf i{animation:none}}
 </style>
 </head>
 <body>
@@ -3682,6 +3802,7 @@ function initLandingFX(){
       <div id="view-metrics" style="display:none;flex-direction:column;gap:18px">
         <div class="welcome-bar">
           <div><div class="section-title" style="font-size:17px">Métricas</div><div class="section-sub">Estadísticas completas de tu trading — <span id="metrics-account-sub" data-no-i18n>—</span></div></div>
+          <button class="btn btn-ghost rc-open-btn" id="rc-open-btn" onclick="openRecapPicker()"><i class="ti ti-sparkles" style="color:var(--green)"></i>Resumen mensual</button>
         </div>
 
         <div class="card mx-section-block" id="mx-strat-card" data-no-i18n></div>
@@ -4012,6 +4133,8 @@ function initLandingFX(){
         </div>
 
         <div class="bal-hint" id="bal-fondeo-hint" style="display:none" data-no-i18n></div>
+
+        <div class="card mx-section-block" id="cert-card" data-no-i18n></div>
 
         <div class="card mx-section-block">
           <div class="mx-card-head">
@@ -6022,6 +6145,7 @@ async function renderBalancePage(){
       renderBalanceEvents();
     }
   }
+  renderCertificates();
 }
 
 // Convierte un string numérico "sucio" (de datos antiguos, con formatos
@@ -7429,7 +7553,7 @@ function applyBtLaunchUI(){
   if(!BT_LAUNCH)return;
   const el=document.getElementById('si-backtest');if(!el)return;
   const soon=el.querySelector('.nav-soon');if(soon)soon.remove();
-  if(!el.querySelector('.nav-new')){const tag=document.createElement('span');tag.className='nav-new';tag.textContent=window.t('Nuevo');el.appendChild(tag);}
+  // 1-dic-2026: quitada la etiqueta «Nuevo» del backtesting en la barra lateral (decisión de Javier)
 }
 if(document.readyState!=='loading')applyBtLaunchUI();else document.addEventListener('DOMContentLoaded',applyBtLaunchUI);
 // Enlace desde backtesting.html para quien no es Premium (?upgrade=backtesting): al entrar se abre el paywall
@@ -7489,6 +7613,7 @@ function renderAll(){
   initDisciplineScore();
   maybeShowBtSurvey();
   maybeOpenBtUpgrade();
+  maybeShowRecap();
 }
 
 function updateDashboardAccountInfo(){
@@ -14470,6 +14595,8 @@ document.addEventListener('visibilitychange',()=>{
    Los datos que escribe el trader NUNCA se traducen. */
 
 var I18N_EN = {
+  /* 1-dic-2026: resumen mensual */
+  'Resumen mensual':'Monthly recap',
   /* 22-nov-2026: revisión de idioma */
   'Aún no hay actividad registrada esta semana. El Disciplina Score se calculará en cuanto registres trades o journal.':'No activity logged this week yet. Your Discipline Score will be calculated as soon as you log trades or journal entries.',
   'Semana irregular. Hubo aspectos correctos, pero también desviaciones notables respecto a tu plan o tu rutina.':'Uneven week. Some things went well, but there were also notable deviations from your plan or routine.',
@@ -16274,6 +16401,581 @@ function cycleLang(){ setLang(lang==='en' ? 'es' : 'en'); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
 })();
+</script>
+<script>
+/* ══ CERTIFICADOS DE FONDEO + RESUMEN MENSUAL (1-dic-2026) ══
+   Certificados: tabla public.certificates (RLS por dueño), fotos en trade-images (<uid>/…).
+   Resumen: al entrar en el dashboard a partir del día 1 se muestra UNA vez el resumen del mes anterior
+   (profiles.recap_seen = 'AAAA-MM'), tipo historias, con «Saltar». Objetivo del mes siguiente en
+   profiles.month_goals {'AAAA-MM': id}. Forzar para probar: ?recap=AAAA-MM. Reabrir: Métricas → «Resumen mensual». */
+const CERT_KINDS={
+  payout:{es:'Payout',en:'Payout',i:'ti-cash-banknote',c:'#22C55E'},
+  passed:{es:'Reto aprobado',en:'Challenge passed',i:'ti-trophy',c:'#F59E0B'},
+  funded:{es:'Cuenta fondeada',en:'Funded account',i:'ti-rosette-discount-check',c:'#8B5CF6'},
+  other:{es:'Otro certificado',en:'Other certificate',i:'ti-certificate',c:'#3B82F6'}
+};
+const CERT_FIRMS=['FTMO','The5ers','FundingPips','FundedNext','Topstep','Apex Trader Funding','MyFundedFutures','Alpha Capital','E8 Markets','Take Profit Trader','Lucid Trading','Tradeify','Blue Guardian','Funded Trading Plus'];
+let allCertificates=[],_certUid=null,_certDraft={kind:'payout',file:null,url:null};
+const certKindLabel=k=>{const d=CERT_KINDS[k]||CERT_KINDS.other;return tdL(d.es,d.en);};
+async function loadCertificates(force){
+  if(!currentUser)return[];
+  if(_certUid===currentUser.id&&!force)return allCertificates;
+  const{data,error}=await sb.from('certificates').select('*').eq('user_id',currentUser.id).order('date',{ascending:false}).limit(500);
+  if(!error){allCertificates=data||[];_certUid=currentUser.id;}
+  return allCertificates;
+}
+function certDateLabel(k){try{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(lang==='en'?'en-GB':'es-ES',{day:'numeric',month:'short',year:'numeric'});}catch(_){return k;}}
+async function renderCertificates(){
+  const box=document.getElementById('cert-card');if(!box||!currentUser)return;
+  await loadCertificates();
+  const list=allCertificates;
+  const payouts=list.filter(c=>c.kind==='payout'),tot=payouts.reduce((a,c)=>a+(+c.amount||0),0);
+  const passed=list.filter(c=>c.kind==='passed'||c.kind==='funded').length;
+  const accName=id=>{const a=allAccounts.find(x=>x.id===id);return a?a.name:'';};
+  let body;
+  if(!list.length){
+    body=`<div class="cert-empty"><i class="ti ti-trophy"></i><div><b style="color:var(--text)">${tdL('Guarda aquí tus logros','Keep your wins here')}</b><br>${tdL('Sube la foto de tus certificados de payout y de retos aprobados. Te los recordaremos en tu resumen mensual.','Upload your payout and passed-challenge certificates. We\'ll celebrate them in your monthly recap.')}</div></div>`;
+  }else{
+    body=`<div class="cert-stats">
+      <span class="cert-stat"><i class="ti ti-certificate" style="color:var(--blue)"></i><b>${list.length}</b> ${tdL(list.length===1?'certificado':'certificados',list.length===1?'certificate':'certificates')}</span>
+      ${payouts.length?`<span class="cert-stat"><i class="ti ti-cash-banknote" style="color:var(--green)"></i><b>${payouts.length}</b> ${tdL('payouts','payouts')}${tot>0?` · <b style="color:var(--green)">${fmtMoney(tot)}</b>`:''}</span>`:''}
+      ${passed?`<span class="cert-stat"><i class="ti ti-trophy" style="color:var(--amber)"></i><b>${passed}</b> ${tdL(passed===1?'reto aprobado / fondeada':'retos aprobados / fondeadas',passed===1?'challenge passed / funded':'challenges passed / funded')}</span>`:''}
+    </div><div class="cert-grid">${list.map(c=>{const k=CERT_KINDS[c.kind]||CERT_KINDS.other;const an=accName(c.account_id);
+      return `<div class="cert-item">
+        <div class="cert-img" ${c.image_url?`onclick="openImageLightbox(${esc(JSON.stringify(c.image_url))})"`:''}>${c.image_url?`<img data-tsrc="${esc(c.image_url)}" data-tthumb src="${TRADE_IMG_PLACEHOLDER}" alt="" loading="lazy">`:'<i class="ti ti-photo-off"></i>'}</div>
+        <div class="cert-meta"><span class="cert-kind" style="--k:${k.c}"><i class="ti ${k.i}"></i>${esc(certKindLabel(c.kind))}</span>
+          <div class="cert-firm">${esc(c.firm||an||tdL('Sin empresa','No firm'))}</div>
+          <div class="cert-sub">${c.amount>0?`<span class="pos">+${fmtMoney(+c.amount).replace(/^\+/,'')}</span> · `:''}${esc(certDateLabel(c.date))}${an&&c.firm?` · ${esc(an)}`:''}</div>
+        </div>
+        <button class="cert-del" title="${tdL('Eliminar','Delete')}" onclick="deleteCertificate('${c.id}')"><i class="ti ti-trash"></i></button>
+      </div>`;}).join('')}</div>`;
+  }
+  box.innerHTML=`<div class="mx-card-head"><div><div class="mx-card-title"><i class="ti ti-certificate"></i>${tdL('Tus certificados','Your certificates')}</div><div class="mx-card-sub">${tdL('Payouts, retos aprobados y cuentas fondeadas de tus empresas de fondeo','Payouts, passed challenges and funded accounts from your prop firms')}</div></div><button class="btn btn-primary" onclick="openCertificateForm()"><i class="ti ti-upload"></i>${tdL('Subir certificado','Upload certificate')}</button></div>${body}`;
+  hydrateTradeImages(box);
+}
+function ensureCertModal(){
+  let m=document.getElementById('modal-cert');if(m)return m;
+  m=document.createElement('div');m.className='modal-overlay';m.id='modal-cert';m.style.display='none';m.setAttribute('data-no-i18n','');
+  m.onclick=e=>{if(e.target===m)closeModal('modal-cert');};
+  document.body.appendChild(m);return m;
+}
+function openCertificateForm(){
+  if(!currentUser)return;
+  const m=ensureCertModal();
+  if(_certDraft.url&&_certDraft.url.startsWith('blob:'))try{URL.revokeObjectURL(_certDraft.url);}catch(_){}
+  _certDraft={kind:'payout',file:null,url:null};
+  const accOpts=`<option value="">${tdL('Sin cuenta concreta','No specific account')}</option>`+allAccounts.filter(a=>a.type!=='real'&&a.type!=='demo').concat(allAccounts.filter(a=>a.type==='real'||a.type==='demo')).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  m.innerHTML=`<div class="modal" style="max-width:480px">
+    <div class="modal-header"><div class="modal-title"><i class="ti ti-certificate" style="color:var(--amber)"></i> ${tdL('Subir certificado','Upload certificate')}</div><button class="modal-close" onclick="closeModal('modal-cert')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body">
+      <label class="cert-drop" id="cert-drop"><input type="file" accept="image/*" id="cert-file" style="display:none" onchange="certPickFile(this.files&&this.files[0])"><i class="ti ti-photo-up"></i><b style="color:var(--text)">${tdL('Elige la foto del certificado','Choose the certificate image')}</b><span style="font-size:12px;color:var(--text3)">${tdL('PNG, JPG o WebP · también puedes arrastrarla aquí','PNG, JPG or WebP · you can also drop it here')}</span></label>
+      <div class="form-group" style="margin-top:14px"><label class="form-label">${tdL('Tipo','Type')}</label><div class="cert-kinds" id="cert-kinds">${Object.keys(CERT_KINDS).map(k=>`<button type="button" data-k="${k}" style="--k:${CERT_KINDS[k].c}" class="${k==='payout'?'on':''}" onclick="certSetKind('${k}')"><i class="ti ${CERT_KINDS[k].i}"></i>${esc(certKindLabel(k))}</button>`).join('')}</div></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">${tdL('Empresa de fondeo','Prop firm')}</label><input class="form-input" id="cert-firm" list="cert-firms" maxlength="60" placeholder="FTMO"><datalist id="cert-firms">${CERT_FIRMS.map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>
+        <div class="form-group"><label class="form-label">${tdL('Fecha','Date')}</label><input class="form-input" type="date" id="cert-date" value="${dateToKey(new Date())}" max="${dateToKey(new Date())}"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" id="cert-amount-g"><label class="form-label">${tdL('Importe cobrado ($)','Amount received ($)')}</label><input class="form-input" type="number" id="cert-amount" min="0" max="10000000" step="0.01" placeholder="1500" oninput="certSyncBal()"></div>
+        <div class="form-group"><label class="form-label">${tdL('Cuenta','Account')} <span style="color:var(--text3);font-weight:400;text-transform:none">· ${tdL('opcional','optional')}</span></label><select class="form-select" id="cert-account" onchange="certSyncBal()">${accOpts}</select></div>
+      </div>
+      <label class="cert-chk" id="cert-bal-row" style="display:none"><input type="checkbox" id="cert-addbal"><span>${tdL('Añadir también este payout a Balance (para tu ROI de fondeo). Déjalo sin marcar si ya lo registraste.','Also add this payout to Balance (for your funding ROI). Leave it unticked if you already logged it.')}</span></label>
+      <div class="form-group" style="margin-top:10px"><label class="form-label">${tdL('Nota','Note')} <span style="color:var(--text3);font-weight:400;text-transform:none">· ${tdL('opcional','optional')}</span></label><input class="form-input" id="cert-notes" maxlength="300" placeholder="${tdL('Mi primer payout','My first payout')}"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-cert')">${tdL('Cancelar','Cancel')}</button><button class="btn btn-primary" id="cert-save" onclick="saveCertificate()"><i class="ti ti-device-floppy"></i>${tdL('Guardar certificado','Save certificate')}</button></div>
+  </div>`;
+  const drop=m.querySelector('#cert-drop');
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.borderColor='var(--green)';});
+  drop.addEventListener('dragleave',()=>{drop.style.borderColor='';});
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.style.borderColor='';const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)certPickFile(f);});
+  openModal('modal-cert');
+}
+function certPickFile(f){
+  if(!f)return;
+  if(!/^image\//.test(f.type)){toast(tdL('Elige una imagen (PNG, JPG o WebP)','Choose an image (PNG, JPG or WebP)'));return;}
+  if(f.size>15*1024*1024){toast(tdL('La imagen pesa demasiado (máx. 15 MB)','Image too large (max 15 MB)'));return;}
+  if(_certDraft.url)try{URL.revokeObjectURL(_certDraft.url);}catch(_){}
+  _certDraft.file=f;_certDraft.url=URL.createObjectURL(f);
+  const drop=document.getElementById('cert-drop');
+  if(drop){let im=drop.querySelector('img');if(!im){im=document.createElement('img');drop.appendChild(im);}im.src=_certDraft.url;}
+}
+function certSetKind(k){
+  _certDraft.kind=k;
+  document.querySelectorAll('#cert-kinds button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const g=document.getElementById('cert-amount-g');if(g)g.style.opacity=k==='payout'?'1':'.55';
+  certSyncBal();
+}
+function certSyncBal(){
+  const row=document.getElementById('cert-bal-row');if(!row)return;
+  const amt=parseFloat((document.getElementById('cert-amount')||{}).value);
+  const acc=(document.getElementById('cert-account')||{}).value;
+  row.style.display=_certDraft.kind==='payout'&&acc&&amt>0?'flex':'none';
+}
+async function saveCertificate(){
+  if(!currentUser)return;
+  if(!_certDraft.file){toast(tdL('Añade la foto del certificado','Add the certificate image'));return;}
+  const btn=document.getElementById('cert-save');
+  const firm=(document.getElementById('cert-firm').value||'').trim().slice(0,60)||null;
+  const date=document.getElementById('cert-date').value||dateToKey(new Date());
+  let amount=parseFloat(document.getElementById('cert-amount').value);
+  if(!(amount>0)||amount>=1e7)amount=null;
+  const account_id=document.getElementById('cert-account').value||null;
+  const notes=(document.getElementById('cert-notes').value||'').trim().slice(0,300)||null;
+  const addBal=!!(document.getElementById('cert-addbal')||{}).checked&&_certDraft.kind==='payout'&&account_id&&amount;
+  if(btn){btn.disabled=true;btn.innerHTML='<i class="ti ti-loader-2"></i>'+tdL('Subiendo…','Uploading…');}
+  try{
+    const url=await uploadTradeImageFile(_certDraft.file);
+    if(!url)throw new Error('upload');
+    const{error}=await sb.from('certificates').insert({user_id:currentUser.id,kind:_certDraft.kind,firm,amount,date,account_id,notes,image_url:url});
+    if(error){try{const p=tradeImageStoragePath(url);if(p)sb.storage.from('trade-images').remove(withThumbPaths([p]));}catch(_){}throw error;}
+    if(addBal){const{error:e2}=await sb.from('balance_events').insert({user_id:currentUser.id,account_id,type:'payout',date,amount,notes:tdL('Certificado de payout','Payout certificate')+(firm?' · '+firm:'')});if(e2)console.error(e2);}
+    try{if(window.posthog)posthog.capture('certificate_uploaded',{kind:_certDraft.kind,with_balance:!!addBal});}catch(_){}
+    closeModal('modal-cert');
+    await loadCertificates(true);
+    if(currentView==='balance')renderBalancePage();else renderCertificates();
+    toast(_certDraft.kind==='other'?tdL('Certificado guardado','Certificate saved'):tdL('¡Enhorabuena! Certificado guardado 🏆','Congratulations! Certificate saved 🏆'));
+  }catch(e){
+    console.error('[certificate]',e);
+    toast(tdL('No se pudo guardar el certificado. Inténtalo de nuevo.','Couldn\'t save the certificate. Try again.'));
+  }finally{if(btn){btn.disabled=false;btn.innerHTML='<i class="ti ti-device-floppy"></i>'+tdL('Guardar certificado','Save certificate');}}
+}
+async function deleteCertificate(id){
+  const c=allCertificates.find(x=>x.id===id);if(!c)return;
+  if(!confirm(tdL('¿Eliminar este certificado? Se borrará también la foto.','Delete this certificate? The image will be deleted too.')))return;
+  const{error}=await sb.from('certificates').delete().eq('id',id);
+  if(error){toast(tdL('No se pudo eliminar','Couldn\'t delete'));return;}
+  try{const p=c.image_url&&tradeImageStoragePath(c.image_url);if(p)await sb.storage.from('trade-images').remove(withThumbPaths([p]));}catch(_){}
+  allCertificates=allCertificates.filter(x=>x.id!==id);
+  renderCertificates();
+}
+
+/* ─────────────── RESUMEN MENSUAL ─────────────── */
+const RC={d:null,i:0,n:0,t0:0,el:0,dur:7000,raf:0,paused:false,goal:null,share$:false};
+const rcMonthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const rcShiftKey=(k,n)=>{const[y,m]=k.split('-').map(Number);return rcMonthKey(new Date(y,m-1+n,1));};
+const rcPrevMonthKey=()=>rcShiftKey(rcMonthKey(new Date()),-1);
+function rcMonthName(k,cap){const[y,m]=k.split('-').map(Number);let s=new Date(y,m-1,15).toLocaleDateString(lang==='en'?'en-GB':'es-ES',{month:'long'});return cap?s[0].toUpperCase()+s.slice(1):s;}
+async function rcFetch(table,col,from,to,sel){
+  const out=[];
+  for(let o=0;o<30000;o+=1000){
+    const{data,error}=await sb.from(table).select(sel||'*').eq('user_id',currentUser.id).gte(col,from).lt(col,to).range(o,o+999);
+    if(error)throw error;
+    out.push(...(data||[]));
+    if(!data||data.length<1000)break;
+  }
+  return out;
+}
+const rcNum=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;};
+const RC_WD_ES=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],RC_WD_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const rcWd=i=>lang==='en'?RC_WD_EN[i]:RC_WD_ES[i];
+const RC_SESS_EN={'Londres':'London','New York':'New York','NY':'New York','Asia':'Asia'};
+const rcSess=s=>lang==='en'?(RC_SESS_EN[s]||s):(s==='NY'?'New York':s);
+const RC_EMO_EN={'Tranquilo':'Calm','Impaciente':'Impatient','Frustrado':'Frustrated','Con miedo':'Fearful','Eufórico':'Euphoric'};
+const rcEmo=e=>lang==='en'?(RC_EMO_EN[e]||e):e;
+const RC_GOALS={
+  max2:{i:'ti-hand-stop',es:'Máximo 2 operaciones al día',en:'Max 2 trades a day'},
+  plan90:{i:'ti-checklist',es:'Seguir el plan en el 90 % de mis operaciones',en:'Follow my plan on 90% of my trades'},
+  journal:{i:'ti-notebook',es:'Escribir el diario cada día que opere',en:'Journal every day I trade'},
+  risk1:{i:'ti-shield-check',es:'Arriesgar como máximo un 1 % por operación',en:'Risk at most 1% per trade'},
+  green:{i:'ti-trending-up',es:'Cerrar el mes en positivo',en:'Finish the month in profit'}
+};
+function rcEvalGoal(id,d){
+  if(!d.n&&id!=='journal')return null;
+  if(id==='max2')return{ok:d.maxPerDay<=2,txt:tdL(`Tu día con más operaciones: ${d.maxPerDay}`,`Your busiest day: ${d.maxPerDay} trades`)};
+  if(id==='plan90'){if(!d.planN)return null;return{ok:d.planPct>=90,txt:tdL(`Seguiste el plan en el ${Math.round(d.planPct)} %`,`You followed your plan on ${Math.round(d.planPct)}%`)};}
+  if(id==='journal'){if(!d.tradeDays)return null;const p=d.journalOnTradeDays/d.tradeDays*100;return{ok:p>=90,txt:tdL(`Diario en ${d.journalOnTradeDays} de ${d.tradeDays} días operados`,`Journal on ${d.journalOnTradeDays} of ${d.tradeDays} trading days`)};}
+  if(id==='risk1'){if(!d.riskN)return null;return{ok:d.riskMax<=1.0001,txt:tdL(`Tu riesgo máximo: ${String(+d.riskMax.toFixed(2)).replace('.',',')} %`,`Your max risk: ${+d.riskMax.toFixed(2)}%`)};}
+  if(id==='green')return{ok:d.pnl>0,txt:tdL(`Resultado del mes: ${fmtMoneySigned(d.pnl)}`,`Month result: ${fmtMoneySigned(d.pnl)}`)};
+  return null;
+}
+async function rcCompute(key){
+  const start=key+'-01',end=rcShiftKey(key,1)+'-01',pStart=rcShiftKey(key,-1)+'-01';
+  const safe=p=>p.catch(e=>{console.warn('[recap]',e);return[];});
+  const[trades,before,journals,rlogs,bal,certs,bt]=await Promise.all([
+    rcFetch('trades','date',start,end),
+    safe(rcFetch('trades','date','1900-01-01',start,'account_id,amount,date')),
+    safe(rcFetch('journals','date',start,end,'id,date,images')),
+    safe(rcFetch('routine_logs','date',start,end,'date,completed')),
+    safe(rcFetch('balance_events','date',start,end)),
+    safe(rcFetch('certificates','date',start,end)),
+    safe(rcFetch('bt_trades','created_at',start,end,'id,status'))
+  ]);
+  try{fixLegacyLangRows(trades,'trades');}catch(_){}
+  const d={key,start,end,n:trades.length,trades};
+  const amt=t=>rcNum(t.amount);
+  d.pnl=trades.reduce((a,t)=>a+amt(t),0);
+  d.wins=trades.filter(t=>t.result==='win').length;d.losses=trades.filter(t=>t.result==='loss').length;d.be=trades.filter(t=>t.result==='be').length;
+  d.wr=d.wins+d.losses?d.wins/(d.wins+d.losses)*100:null;
+  const gw=trades.reduce((a,t)=>a+Math.max(0,amt(t)),0),gl=-trades.reduce((a,t)=>a+Math.min(0,amt(t)),0);
+  d.pf=gl>0?gw/gl:(gw>0?Infinity:null);
+  const Rs=trades.filter(t=>+t.risk_pct>0&&t.amount_pct).map(t=>rcNum(t.amount_pct)/(+t.risk_pct));
+  d.avgR=Rs.length?Rs.reduce((a,b)=>a+b,0)/Rs.length:null;
+  // capital al empezar el mes (cuentas con operaciones) → %
+  const bef={},prevAcc={};before.forEach(t=>{bef[t.account_id]=(bef[t.account_id]||0)+rcNum(t.amount);if(t.date>=pStart)prevAcc[t.account_id]=(prevAcc[t.account_id]||0)+rcNum(t.amount);});
+  const capOf=id=>{const a=allAccounts.find(x=>x.id===id);return a?(+a.capital||0):0;};
+  const accs=[...new Set(trades.map(t=>t.account_id))];
+  const base=accs.reduce((a,id)=>a+capOf(id)+(bef[id]||0),0);
+  d.pct=base>0?d.pnl/base*100:null;
+  const pAccs=Object.keys(prevAcc);d.prevPnl=pAccs.reduce((a,id)=>a+prevAcc[id],0);d.prevN=before.filter(t=>t.date>=pStart).length;
+  const pBase=pAccs.reduce((a,id)=>a+capOf(id)+(bef[id]||0)-prevAcc[id],0);
+  d.prevPct=pBase>0&&d.prevN?d.prevPnl/pBase*100:null;
+  // por día
+  const byDay={};trades.forEach(t=>{const k=t.date;(byDay[k]=byDay[k]||{pnl:0,n:0}).pnl+=amt(t);byDay[k].n++;});
+  d.byDay=byDay;const days=Object.keys(byDay).sort();
+  d.tradeDays=days.length;d.greenDays=days.filter(k=>byDay[k].pnl>0).length;d.redDays=days.filter(k=>byDay[k].pnl<0).length;
+  d.bestDay=days.reduce((b,k)=>!b||byDay[k].pnl>byDay[b].pnl?k:b,null);d.worstDay=days.reduce((b,k)=>!b||byDay[k].pnl<byDay[b].pnl?k:b,null);
+  d.maxPerDay=days.reduce((m,k)=>Math.max(m,byDay[k].n),0);
+  let cum=0;d.curve=[0];days.forEach(k=>{cum+=byDay[k].pnl;d.curve.push(cum);});
+  const grp=f=>{const g={};trades.forEach(t=>{const k=f(t);if(k==null||k==='')return;(g[k]=g[k]||{pnl:0,n:0,w:0,l:0}).pnl+=amt(t);g[k].n++;if(t.result==='win')g[k].w++;if(t.result==='loss')g[k].l++;});return g;};
+  const best=(g,min)=>{let b=null;Object.keys(g).forEach(k=>{if(g[k].n>=(min||1)&&g[k].pnl>0&&(!b||g[k].pnl>g[b].pnl))b=k;});return b;};
+  d.bySess=grp(t=>t.session==='NY'?'New York':t.session);d.byPair=grp(t=>t.pair);d.byWd=grp(t=>{const[y,m,dd]=t.date.split('-').map(Number);return new Date(y,m-1,dd).getDay();});
+  d.bestSess=best(d.bySess,2);d.bestPair=best(d.byPair,2);d.bestWd=best(d.byWd,2);
+  // disciplina
+  const pl=trades.filter(t=>t.followed_plan);d.planN=pl.length;
+  const full=pl.filter(t=>/^S[ií]/.test(t.followed_plan));d.planPct=pl.length?full.length/pl.length*100:null;
+  const notFull=pl.filter(t=>!/^S[ií]/.test(t.followed_plan));
+  const avg=a=>a.length?a.reduce((s,t)=>s+amt(t),0)/a.length:null;
+  d.avgPlan=avg(full);d.avgNoPlan=avg(notFull);d.planFullN=full.length;d.planNoN=notFull.length;
+  const emo={};trades.forEach(t=>(t.emotions||[]).forEach(e=>{emo[e]=(emo[e]||0)+1;}));
+  d.emotions=Object.entries(emo).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const rk=trades.filter(t=>+t.risk_pct>0);d.riskN=rk.length;d.riskMax=rk.reduce((m,t)=>Math.max(m,+t.risk_pct),0);
+  // mejor trade
+  const wt=trades.filter(t=>amt(t)>0).sort((a,b)=>amt(b)-amt(a));
+  d.bestTrade=wt[0]||null;
+  if(d.bestTrade){const withImg=wt.slice(0,5).find(t=>tradeAllImageUrls(t).length);if(withImg&&amt(withImg)>=amt(d.bestTrade)*0.6)d.bestTrade=withImg;}
+  // constancia
+  const jDays=new Set(journals.map(j=>j.date));
+  const rDays=new Set(rlogs.filter(r=>r.completed&&Object.values(r.completed).some(Boolean)).map(r=>r.date));
+  d.activeDays=new Set([...days,...jDays,...rDays]).size;d.journals=journals.length;d.routineDays=rDays.size;d.jDays=jDays;
+  d.journalOnTradeDays=days.filter(k=>jDays.has(k)).length;
+  d.shots=trades.reduce((a,t)=>a+tradeAllImageUrls(t).length,0)+journals.reduce((a,j)=>a+(Array.isArray(j.images)?j.images.length:0),0);
+  d.btTrades=bt.filter(t=>t.status==='closed').length;
+  // fondeo
+  const pays=bal.filter(e=>e.type==='payout');d.payouts=pays.reduce((a,e)=>a+(+e.amount||0),0);d.payoutN=pays.length;
+  d.certs=certs;const cp=certs.filter(c=>c.kind==='payout');
+  if(!d.payoutN&&cp.length){d.payoutN=cp.length;d.payouts=cp.reduce((a,c)=>a+(+c.amount||0),0);}
+  d.passedN=certs.filter(c=>c.kind==='passed'||c.kind==='funded').length;
+  d.hasActivity=d.n>0||journals.length>0||certs.length>0;
+  // objetivo que se puso para ESTE mes
+  const goals=(userProfile&&userProfile.month_goals)||{};
+  d.goalId=goals[key]||null;d.goalRes=d.goalId&&RC_GOALS[d.goalId]?rcEvalGoal(d.goalId,d):null;
+  d.nextGoal=goals[rcShiftKey(key,1)]||null;
+  d.insights=rcInsights(d);
+  return d;
+}
+function rcInsights(d){
+  const T=d.trades,amt=t=>rcNum(t.amount),good=[],bad=[];
+  const unit=T.length?T.reduce((a,t)=>a+Math.abs(amt(t)),0)/T.length||1:1;
+  const avgOf=a=>a.reduce((s,t)=>s+amt(t),0)/a.length;
+  // sesión
+  const ss=Object.entries(d.bySess).filter(([,g])=>g.n>=3).map(([k,g])=>({k,avg:g.pnl/g.n,n:g.n}));
+  if(ss.length>=2){ss.sort((a,b)=>b.avg-a.avg);const b=ss[0],w=ss[ss.length-1];
+    if(b.avg>0&&b.avg-w.avg>unit*.25)good.push({s:(b.avg-w.avg)/unit,es:`En ${rcSess(b.k)} ganas de media ${fmtMoneySigned(b.avg)} por operación; en ${rcSess(w.k)}, ${fmtMoneySigned(w.avg)}.`,en:`In ${rcSess(b.k)} you average ${fmtMoneySigned(b.avg)} per trade; in ${rcSess(w.k)}, ${fmtMoneySigned(w.avg)}.`});}
+  // overtrading
+  const byD={};T.forEach(t=>(byD[t.date]=byD[t.date]||[]).push(t));
+  const f2=[],r3=[];Object.values(byD).forEach(a=>{a.sort((x,y)=>String(x.time||'').localeCompare(String(y.time||''))||String(x.created_at).localeCompare(String(y.created_at)));a.forEach((t,i)=>(i<2?f2:r3).push(t));});
+  const wrOf=a=>{const w=a.filter(t=>t.result==='win').length,l=a.filter(t=>t.result==='loss').length;return w+l?w/(w+l)*100:null;};
+  if(r3.length>=4&&f2.length>=4){const a=wrOf(f2),b=wrOf(r3);if(a!=null&&b!=null&&a-b>=12)bad.push({s:(a-b)/15,es:`A partir de la 3.ª operación del día tu acierto baja del ${Math.round(a)} % al ${Math.round(b)} %.`,en:`From your 3rd trade of the day your win rate drops from ${Math.round(a)}% to ${Math.round(b)}%.`});}
+  // plan
+  if(d.planFullN>=3&&d.planNoN>=3&&d.avgPlan-d.avgNoPlan>unit*.2){const x={s:(d.avgPlan-d.avgNoPlan)/unit,es:`Cuando sigues el plan al 100 % ganas de media ${fmtMoneySigned(d.avgPlan)} por operación; cuando no, ${fmtMoneySigned(d.avgNoPlan)}.`,en:`When you follow your plan 100% you average ${fmtMoneySigned(d.avgPlan)} per trade; when you don't, ${fmtMoneySigned(d.avgNoPlan)}.`};(d.avgNoPlan<0?bad:good).push(x);}
+  // emociones
+  const NEG=['Impaciente','Frustrado','Con miedo','Eufórico'];
+  const calm=T.filter(t=>(t.emotions||[]).includes('Tranquilo')&&!(t.emotions||[]).some(e=>NEG.includes(e)));
+  NEG.forEach(e=>{const a=T.filter(t=>(t.emotions||[]).includes(e));if(a.length>=3&&calm.length>=3){const ae=avgOf(a),ac=avgOf(calm);if(ae<ac-unit*.2&&ae<0)bad.push({s:(ac-ae)/unit,es:`Cuando operas ${e.toLowerCase()} pierdes de media ${fmtMoneySigned(ae)} por operación; tranquilo, ${fmtMoneySigned(ac)}.`,en:`When you trade ${rcEmo(e).toLowerCase()} you average ${fmtMoneySigned(ae)} per trade; calm, ${fmtMoneySigned(ac)}.`});}});
+  // día de la semana
+  const wd=Object.entries(d.byWd).filter(([,g])=>g.n>=3).sort((a,b)=>a[1].pnl-b[1].pnl);
+  if(wd.length>=2&&wd[0][1].pnl<0)bad.push({s:Math.abs(wd[0][1].pnl)/unit/4,es:`Los ${rcWd(+wd[0][0])} son tu peor día: ${fmtMoneySigned(wd[0][1].pnl)} en ${wd[0][1].n} operaciones.`,en:`${rcWd(+wd[0][0])}s are your worst day: ${fmtMoneySigned(wd[0][1].pnl)} over ${wd[0][1].n} trades.`});
+  // activo
+  if(d.bestPair){const g=d.byPair[d.bestPair];good.push({s:g.pnl/unit/5,es:`Tu activo más rentable fue ${d.bestPair}: ${fmtMoneySigned(g.pnl)} en ${g.n} operaciones.`,en:`Your most profitable asset was ${d.bestPair}: ${fmtMoneySigned(g.pnl)} over ${g.n} trades.`});}
+  // duración
+  const dw=T.filter(t=>t.result==='win'&&+t.duration_minutes>0),dl=T.filter(t=>t.result==='loss'&&+t.duration_minutes>0);
+  if(dw.length>=3&&dl.length>=3){const mw=dw.reduce((a,t)=>a+ +t.duration_minutes,0)/dw.length,ml=dl.reduce((a,t)=>a+ +t.duration_minutes,0)/dl.length;
+    if(ml>mw*1.5&&ml-mw>=10)bad.push({s:ml/mw/1.5,es:`Mantienes las pérdidas ${Math.round(ml)} min de media y las ganancias solo ${Math.round(mw)} min.`,en:`You hold losers ${Math.round(ml)} min on average and winners only ${Math.round(mw)} min.`});}
+  good.sort((a,b)=>b.s-a.s);bad.sort((a,b)=>b.s-a.s);
+  const g=good[0]||(d.wr!=null&&d.wr>=50?{es:`Acertaste el ${Math.round(d.wr)} % de tus operaciones. Mantén lo que te está funcionando.`,en:`You won ${Math.round(d.wr)}% of your trades. Keep doing what works.`}:{es:`Registraste ${d.n} operaciones: cuantos más datos, más preciso será el análisis.`,en:`You logged ${d.n} trades: the more data, the sharper the analysis.`});
+  const b=bad[0]||{es:'No vemos ningún patrón negativo claro este mes. Sigue así.',en:'No clear negative pattern this month. Keep it up.'};
+  return{good:tdL(g.es,g.en),bad:tdL(b.es,b.en)};
+}
+function rcDayLabel(k){if(!k)return'';const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(lang==='en'?'en-GB':'es-ES',{day:'numeric',month:'short'});}
+function rcPctTxt(p){if(p==null||!isFinite(p))return'—';const v=Math.abs(p)<10?p.toFixed(2):p.toFixed(1);return(p>=0?'+':'−')+(lang==='en'?String(Math.abs(+v)):String(Math.abs(+v)).replace('.',','))+' %'.replace(' ',lang==='en'?'':' ');}
+function rcPfTxt(v){if(v==null)return'—';if(!isFinite(v))return'∞';return lang==='en'?v.toFixed(2):v.toFixed(2).replace('.',',');}
+function rcRTxt(v){if(v==null)return'—';const s=(v>=0?'+':'−')+Math.abs(v).toFixed(2);return(lang==='en'?s:s.replace('.',','))+'R';}
+function rcSpark(curve){
+  const W=380,H=120,n=curve.length;if(n<2)return'';
+  const mn=Math.min(0,...curve),mx=Math.max(0,...curve),rg=mx-mn||1;
+  const pts=curve.map((v,i)=>[i/(n-1)*W,H-6-(v-mn)/rg*(H-12)]);
+  const ln='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  const y0=H-6-(0-mn)/rg*(H-12);
+  const up=curve[n-1]>=0,col=up?'#22C55E':'#EF4444';
+  let len=0;for(let i=1;i<n;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  return `<svg class="rc-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path class="ar" d="${ln} L${W} ${y0.toFixed(1)} L0 ${y0.toFixed(1)} Z" fill="${col}" fill-opacity=".12"/><line x1="0" y1="${y0.toFixed(1)}" x2="${W}" y2="${y0.toFixed(1)}" stroke="#ffffff22" stroke-dasharray="4 5"/><path class="ln" d="${ln}" stroke="${col}" style="--len:${Math.ceil(len)}"/></svg>`;
+}
+function rcCal(d){
+  const[y,m]=d.key.split('-').map(Number),first=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
+  const wd=lang==='en'?['M','T','W','T','F','S','S']:['L','M','X','J','V','S','D'];
+  let h=wd.map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<off;i++)h+='<div class="d e"></div>';
+  for(let dd=1;dd<=nd;dd++){const k=`${d.key}-${String(dd).padStart(2,'0')}`,b=d.byDay[k];const c=b?(b.pnl>0?'w':b.pnl<0?'l':'z'):'';const j=d.jDays.has(k)?' j':'';
+    h+=`<div class="d ${c}${j}" style="transition-delay:${(.15+dd*.025).toFixed(3)}s" title="${b?esc(fmtMoneySigned(b.pnl)):''}">${dd}</div>`;}
+  return h;
+}
+function rcConfetti(){const cols=['#22C55E','#F59E0B','#A78BFA','#60A5FA','#F472B6','#fff'];let h='';for(let i=0;i<46;i++){h+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};--dl:${(Math.random()*.9).toFixed(2)}s;--dx:${Math.round(Math.random()*160-80)}px;--rt:${Math.round(Math.random()*720-360)}deg"></i>`;}return `<div class="rc-conf">${h}</div>`;}
+function rcBuildSlides(d){
+  const L=tdL,M=rcMonthName(d.key,true),m=rcMonthName(d.key,false),S=[];
+  const bg=(c)=>`radial-gradient(120% 70% at 50% 0%,${c} 0%,#07080B 62%)`;
+  S.push({bg:bg('#1d3a2a'),h:`<div class="rc-a rc-k">${L('Tu mes en TradeDay','Your month in TradeDay')}</div>
+    <div class="rc-a d1 rc-h" style="font-size:52px">${esc(M)}<br><span style="color:#9BA3AF;font-size:34px">${L('ha terminado','is a wrap')}</span></div>
+    <div class="rc-a d2 rc-p">${L('Esto es lo que has hecho y lo que dicen tus datos.','Here\'s what you did and what your data says.')}</div>
+    <div class="rc-a d3 rc-grid" style="grid-template-columns:repeat(3,1fr)"><div class="rc-c"><small>${L('Operaciones','Trades')}</small><b data-cnt="${d.n}">0</b></div><div class="rc-c"><small>${L('Días activo','Active days')}</small><b data-cnt="${d.activeDays}">0</b></div><div class="rc-c"><small>${L('Diarios','Journals')}</small><b data-cnt="${d.journals}">0</b></div></div>
+    <div class="rc-a d4 rc-p" style="font-size:12.5px;margin-top:22px;color:#7C838F"><i class="ti ti-hand-finger"></i> ${L('Toca a la derecha para avanzar · mantén pulsado para pausar','Tap right to continue · hold to pause')}</div>`});
+  if(d.n){
+    const up=d.pnl>=0,cmp=d.prevN?(d.prevPct!=null?`${L(rcMonthName(rcShiftKey(d.key,-1),true),rcMonthName(rcShiftKey(d.key,-1),true))}: ${rcPctTxt(d.prevPct)}`:`${rcMonthName(rcShiftKey(d.key,-1),true)}: ${fmtMoneySigned(d.prevPnl)}`):'';
+    S.push({bg:bg(up?'#123d26':'#3d1414'),h:`<div class="rc-a rc-k">${L('Resultado del mes','Month result')}</div>
+      <div class="rc-a d1 rc-big ${up?'rc-g':'rc-r'}" data-cnt="${d.pnl}" data-f="money">${fmtMoneySigned(0)}</div>
+      <div class="rc-a d2 rc-p"><b class="${up?'rc-g':'rc-r'}">${rcPctTxt(d.pct)}</b>${cmp?` <span style="color:#7C838F">· ${esc(cmp)}</span>`:''}</div>
+      <div class="rc-a d2">${rcSpark(d.curve)}</div>
+      <div class="rc-a d3 rc-grid"><div class="rc-c"><small>${L('Mejor día','Best day')}</small><b class="rc-g">${d.bestDay&&d.byDay[d.bestDay].pnl>0?fmtMoneySigned(d.byDay[d.bestDay].pnl):'—'}</b><em>${d.bestDay&&d.byDay[d.bestDay].pnl>0?esc(rcDayLabel(d.bestDay)):''}</em></div><div class="rc-c"><small>${L('Peor día','Worst day')}</small><b class="rc-r">${d.worstDay&&d.byDay[d.worstDay].pnl<0?fmtMoneySigned(d.byDay[d.worstDay].pnl):'—'}</b><em>${d.worstDay&&d.byDay[d.worstDay].pnl<0?esc(rcDayLabel(d.worstDay)):''}</em></div></div>`});
+    S.push({bg:bg('#14243d'),h:`<div class="rc-a rc-k">${L('Tus números','Your numbers')}</div>
+      <div class="rc-a d1 rc-h" style="font-size:30px">${L(`${d.n} operaciones en ${m}`,`${d.n} trades in ${M}`)}</div>
+      <div class="rc-grid">
+        <div class="rc-a d1 rc-c"><small>${L('Acierto','Win rate')}</small><b data-cnt="${d.wr==null?'':d.wr}" data-f="pct0">${d.wr==null?'—':'0 %'}</b><em>${d.wins} W · ${d.losses} L${d.be?` · ${d.be} BE`:''}</em></div>
+        <div class="rc-a d2 rc-c"><small>Profit factor</small><b class="${d.pf!=null&&d.pf>=1?'rc-g':'rc-r'}">${rcPfTxt(d.pf)}</b></div>
+        <div class="rc-a d2 rc-c"><small>${L('R medio','Average R')}</small><b class="${d.avgR!=null&&d.avgR>=0?'rc-g':'rc-r'}">${rcRTxt(d.avgR)}</b></div>
+        <div class="rc-a d3 rc-c"><small>${L('Mejor sesión','Best session')}</small><b>${d.bestSess?esc(rcSess(d.bestSess)):'—'}</b><em>${d.bestSess?fmtMoneySigned(d.bySess[d.bestSess].pnl):''}</em></div>
+        <div class="rc-a d3 rc-c"><small>${L('Mejor activo','Best asset')}</small><b>${d.bestPair?esc(d.bestPair):'—'}</b><em>${d.bestPair?fmtMoneySigned(d.byPair[d.bestPair].pnl):''}</em></div>
+        <div class="rc-a d4 rc-c"><small>${L('Mejor día de la semana','Best weekday')}</small><b style="text-transform:capitalize">${d.bestWd!=null?esc(rcWd(+d.bestWd)):'—'}</b></div>
+      </div>`});
+    S.push({bg:bg('#1b2a1f'),h:`<div class="rc-a rc-k">${L('Tu mes día a día','Your month day by day')}</div>
+      <div class="rc-a d1 rc-h" style="font-size:28px"><span class="rc-g">${d.greenDays} ${L(d.greenDays===1?'día':'días','green')}</span>${lang==='en'?'':' <span class="rc-g">en verde</span>'} · <span class="rc-r">${d.redDays} ${L('en rojo','red')}</span></div>
+      <div class="rc-cal">${rcCal(d)}</div>
+      <div class="rc-a d5 rc-leg"><span><i style="background:#22C55E"></i>${L('Día en verde','Green day')}</span><span><i style="background:#EF4444"></i>${L('Día en rojo','Red day')}</span><span><i style="box-shadow:inset 0 0 0 1.5px #A78BFA"></i>${L('Diario escrito','Journal written')}</span></div>`});
+    if(d.planN||d.emotions.length){
+      const pp=d.planPct==null?null:Math.round(d.planPct);
+      S.push({bg:bg('#251a3d'),h:`<div class="rc-a rc-k">${L('Disciplina','Discipline')}</div>
+        ${pp!=null?`<div class="rc-a d1 rc-big rc-v" data-cnt="${pp}" data-f="pct0">0 %</div><div class="rc-a d1 rc-p">${L('de tus operaciones siguieron el plan al 100 %','of your trades followed your plan 100%')}</div><div class="rc-a d2 rc-meter"><i style="--w:${pp}%"></i></div>`:''}
+        ${d.planFullN>=2&&d.planNoN>=2?`<div class="rc-a d3 rc-grid"><div class="rc-c"><small>${L('Con plan','With plan')}</small><b class="${d.avgPlan>=0?'rc-g':'rc-r'}">${fmtMoneySigned(d.avgPlan)}</b><em>${L('de media por operación','avg per trade')}</em></div><div class="rc-c"><small>${L('Sin plan o a medias','No plan or partly')}</small><b class="${d.avgNoPlan>=0?'rc-g':'rc-r'}">${fmtMoneySigned(d.avgNoPlan)}</b><em>${L('de media por operación','avg per trade')}</em></div></div>`:''}
+        ${d.emotions.length?`<div class="rc-a d4" style="margin-top:16px"><div class="rc-p" style="font-size:12.5px;color:#9BA3AF">${L('Cómo te sentiste al operar','How you felt while trading')}</div>${d.emotions.map(([e,c])=>`<span class="rc-pill">${esc(rcEmo(e))} <b>${c}</b></span>`).join('')}</div>`:''}`});
+    }
+    if(d.bestTrade){
+      const t=d.bestTrade,img=tradeAllImageUrls(t)[0],r=+t.risk_pct>0&&t.amount_pct?rcNum(t.amount_pct)/(+t.risk_pct):null;
+      S.push({bg:bg('#3a2f0f'),h:`<div class="rc-a rc-k">${L('Tu mejor operación','Your best trade')}</div>
+        <div class="rc-a d1 rc-big rc-g" data-cnt="${rcNum(t.amount)}" data-f="money">${fmtMoneySigned(0)}</div>
+        <div class="rc-a d1 rc-p">${esc(t.pair||'')} · ${t.direction?esc(t.direction):''}${r!=null?` · <b class="rc-g">${rcRTxt(r)}</b>`:''} · ${esc(rcDayLabel(t.date))}${t.session?` · ${esc(rcSess(t.session))}`:''}</div>
+        <div class="rc-a d2 rc-shot">${img?`<img data-tsrc="${esc(img)}" src="${TRADE_IMG_PLACEHOLDER}" alt="">`:'<i class="ti ti-photo"></i>'}</div>
+        ${!img?`<div class="rc-a d3 rc-p" style="font-size:12.5px;margin-top:8px;color:#7C838F">${L('Sube la captura de tus operaciones y aparecerá aquí.','Upload screenshots of your trades and they\'ll show up here.')}</div>`:''}`});
+    }
+  }
+  if(d.payoutN||d.passedN||d.certs.length){
+    const imgs=d.certs.filter(c=>c.image_url).slice(0,3),rot=['-5deg','2deg','6deg'];
+    S.push({bg:bg('#3d2a05'),conf:true,h:`${rcConfetti()}<div class="rc-a rc-k" style="position:relative;z-index:2">${L('Fondeo','Prop firms')}</div>
+      <div class="rc-a d1 rc-h rc-am" style="font-size:46px;position:relative;z-index:2">${L('¡Enhorabuena!','Congratulations!')}</div>
+      <div class="rc-a d2 rc-p" style="position:relative;z-index:2;font-size:16px">${d.payoutN?L(`Has cobrado <b class="rc-g">${fmtMoney(d.payouts)}</b> en ${d.payoutN} ${d.payoutN===1?'payout':'payouts'}`,`You got paid <b class="rc-g">${fmtMoney(d.payouts)}</b> across ${d.payoutN} ${d.payoutN===1?'payout':'payouts'}`):''}${d.payoutN&&d.passedN?L(' y ',' and '):''}${d.passedN?L(`${d.payoutN?'has aprobado':'Has aprobado'} <b class="rc-am">${d.passedN} ${d.passedN===1?'reto':'retos'}</b>`,`${d.payoutN?'passed':'You passed'} <b class="rc-am">${d.passedN} ${d.passedN===1?'challenge':'challenges'}</b>`):''}${!d.payoutN&&!d.passedN?L('Has guardado nuevos certificados este mes','You saved new certificates this month'):''}. ${L('El trabajo se nota.','The work shows.')}</div>
+      ${imgs.length?`<div class="rc-a d3 rc-certs" style="position:relative;z-index:2">${imgs.map((c,i)=>`<div style="--r:${rot[i]};--w:${imgs.length===1?'84%':imgs.length===2?'48%':'31%'}"><img data-tsrc="${esc(c.image_url)}" src="${TRADE_IMG_PLACEHOLDER}" alt=""></div>`).join('')}</div>`:`<div class="rc-a d3 rc-p" style="position:relative;z-index:2;font-size:12.5px;margin-top:14px;color:#9BA3AF">${L('Sube tus certificados en Balance para verlos aquí.','Upload your certificates in Balance to see them here.')}</div>`}`});
+  }
+  S.push({bg:bg('#0f2d3a'),h:`<div class="rc-a rc-k">${L('Tu constancia en TradeDay','Your consistency in TradeDay')}</div>
+    <div class="rc-a d1 rc-big" data-cnt="${d.activeDays}">0</div>
+    <div class="rc-a d1 rc-p">${L(`días con algo registrado en ${m}`,`days with something logged in ${M}`)}</div>
+    <div class="rc-grid">
+      <div class="rc-a d2 rc-c"><small>${L('Diarios escritos','Journal entries')}</small><b data-cnt="${d.journals}">0</b></div>
+      <div class="rc-a d2 rc-c"><small>${L('Días con rutina','Routine days')}</small><b data-cnt="${d.routineDays}">0</b></div>
+      <div class="rc-a d3 rc-c"><small>${L('Capturas subidas','Screenshots')}</small><b data-cnt="${d.shots}">0</b></div>
+      <div class="rc-a d3 rc-c"><small>${L('Operaciones en backtesting','Backtesting trades')}</small><b data-cnt="${d.btTrades}">0</b></div>
+    </div>`});
+  if(d.goalId&&d.goalRes){const ok=d.goalRes.ok,g=RC_GOALS[d.goalId];
+    S.push({bg:bg(ok?'#123d26':'#2a2a2a'),conf:ok,h:`${ok?rcConfetti():''}<div class="rc-a rc-k" style="position:relative;z-index:2">${L('Tu objetivo del mes','Your goal for the month')}</div>
+      <div class="rc-a d1 rc-h" style="font-size:28px;position:relative;z-index:2">${esc(tdL(g.es,g.en))}</div>
+      <div class="rc-a d2 rc-goalres" style="position:relative;z-index:2"><i class="ti ${ok?'ti-circle-check rc-g':'ti-circle-dashed rc-am'}"></i><div><b style="font-size:18px">${ok?L('¡Cumplido!','Achieved!'):L('Esta vez no','Not this time')}</b><div class="rc-p" style="font-size:13.5px">${esc(d.goalRes.txt)}</div></div></div>`});
+  }
+  if(d.n){
+    const prem=isPremiumUser();
+    S.push({bg:bg('#2a1a3d'),h:`<div class="rc-a rc-k">${L('Lo que dicen tus datos','What your data says')}</div>
+      <div class="rc-a d1 rc-h" style="font-size:28px">${L('Tu análisis del mes','Your monthly analysis')}</div>
+      <div class="rc-a d2 rc-ins">
+        <div class="rc-c"><small class="rc-g"><i class="ti ti-trending-up"></i> ${L('Tu punto fuerte','Your strength')}</small><div>${prem?esc(d.insights.good):L('Tu sesión, activo y hábito más rentables del mes, con números.','Your most profitable session, asset and habit, with numbers.')}</div></div>
+        <div class="rc-c"><small class="rc-r"><i class="ti ti-alert-triangle"></i> ${L('A vigilar','Watch out')}</small><div>${prem?esc(d.insights.bad):L('El patrón que más dinero te está costando este mes.','The pattern costing you the most money this month.')}</div></div>
+        ${prem?'':`<div class="rc-lock"><i class="ti ti-lock"></i><p>${L('Tu análisis personalizado del mes es parte de Premium.','Your personalised monthly analysis is part of Premium.')}</p><button class="rc-btn gold" onclick="rcUpgrade()"><i class="ti ti-crown"></i>${L('Ver Premium','See Premium')}</button></div>`}
+      </div>`});
+  }
+  const nk=rcShiftKey(d.key,1),NM=rcMonthName(nk,true),cur=RC.goal||d.nextGoal;
+  S.push({bg:bg('#16301f'),last:true,h:`<div class="rc-a rc-k">${L(`Para ${NM.toLowerCase()}`,`For ${NM}`)}</div>
+    <div class="rc-a d1 rc-h" style="font-size:28px">${L('Elige un objetivo','Pick a goal')}</div>
+    <div class="rc-a d1 rc-p" style="font-size:13.5px">${L('Te diremos si lo has cumplido en tu próximo resumen.','We\'ll tell you whether you hit it in your next recap.')}</div>
+    <div class="rc-a d2 rc-goals" id="rc-goals">${Object.keys(RC_GOALS).map(k=>`<button data-g="${k}" class="${cur===k?'on':''}" onclick="rcPickGoal('${k}')"><i class="ti ${cur===k?'ti-circle-check':RC_GOALS[k].i}"></i>${esc(tdL(RC_GOALS[k].es,RC_GOALS[k].en))}</button>`).join('')}</div>
+    <div class="rc-a d3 rc-acts"><button class="rc-btn pri" onclick="rcShare()"><i class="ti ti-share"></i>${L('Compartir mi mes','Share my month')}</button><button class="rc-btn" onclick="closeRecap('done')">${L('Ir al dashboard','Go to dashboard')}</button></div>
+    ${d.n?`<label class="rc-a d4 rc-mini"><input type="checkbox" id="rc-share-money" ${RC.share$?'checked':''} onchange="RC.share$=this.checked">${L('Incluir importes en $ en la imagen (si no, solo %)','Include $ amounts in the image (otherwise % only)')}</label>`:''}`});
+  return S;
+}
+function rcAnimateCounts(sl){
+  sl.querySelectorAll('[data-cnt]').forEach(el=>{
+    const raw=el.getAttribute('data-cnt');if(raw===''){return;}
+    const to=+raw,f=el.getAttribute('data-f'),t0=performance.now(),D=1100;
+    const fmt=v=>f==='money'?fmtMoneySigned(v):f==='pct0'?Math.round(v)+(lang==='en'?'%':' %'):fmtInt(v);
+    const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+  sl.querySelectorAll('.rc-meter i').forEach(i=>{i.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.width=i.style.getPropertyValue('--w');}));});
+}
+function ensureRecapOverlay(){
+  let o=document.getElementById('td-recap');if(o)return o;
+  o=document.createElement('div');o.id='td-recap';o.className='rc-ov';o.setAttribute('data-no-i18n','');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="rc-ph" id="rc-ph"><div class="rc-bg" id="rc-bg"></div><div class="rc-bars" id="rc-bars"></div>
+    <div class="rc-top"><div class="rc-brand"><span class="logo-mark"></span><span id="rc-title"></span></div><div class="rc-top-r"><button class="rc-skip" id="rc-skip" onclick="closeRecap('skip')"></button><button class="rc-x" onclick="closeRecap('skip')" aria-label="Cerrar"><i class="ti ti-x"></i></button></div></div>
+    <div class="rc-slides" id="rc-slides"></div></div>`;
+  document.body.appendChild(o);
+  const sl=o.querySelector('#rc-slides');let downT=0,held=false,ht=0;
+  sl.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,label,.rc-lock'))return;downT=Date.now();held=false;clearTimeout(ht);ht=setTimeout(()=>{held=true;RC.paused=true;},220);});
+  sl.addEventListener('pointerup',e=>{clearTimeout(ht);if(e.target.closest('button,a,input,label,.rc-lock'))return;if(held){RC.paused=false;held=false;return;}if(!downT)return;downT=0;const r=sl.getBoundingClientRect();((e.clientX-r.left)<r.width*.32)?rcGo(RC.i-1):rcGo(RC.i+1);});
+  sl.addEventListener('pointercancel',()=>{clearTimeout(ht);RC.paused=false;held=false;});
+  o.addEventListener('click',e=>{if(e.target===o)closeRecap('skip');});
+  return o;
+}
+function rcKeys(e){
+  if(!document.getElementById('td-recap')||document.getElementById('td-recap').style.display==='none')return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();rcGo(RC.i+1);}else if(e.key==='ArrowLeft'){e.preventDefault();rcGo(RC.i-1);}else if(e.key==='Escape'){e.preventDefault();closeRecap('skip');}
+}
+function openRecap(d,opts){
+  RC.d=d;RC.goal=null;RC.share$=false;RC.auto=!!(opts&&opts.auto);
+  const o=ensureRecapOverlay();
+  RC.slides=rcBuildSlides(d);RC.n=RC.slides.length;
+  document.getElementById('rc-title').textContent=`TradeDay · ${rcMonthName(d.key,true)} ${d.key.slice(0,4)}`;
+  document.getElementById('rc-skip').textContent=tdL('Saltar','Skip');
+  document.getElementById('rc-bars').innerHTML=RC.slides.map(()=>'<span><i></i></span>').join('');
+  document.getElementById('rc-slides').innerHTML=RC.slides.map((s,i)=>`<div class="rc-sl" data-i="${i}">${s.h}</div>`).join('');
+  hydrateTradeImages(document.getElementById('rc-slides'));
+  o.style.display='flex';requestAnimationFrame(()=>o.classList.add('in'));
+  document.addEventListener('keydown',rcKeys,true);
+  if(window.tdSyncScrollLock)tdSyncScrollLock();try{document.body.style.overflow='hidden';}catch(_){}
+  rcGo(0,true);
+  cancelAnimationFrame(RC.raf);RC.last=performance.now();RC.raf=requestAnimationFrame(rcTick);
+  try{if(window.posthog)posthog.capture('recap_shown',{month:d.key,auto:RC.auto,slides:RC.n,trades:d.n});}catch(_){}
+}
+function rcGo(i,first){
+  if(!RC.d)return;
+  if(i>=RC.n){return;} // en la última se queda (botones)
+  if(i<0)i=0;
+  RC.i=i;RC.el=0;
+  const sls=document.querySelectorAll('#rc-slides .rc-sl');
+  sls.forEach((s,k)=>s.classList.toggle('on',k===i));
+  const bars=document.querySelectorAll('#rc-bars i');bars.forEach((b,k)=>{b.style.width=k<i?'100%':'0';});
+  const bgEl=document.getElementById('rc-bg');if(bgEl)bgEl.style.background=RC.slides[i].bg||'';
+  if(sls[i])rcAnimateCounts(sls[i]);
+  if(i===RC.n-1){try{if(window.posthog)posthog.capture('recap_completed',{month:RC.d.key});}catch(_){}}
+}
+function rcTick(now){
+  const dt=now-(RC.last||now);RC.last=now;
+  if(!RC.paused&&!document.hidden&&RC.i<RC.n-1){
+    RC.el+=dt;const b=document.querySelectorAll('#rc-bars i')[RC.i];if(b)b.style.width=Math.min(100,RC.el/RC.dur*100)+'%';
+    if(RC.el>=RC.dur)rcGo(RC.i+1);
+  }else if(RC.i===RC.n-1){const b=document.querySelectorAll('#rc-bars i')[RC.i];if(b)b.style.width='100%';}
+  RC.raf=requestAnimationFrame(rcTick);
+}
+function closeRecap(why){
+  const o=document.getElementById('td-recap');if(!o)return;
+  cancelAnimationFrame(RC.raf);document.removeEventListener('keydown',rcKeys,true);
+  o.classList.remove('in');setTimeout(()=>{o.style.display='none';try{document.body.style.overflow='';}catch(_){}if(window.tdSyncScrollLock)tdSyncScrollLock();},280);
+  if(why==='skip'&&RC.d&&RC.i<RC.n-1){try{if(window.posthog)posthog.capture('recap_skipped',{month:RC.d.key,at:RC.i});}catch(_){}}
+}
+function rcUpgrade(){closeRecap('upgrade');setTimeout(()=>showUpgradePrompt(tdL('El análisis del resumen mensual','The monthly recap analysis')),320);}
+async function rcPickGoal(id){
+  if(!RC.d||!RC_GOALS[id]||!currentUser)return;
+  RC.goal=id;
+  document.querySelectorAll('#rc-goals button').forEach(b=>{const on=b.dataset.g===id;b.classList.toggle('on',on);const i=b.querySelector('i');if(i)i.className='ti '+(on?'ti-circle-check':RC_GOALS[b.dataset.g].i);});
+  const nk=rcShiftKey(RC.d.key,1),goals=Object.assign({},(userProfile&&userProfile.month_goals)||{},{[nk]:id});
+  const{error}=await sb.from('profiles').update({month_goals:goals}).eq('id',currentUser.id);
+  if(error){toast(tdL('No se pudo guardar el objetivo','Couldn\'t save the goal'));return;}
+  if(userProfile)userProfile.month_goals=goals;
+  toast(tdL('Objetivo guardado 💪','Goal saved 💪'));
+  try{if(window.posthog)posthog.capture('recap_goal',{goal:id,month:nk});}catch(_){}
+}
+function rcLoadImg(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});}
+async function rcShare(){
+  const d=RC.d;if(!d)return;
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const up=d.pnl>=0,accent=d.n?(up?'#22C55E':'#EF4444'):'#22C55E';
+  x.fillStyle='#07080B';x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,0,40,W/2,0,1300);g.addColorStop(0,up?'#164a2c':'#4a1616');g.addColorStop(1,'#07080B');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const font=(w,s)=>`${w} ${s}px Inter, -apple-system, 'Segoe UI', Roboto, sans-serif`;
+  const logo=await rcLoadImg('/apple-touch-icon.png');
+  if(logo){x.save();x.beginPath();x.roundRect?x.roundRect(90,110,96,96,24):x.rect(90,110,96,96);x.clip();x.drawImage(logo,90,110,96,96);x.restore();}
+  x.fillStyle='#F0F2F5';x.font=font(800,52);x.textBaseline='middle';x.fillText('TradeDay',logo?210:90,158);
+  x.fillStyle='#9BA3AF';x.font=font(800,34);x.textBaseline='alphabetic';x.fillText(tdL('MI MES EN TRADEDAY','MY MONTH IN TRADEDAY'),90,330);
+  x.fillStyle='#F0F2F5';{const mt=`${rcMonthName(d.key,true)} ${d.key.slice(0,4)}`;let f2=120;while(f2>70){x.font=font(800,f2);if(x.measureText(mt).width<=W-180)break;f2-=6;}x.fillText(mt,90,470);}
+  let y=660;
+  if(d.n){
+    x.fillStyle=accent;x.font=font(800,190);
+    const big=RC.share$?fmtMoneySigned(d.pnl):rcPctTxt(d.pct!=null?d.pct:0);let fs=190;while(fs>90){x.font=font(800,fs);if(x.measureText(big).width<=W-180)break;fs-=10;}x.fillText(big,90,y);
+    x.fillStyle='#B4BAC4';x.font=font(600,40);x.fillText(RC.share$&&d.pct!=null?rcPctTxt(d.pct)+tdL(' en el mes',' this month'):tdL('de rentabilidad este mes','return this month'),90,y+80);
+    // curva
+    const cv=d.curve,n=cv.length;if(n>1){const mn=Math.min(0,...cv),mx=Math.max(0,...cv),rg=mx-mn||1,x0=90,y0=y+150,w=W-180,h=260;
+      x.strokeStyle=accent;x.lineWidth=9;x.lineJoin='round';x.lineCap='round';x.beginPath();cv.forEach((v,i)=>{const px=x0+i/(n-1)*w,py=y0+h-(v-mn)/rg*h;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();}
+    y+=470;
+    const cells=[[tdL('Operaciones','Trades'),String(d.n)],[tdL('Acierto','Win rate'),d.wr==null?'—':Math.round(d.wr)+(lang==='en'?'%':' %')],[tdL('Días en verde','Green days'),`${d.greenDays}/${d.tradeDays}`],[d.planPct!=null?tdL('Siguiendo el plan','Following the plan'):'Profit factor',d.planPct!=null?Math.round(d.planPct)+(lang==='en'?'%':' %'):rcPfTxt(d.pf)]];
+    cells.forEach((cl,i)=>{const cx=90+(i%2)*465,cy=y+Math.floor(i/2)*230;x.fillStyle='#ffffff10';if(x.roundRect){x.beginPath();x.roundRect(cx,cy,435,200,32);x.fill();}else x.fillRect(cx,cy,435,200);
+      x.fillStyle='#9BA3AF';x.font=font(700,34);x.fillText(cl[0],cx+36,cy+66);x.fillStyle='#F0F2F5';x.font=font(800,76);x.fillText(cl[1],cx+36,cy+156);});
+    y=1670;
+  }else{x.fillStyle='#B4BAC4';x.font=font(600,48);x.fillText(tdL(`${d.activeDays} días activo · ${d.journals} diarios`,`${d.activeDays} active days · ${d.journals} journals`),90,y);y+=120;}
+  if(d.payoutN||d.passedN){x.fillStyle='#F59E0B';x.font=font(800,52);x.fillText('🏆 '+(d.payoutN?tdL(`${d.payoutN} ${d.payoutN===1?'payout':'payouts'}`,`${d.payoutN} ${d.payoutN===1?'payout':'payouts'}`)+(RC.share$&&d.payouts?` · ${fmtMoney(d.payouts)}`:''):'')+(d.payoutN&&d.passedN?' · ':'')+(d.passedN?tdL(`${d.passedN} ${d.passedN===1?'reto aprobado':'retos aprobados'}`,`${d.passedN} ${d.passedN===1?'challenge passed':'challenges passed'}`):''),90,Math.min(y,1690));}
+  x.fillStyle='#7C838F';x.font=font(700,40);x.fillText('tradeday.me',90,1800);
+  x.fillStyle='#9BA3AF';x.font=font(600,32);x.textAlign='right';x.fillText(tdL('Disciplina. Análisis. Mejora.','Discipline. Analysis. Improvement.'),W-90,1800);x.textAlign='left';
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast(tdL('No se pudo crear la imagen','Couldn\'t create the image'));return;}
+  const name=`tradeday-${d.key}.png`,file=new File([blob],name,{type:'image/png'});
+  try{if(window.posthog)posthog.capture('recap_share',{month:d.key,money:RC.share$});}catch(_){}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:tdL('Mi mes en TradeDay · tradeday.me','My month in TradeDay · tradeday.me')});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+  toast(tdL('Imagen descargada: súbela a tus stories','Image downloaded: post it to your stories'));
+}
+async function openRecapFor(key,auto){
+  if(!currentUser)return;
+  const btn=document.getElementById('rc-open-btn');if(btn)btn.disabled=true;
+  try{const d=await rcCompute(key);
+    if(!d.hasActivity){toast(tdL(`No hay actividad registrada en ${rcMonthName(key,false)}`,`No activity logged in ${rcMonthName(key,true)}`));return;}
+    if(document.getElementById('modal-recap-pick'))closeModal('modal-recap-pick');openRecap(d,{auto});
+  }catch(e){console.error('[recap]',e);toast(tdL('No se pudo cargar el resumen','Couldn\'t load the recap'));}
+  finally{if(btn)btn.disabled=false;}
+}
+function openRecapPicker(){
+  let m=document.getElementById('modal-recap-pick');
+  if(!m){m=document.createElement('div');m.className='modal-overlay';m.id='modal-recap-pick';m.style.display='none';m.setAttribute('data-no-i18n','');m.onclick=e=>{if(e.target===m)closeModal('modal-recap-pick');};document.body.appendChild(m);}
+  const cur=rcMonthKey(new Date()),created=currentUser&&currentUser.created_at?rcMonthKey(new Date(currentUser.created_at)):rcShiftKey(cur,-11);
+  const ks=[];for(let k=cur,i=0;i<12&&k>=created;i++,k=rcShiftKey(k,-1))ks.push(k);
+  m.innerHTML=`<div class="modal" style="max-width:380px"><div class="modal-header"><div class="modal-title"><i class="ti ti-sparkles" style="color:var(--green)"></i> ${tdL('Resumen mensual','Monthly recap')}</div><button class="modal-close" onclick="closeModal('modal-recap-pick')"><i class="ti ti-x"></i></button></div>
+    <div class="modal-body"><div class="rc-pick">${ks.map(k=>`<button onclick="openRecapFor('${k}')">${esc(rcMonthName(k,true))} ${k.slice(0,4)}<span>${k===cur?tdL('en curso','in progress'):''}</span></button>`).join('')}</div></div></div>`;
+  openModal('modal-recap-pick');
+}
+let _rcAutoTried=null;
+function rcMarkSeen(key){
+  try{localStorage.setItem('td_recap_seen_'+currentUser.id,key);}catch(_){}
+  if(userProfile)userProfile.recap_seen=key;
+  sb.from('profiles').update({recap_seen:key}).eq('id',currentUser.id).then(()=>{},()=>{});
+}
+function maybeShowRecap(){
+  if(!currentUser||_rcAutoTried===currentUser.id)return;
+  _rcAutoTried=currentUser.id;
+  let force=null;try{force=new URLSearchParams(location.search).get('recap');}catch(_){}
+  if(force&&!/^\d{4}-\d{2}$/.test(force))force=null;
+  const key=force||rcPrevMonthKey(),uid=currentUser.id;
+  let tries=0;
+  const attempt=async()=>{
+    if(!currentUser||currentUser.id!==uid)return;
+    if(!force){
+      let ls=null;try{ls=localStorage.getItem('td_recap_seen_'+uid);}catch(_){}
+      if(!userProfile||!userProfile.id){if(++tries<8)setTimeout(attempt,2500);return;}
+      if((userProfile.recap_seen&&userProfile.recap_seen>=key)||(ls&&ls>=key))return;
+      if(currentUser.created_at&&new Date(currentUser.created_at)>=new Date(rcShiftKey(key,1)+'-01T00:00:00'))return; // se registró después
+    }
+    const busy=[...document.querySelectorAll('.modal-overlay')].some(m=>m.style.display==='flex')||document.hidden||currentView!=='dashboard';
+    if(busy){if(++tries<20)setTimeout(attempt,6000);return;}
+    try{
+      const d=await rcCompute(key);
+      if(!d.hasActivity){if(!force)rcMarkSeen(key);return;}
+      if([...document.querySelectorAll('.modal-overlay')].some(m=>m.style.display==='flex')){if(++tries<20)setTimeout(attempt,6000);return;}
+      openRecap(d,{auto:true});
+      if(!force)rcMarkSeen(key);
+      if(force)try{history.replaceState(null,'',location.pathname+location.hash);}catch(_){}
+    }catch(e){console.warn('[recap]',e);}
+  };
+  setTimeout(attempt,1800);
+}
+
 </script>
 </body>
 </html>
