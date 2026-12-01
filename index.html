@@ -2866,8 +2866,7 @@ function initLandingFX(){
   <!-- HERO -->
   <div class="ld-hero">
     <div class="ld-hero-glow"></div>
-    <div class="ld-badge bt-new bt-launch ld-reveal" role="link" tabindex="0" onclick="document.getElementById('backtesting').scrollIntoView({behavior:'smooth'})"><i class="ti ti-sparkles"></i><b>Nuevo</b>Backtesting con velas reales<i class="ti ti-arrow-right"></i></div>
-    <div class="ld-badge ld-reveal bt-prelaunch"><span class="dot"></span>Diario de trading con análisis de comportamiento</div>
+    <div class="ld-badge ld-reveal"><span class="dot"></span>Diario de trading con análisis de comportamiento</div>
     <h1 class="ld-h1 ld-reveal ld-reveal-1">Tu bróker sabe qué hiciste.<br><span class="accent">TradeDay sabe por qué.</span></h1>
     <p class="ld-sub ld-reveal ld-reveal-2">Registra cada operación —y cada día que decides no operar— con la decisión que había detrás. TradeDay lo convierte en métricas, patrones y un índice de disciplina que compara tu plan con lo que de verdad hiciste.</p>
     <div class="ld-cta-row ld-reveal ld-reveal-3">
@@ -3015,7 +3014,7 @@ function initLandingFX(){
   <!-- BACKTESTING (oculto hasta el lanzamiento: BT_LAUNCH=true) -->
   <div class="ld-section bt-launch" id="backtesting" style="padding-bottom:0">
     <div class="ld-section-head ld-reveal">
-      <div class="ld-eyebrow">Nuevo · Backtesting</div>
+      <div class="ld-eyebrow">Backtesting</div>
       <h2 class="ld-h2">Practica tu estrategia<br>en el pasado, vela a vela</h2>
       <p class="ld-section-desc">Elige un activo y un día, y el mercado avanza como si fuera en directo. El futuro está oculto: solo ves lo que ya ha pasado.</p>
     </div>
@@ -16587,10 +16586,11 @@ function rcEvalGoal(id,d){
   if(id==='green')return{ok:d.pnl>0,txt:tdL(`Resultado del mes: ${fmtMoneySigned(d.pnl)}`,`Month result: ${fmtMoneySigned(d.pnl)}`)};
   return null;
 }
-async function rcCompute(key){
+async function rcCompute(key,src){
   const start=key+'-01',end=rcShiftKey(key,1)+'-01',pStart=rcShiftKey(key,-1)+'-01';
   const safe=p=>p.catch(e=>{console.warn('[recap]',e);return[];});
-  const[trades,before,journals,rlogs,bal,certs,bt]=await Promise.all([
+  const ACC=(src&&src.accounts)||allAccounts;
+  const[trades,before,journals,rlogs,bal,certs,bt]=src?[src.trades,src.before,src.journals,src.rlogs,src.bal,src.certs,src.bt]:await Promise.all([
     rcFetch('trades','date',start,end),
     safe(rcFetch('trades','date','1900-01-01',start,'account_id,amount,date')),
     safe(rcFetch('journals','date',start,end,'id,date,images')),
@@ -16611,7 +16611,7 @@ async function rcCompute(key){
   d.avgR=Rs.length?Rs.reduce((a,b)=>a+b,0)/Rs.length:null;
   // capital al empezar el mes (cuentas con operaciones) → %
   const bef={},prevAcc={};before.forEach(t=>{bef[t.account_id]=(bef[t.account_id]||0)+rcNum(t.amount);if(t.date>=pStart)prevAcc[t.account_id]=(prevAcc[t.account_id]||0)+rcNum(t.amount);});
-  const capOf=id=>{const a=allAccounts.find(x=>x.id===id);return a?(+a.capital||0):0;};
+  const capOf=id=>{const a=ACC.find(x=>x.id===id);return a?(+a.capital||0):0;};
   const accs=[...new Set(trades.map(t=>t.account_id))];
   const base=accs.reduce((a,id)=>a+capOf(id)+(bef[id]||0),0);
   d.pct=base>0?d.pnl/base*100:null;
@@ -16656,7 +16656,7 @@ async function rcCompute(key){
   d.passedN=certs.filter(c=>c.kind==='passed'||c.kind==='funded').length;
   d.hasActivity=d.n>0||journals.length>0||certs.length>0;
   // objetivo que se puso para ESTE mes
-  const goals=(userProfile&&userProfile.month_goals)||{};
+  const goals=(src&&src.goals)||(userProfile&&userProfile.month_goals)||{};d.demo=!!(src&&src.demo);
   d.goalId=goals[key]||null;d.goalRes=d.goalId&&RC_GOALS[d.goalId]?rcEvalGoal(d.goalId,d):null;
   d.nextGoal=goals[rcShiftKey(key,1)]||null;
   d.insights=rcInsights(d);
@@ -16786,7 +16786,7 @@ function rcBuildSlides(d){
       <div class="rc-a d2 rc-goalres" style="position:relative;z-index:2"><i class="ti ${ok?'ti-circle-check rc-g':'ti-circle-dashed rc-am'}"></i><div><b style="font-size:18px">${ok?L('¡Cumplido!','Achieved!'):L('Esta vez no','Not this time')}</b><div class="rc-p" style="font-size:13.5px">${esc(d.goalRes.txt)}</div></div></div>`});
   }
   if(d.n){
-    const prem=isPremiumUser();
+    const prem=d.demo||isPremiumUser();
     S.push({bg:bg('#2a1a3d'),h:`<div class="rc-a rc-k">${L('Lo que dicen tus datos','What your data says')}</div>
       <div class="rc-a d1 rc-h" style="font-size:28px">${L('Tu análisis del mes','Your monthly analysis')}</div>
       <div class="rc-a d2 rc-ins">
@@ -16876,9 +16876,10 @@ function closeRecap(why){
 }
 function rcUpgrade(){closeRecap('upgrade');setTimeout(()=>showUpgradePrompt(tdL('El análisis del resumen mensual','The monthly recap analysis')),320);}
 async function rcPickGoal(id){
-  if(!RC.d||!RC_GOALS[id]||!currentUser)return;
+  if(!RC.d||!RC_GOALS[id])return;
   RC.goal=id;
   document.querySelectorAll('#rc-goals button').forEach(b=>{const on=b.dataset.g===id;b.classList.toggle('on',on);const i=b.querySelector('i');if(i)i.className='ti '+(on?'ti-circle-check':RC_GOALS[b.dataset.g].i);});
+  if(RC.d.demo||!currentUser){toast(tdL('Objetivo elegido (modo demostración: no se guarda)','Goal picked (demo mode: not saved)'));return;}
   const nk=rcShiftKey(RC.d.key,1),goals=Object.assign({},(userProfile&&userProfile.month_goals)||{},{[nk]:id});
   const{error}=await sb.from('profiles').update({month_goals:goals}).eq('id',currentUser.id);
   if(error){toast(tdL('No se pudo guardar el objetivo','Couldn\'t save the goal'));return;}
@@ -16941,6 +16942,51 @@ function openRecapPicker(){
     <div class="modal-body"><div class="rc-pick">${ks.map(k=>`<button onclick="openRecapFor('${k}')">${esc(rcMonthName(k,true))} ${k.slice(0,4)}<span>${k===cur?tdL('en curso','in progress'):''}</span></button>`).join('')}</div></div></div>`;
   openModal('modal-recap-pick');
 }
+/* ── Demostración del resumen con datos de ejemplo: tradeday.me/?recap=demo (funciona sin sesión, no guarda nada) ── */
+function rcSvgUrl(svg){return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);}
+function rcDemoChartSvg(){
+  let s=11,r=()=>{s=(s*16807)%2147483647;return s/2147483647;},p=100,b='';
+  for(let i=0;i<46;i++){const o=p,c=o+(r()-.42)*6,h=Math.max(o,c)+r()*3,l=Math.min(o,c)-r()*3;p=c;const x=12+i*13,y=v=>300-(v-70)*4.2,up=c>=o,col=up?'#26A69A':'#EF5350';
+    b+=`<line x1="${x+4}" x2="${x+4}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x}" y="${Math.min(y(o),y(c))}" width="8" height="${Math.max(2,Math.abs(y(o)-y(c)))}" fill="${col}"/>`;}
+  return rcSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 349"><rect width="620" height="349" fill="#0B0D12"/>${b}<rect x="430" y="70" width="170" height="70" fill="#26A69A" fill-opacity=".2"/><rect x="430" y="140" width="170" height="36" fill="#EF5350" fill-opacity=".2"/><line x1="430" x2="600" y1="140" y2="140" stroke="#9BA3AF" stroke-dasharray="4 4"/><text x="16" y="26" fill="#9BA3AF" font-family="Arial" font-size="15">NAS100 · 5m</text></svg>`);
+}
+function rcDemoCertSvg(title,amount,color){
+  return rcSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#0E1016"/><rect x="24" y="24" width="752" height="552" fill="none" stroke="${color}" stroke-width="6"/><rect x="44" y="44" width="712" height="512" fill="none" stroke="${color}" stroke-opacity=".4" stroke-width="2"/><text x="400" y="150" fill="${color}" font-family="Georgia,serif" font-size="46" font-weight="bold" text-anchor="middle">${title}</text><text x="400" y="215" fill="#C9CED6" font-family="Arial" font-size="24" text-anchor="middle">Prop firm de ejemplo</text>${amount?`<text x="400" y="340" fill="#22C55E" font-family="Arial" font-size="84" font-weight="bold" text-anchor="middle">${amount}</text>`:`<text x="400" y="340" fill="#F0F2F5" font-family="Arial" font-size="40" font-weight="bold" text-anchor="middle">100.000 $</text>`}<text x="400" y="450" fill="#9BA3AF" font-family="Arial" font-size="22" text-anchor="middle">Trader de ejemplo · noviembre 2026</text></svg>`);
+}
+function rcDemoSource(key){
+  let s=7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  const[y,m]=key.split('-').map(Number),nd=new Date(y,m,0).getDate(),T=[],J=[],RL=[];
+  const sess=['New York','New York','Londres','Asia'],pairs=['NAS100','NAS100','XAUUSD','EURUSD'],emo=['Tranquilo','Tranquilo','Impaciente','Frustrado','Con miedo'];
+  for(let d=1;d<=nd;d++){const dt=new Date(y,m-1,d);if(dt.getDay()%6===0)continue;const k=`${key}-${String(d).padStart(2,'0')}`;
+    const n=1+Math.floor(r()*3);
+    for(let i=0;i<n;i++){const se=sess[Math.floor(r()*4)],plan=r()<.8?'Sí, al 100%':(r()<.5?'Parcialmente':'No'),e=plan==='No'?'Impaciente':emo[Math.floor(r()*r()*5)];
+      const pw=(se==='New York'?.66:.46)-(i>=2?.28:0)-(plan==='No'?.2:0)-(e!=='Tranquilo'?.1:0);
+      const win=r()<pw,be=!win&&r()<.1,a=be?0:win?Math.round(180+r()*420):-Math.round(150+r()*130),rk=1;
+      T.push({id:'d'+d+'_'+i,account_id:'demo1',date:k,time:`${15+i}:${String(Math.floor(r()*59)).padStart(2,'0')}:00`,pair:pairs[Math.floor(r()*4)],direction:r()<.55?'Compra':'Venta',session:se,result:be?'be':win?'win':'loss',
+        amount:be?'BE':(a>0?'+':'')+a+'$',amount_pct:be?'0%':(a>0?'+':'')+(a/500).toFixed(2)+'%',risk_pct:rk,followed_plan:plan,emotions:[e],duration_minutes:win?18+r()*25:35+r()*50,images:[],created_at:k+'T15:00:00Z'});}
+    if(r()<.6)J.push({id:'j'+d,date:k,images:[]});
+    if(r()<.55)RL.push({date:k,completed:{a:true,b:true}});
+  }
+  const best=T.filter(t=>t.result==='win').sort((a,b)=>rcNum(b.amount)-rcNum(a.amount))[0];if(best)best.images=[{url:rcDemoChartSvg()}];
+  const pk=rcShiftKey(key,-1),before=[];for(let i=0;i<30;i++)before.push({account_id:'demo1',amount:(r()<.55?'+':'-')+Math.round(150+r()*250)+'$',date:`${pk}-${String(1+Math.floor(i*0.9)).padStart(2,'0')}`});
+  return{demo:true,accounts:[{id:'demo1',name:'Cuenta de ejemplo',type:'funded',capital:50000}],trades:T,before,journals:J,rlogs:RL,
+    bal:[{type:'payout',amount:3600,date:key+'-18'}],
+    certs:[{id:'dc1',kind:'payout',firm:'Prop firm de ejemplo',amount:3600,date:key+'-18',image_url:rcDemoCertSvg('PAYOUT CERTIFICATE','3.600 $','#D4AF37')},{id:'dc2',kind:'passed',firm:'Prop firm de ejemplo',date:key+'-25',image_url:rcDemoCertSvg('CHALLENGE PASSED','','#F59E0B')}],
+    bt:Array.from({length:14},(_,i)=>({id:'b'+i,status:'closed'})),goals:{[key]:'green'}};
+}
+async function openRecapDemo(key){
+  key=key||rcPrevMonthKey();
+  const d=await rcCompute(key,rcDemoSource(key));
+  openRecap(d,{demo:true});
+  try{if(window.posthog)posthog.capture('recap_demo_opened');}catch(_){}
+}
+(function(){
+  try{
+    const q=new URLSearchParams(location.search).get('recap');
+    if(q&&/^\d{4}-\d{2}$/.test(q))sessionStorage.setItem('td_recap_force',q); // sobrevive al inicio de sesión
+    if(q==='demo'){const go=()=>setTimeout(()=>openRecapDemo(),600);if(document.readyState==='complete')go();else window.addEventListener('load',go);}
+  }catch(_){}
+})();
 let _rcAutoTried=null;
 function rcMarkSeen(key){
   try{localStorage.setItem('td_recap_seen_'+currentUser.id,key);}catch(_){}
@@ -16950,8 +16996,10 @@ function rcMarkSeen(key){
 function maybeShowRecap(){
   if(!currentUser||_rcAutoTried===currentUser.id)return;
   _rcAutoTried=currentUser.id;
-  let force=null;try{force=new URLSearchParams(location.search).get('recap');}catch(_){}
+  try{if(new URLSearchParams(location.search).get('recap')==='demo')return;}catch(_){}
+  let force=null;try{force=new URLSearchParams(location.search).get('recap')||sessionStorage.getItem('td_recap_force');}catch(_){}
   if(force&&!/^\d{4}-\d{2}$/.test(force))force=null;
+  if(force)try{sessionStorage.removeItem('td_recap_force');}catch(_){}
   const key=force||rcPrevMonthKey(),uid=currentUser.id;
   let tries=0;
   const attempt=async()=>{
@@ -16962,7 +17010,8 @@ function maybeShowRecap(){
       if((userProfile.recap_seen&&userProfile.recap_seen>=key)||(ls&&ls>=key))return;
       if(currentUser.created_at&&new Date(currentUser.created_at)>=new Date(rcShiftKey(key,1)+'-01T00:00:00'))return; // se registró después
     }
-    const busy=[...document.querySelectorAll('.modal-overlay')].some(m=>m.style.display==='flex')||document.hidden||currentView!=='dashboard';
+    const rcOpen=document.getElementById('td-recap');
+    const busy=[...document.querySelectorAll('.modal-overlay')].some(m=>m.style.display==='flex')||(rcOpen&&rcOpen.style.display==='flex')||document.hidden||currentView!=='dashboard';
     if(busy){if(++tries<20)setTimeout(attempt,6000);return;}
     try{
       const d=await rcCompute(key);
