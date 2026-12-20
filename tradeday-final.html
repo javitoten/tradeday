@@ -2623,6 +2623,16 @@ html.td-scroll-lock,html.td-scroll-lock body,html.td-scroll-lock .main-content,h
 .rc-ov.rc-wide .rc-card{width:230px}
 .rc-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;color:#ffffff55;z-index:3;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.rc-sl,.rc-sl .rc-a,.rc-cal .d,.rc-meter i,.rc-spark path{transition:none!important}.rc-sl.on .rc-conf i{animation:none}}
+/* ── Estudio (20-dic-2026): ocupa todo el hueco de main-content ── */
+#view-study{margin:-26px -28px}
+#view-study .st-app{min-height:calc(100dvh - 2px)}
+#view-study .st-pan{height:calc(100dvh - 47px)}
+@media(max-width:768px){
+  #view-study{margin:-16px -14px 0}
+  #view-study .st-app .st-title{font-size:26px!important}
+  #view-study .st-mbar{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  #view-study .st-pan{z-index:150}
+}
 </style>
 </head>
 <body>
@@ -3588,6 +3598,7 @@ function initLandingFX(){
         <div class="sidebar-item" onclick="gotoView('balance')" id="si-balance"><i class="ti ti-wallet"></i>Balance</div>
         <div class="sidebar-item" onclick="gotoView('global')" id="si-global"><i class="ti ti-world"></i>Resumen global</div>
         <div class="sidebar-item" onclick="openBacktesting()" id="si-backtest"><i class="ti ti-history"></i>Backtesting<span class="nav-soon">Pronto</span></div>
+        <div class="sidebar-item" onclick="gotoView('study')" id="si-study"><i class="ti ti-notebook"></i>Estudio</div>
         <div class="sidebar-divider"></div>
         <div class="sidebar-item" onclick="gotoView('plan')" id="si-plan"><i class="ti ti-target"></i>Mi plan</div>
         <div class="sidebar-item" onclick="gotoView('routine')" id="si-routine"><i class="ti ti-sun"></i>Mi rutina</div>
@@ -4592,6 +4603,7 @@ function initLandingFX(){
       </div>
 
       <!-- MI RUTINA -->
+      <div id="view-study" style="display:none;flex-direction:column" data-no-i18n><div id="study-root"></div></div>
       <div id="view-routine" style="display:none;flex-direction:column;gap:20px">
 
         <!-- VISTA 0: Bienvenida / intro al asistente -->
@@ -5295,6 +5307,7 @@ async function loginGoogle(){
 }
 async function doLogout(){
   try{sessionStorage.removeItem('td_greeted');}catch(e){}
+  try{if(typeof closeStudyView==='function')closeStudyView();}catch(_){}
   await sb.auth.signOut();
   _accPnl=null;
   currentUser=null;allTrades=[];allJournals=[];allAccounts=[];currentAccountId=null;currentSubscription=null;
@@ -7620,7 +7633,8 @@ async function openBacktestTeaser(){
 
 const NAV_NEW_BADGES=[
   {view:'metrics',key:'metrics-redesign-2026-09',until:'2026-10-11T23:59:59+02:00'},
-  {view:'analysis',key:'analysis-section-2026-09',until:'2026-10-11T23:59:59+02:00'}
+  {view:'analysis',key:'analysis-section-2026-09',until:'2026-10-11T23:59:59+02:00'},
+  {view:'study',key:'study-section-2026-12',until:'2027-01-31T23:59:59+01:00'}
 ];
 function navBadgeSeen(b){try{return localStorage.getItem('td_seen_'+b.key)==='1';}catch(_){return false;}}
 function navBadgeActive(b){return Date.now()<=Date.parse(b.until)&&!navBadgeSeen(b);}
@@ -11483,8 +11497,9 @@ async function getRoutineComplianceForWeek(offset){
 
 function gotoView(v){
   currentView=v;
+  if(v!=='study'&&typeof closeStudyView==='function')closeStudyView();
   if(typeof markNavBadgeSeen==='function')markNavBadgeSeen(v);
-  ['dashboard','journal','calendar','ops','metrics','analysis','balance','global','plan','routine','config'].forEach(view=>{
+  ['dashboard','journal','calendar','ops','metrics','analysis','balance','global','plan','routine','config','study'].forEach(view=>{
     const el=document.getElementById('view-'+view);if(el)el.style.display=view===v?'flex':'none';
     const si=document.getElementById('si-'+view);if(si)si.classList.toggle('active',view===v);
   });
@@ -11503,6 +11518,7 @@ function gotoView(v){
   if(v==='calendar'){fullYear=new Date().getFullYear();fullMonth=new Date().getMonth();renderFullCal();}
   if(v==='plan')loadPlan();
   if(v==='routine')loadRoutine();
+  if(v==='study')openStudyView();
   if(v==='config'){const cu=document.getElementById('cfg-username');if(cu)cu.value=userProfile.username||'';const rm=document.getElementById('cfg-reminder');if(rm)rm.checked=(userProfile.daily_reminder_enabled!==false);const cmk=document.getElementById('cfg-market');if(cmk)cmk.checked=(userProfile.market_summary_enabled!==false);const cpr=document.getElementById('cfg-promo');if(cpr)cpr.checked=(userProfile.promo_emails_enabled!==false);renderAccountsSidebar();updateSubscriptionUI();}
 }
 
@@ -16445,6 +16461,35 @@ function cycleLang(){ setLang(lang==='en' ? 'es' : 'en'); }
 })();
 </script>
 <script>
+/* ══ ESTUDIO (20-dic-2026) ══ Biblioteca de estudios + editor por bloques + modelos animados (solo Premium).
+   El código vive en /estudio.css, /estudio-motor.js y /estudio.js (fuente en 3_ESTUDIO_DEV/) y se carga al entrar.
+   Tablas studies / study_folders; imágenes en trade-images/<uid>/study/. */
+const STUDY_V='20261220a';let _tdStudyApp=null,_tdStudyLoading=null;
+function tdLoadStudy(){
+  if(window.TDStudy&&window.TDModels)return Promise.resolve();
+  if(_tdStudyLoading)return _tdStudyLoading;
+  if(!document.getElementById('td-study-css')){const l=document.createElement('link');l.id='td-study-css';l.rel='stylesheet';l.href='/estudio.css?v='+STUDY_V;document.head.appendChild(l);}
+  const js=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src+'?v='+STUDY_V;sc.onload=res;sc.onerror=()=>rej(new Error(src));document.head.appendChild(sc);});
+  _tdStudyLoading=(window.TDModels?Promise.resolve():js('/estudio-motor.js')).then(()=>window.TDStudy?null:js('/estudio.js')).catch(e=>{_tdStudyLoading=null;throw e;});
+  return _tdStudyLoading;
+}
+async function openStudyView(){
+  const root=document.getElementById('study-root');if(!root)return;
+  if(_tdStudyApp){try{_tdStudyApp.setLang(lang);}catch(_){}return;}
+  root.innerHTML='<div style="padding:48px 28px;color:var(--text3);font-size:13px">'+window.t('Cargando...')+'</div>';
+  try{await tdLoadStudy();}catch(e){console.error('[estudio]',e);root.innerHTML='<div style="padding:48px 28px;color:var(--text3);font-size:13px">'+(lang==='en'?'Study could not be loaded. Check your connection and try again.':'No se pudo cargar Estudio. Revisa tu conexión e inténtalo de nuevo.')+'</div>';return;}
+  if(currentView!=='study'||_tdStudyApp||!currentUser)return;
+  root.innerHTML='';
+  _tdStudyApp=TDStudy.mount(root,{
+    store:TDStudy.supabaseStore(sb,currentUser,SUPABASE_URL),lang,premium:isPremiumUser(),
+    scroller:document.getElementById('main-content'),
+    onUpgrade:()=>{try{if(window.posthog)posthog.capture('study_upgrade_click');}catch(_){}openPricingModal();},
+    track:(e,p)=>{try{if(window.posthog)posthog.capture(e,p);}catch(_){}}
+  });
+  try{if(window.posthog)posthog.capture('study_open',{premium:isPremiumUser()});}catch(_){}
+}
+function closeStudyView(){if(_tdStudyApp){try{_tdStudyApp.destroy();}catch(_){}_tdStudyApp=null;}}
+
 /* ══ CERTIFICADOS DE FONDEO + RESUMEN MENSUAL (1-dic-2026) ══
    Certificados: tabla public.certificates (RLS por dueño), fotos en trade-images (<uid>/…).
    Resumen: al entrar en el dashboard a partir del día 1 se muestra UNA vez el resumen del mes anterior
