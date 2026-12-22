@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Challenge de Fondeo: ¿qué probabilidad tienes de pasarlo? | TradeDay</title>
+<meta name="description" content="Simulador gratis de cuentas de fondeo (FTMO, Topstep, Apex, Lucid…): mete tu acierto, tu ratio y tu riesgo y calcula con 10.000 simulaciones Monte Carlo tu probabilidad de pasar el challenge, por qué lo suspenderías y cuánto te cuesta de media cada cuenta aprobada.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tradeday.me/simulador-fondeo">
+<meta name="theme-color" content="#0A0B0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradeDay">
+<meta property="og:title" content="¿Pasarías el challenge? Simulador gratis de cuentas de fondeo">
+<meta property="og:description" content="10.000 simulaciones Monte Carlo con tu acierto, tu ratio y tu riesgo. Probabilidad de aprobar, motivo de suspenso y coste real por cuenta aprobada.">
+<meta property="og:image" content="https://tradeday.me/og-image.png">
+<meta property="og:url" content="https://tradeday.me/simulador-fondeo">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Simulador de challenge de fondeo","url":"https://tradeday.me/simulador-fondeo","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"TradeDay","url":"https://tradeday.me"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cómo se calcula la probabilidad de pasar un challenge de fondeo?","acceptedAnswer":{"@type":"Answer","text":"Con una simulación Monte Carlo: se juegan miles de challenges ficticios con tu porcentaje de acierto, tu ratio beneficio/riesgo y tu riesgo por operación, aplicando las reglas de la prop firm (objetivo, pérdida diaria y pérdida máxima). El porcentaje de simulaciones que llegan al objetivo sin romper ninguna regla es tu probabilidad estimada."}},
+{"@type":"Question","name":"¿Qué riesgo por operación conviene en una cuenta de fondeo?","acceptedAnswer":{"@type":"Answer","text":"Depende de tu acierto y de tu ratio, pero con riesgos altos la pérdida diaria y la máxima se alcanzan con pocas operaciones malas seguidas. Usa el simulador para comparar 0,5 %, 1 % y 2 % con tus números reales: suele haber un punto en el que subir el riesgo baja la probabilidad de aprobar."}},
+{"@type":"Question","name":"¿De dónde saco mi porcentaje de acierto y mi ratio reales?","acceptedAnswer":{"@type":"Answer","text":"De un diario de trading. Si apuntas cada operación (por ejemplo en TradeDay, gratis), las métricas te dan tu acierto, tu ratio medio y tu riesgo real, que suelen ser peores que los que uno cree."}}
+]}]}
+</script>
+<!-- PostHog (proxy /qv3f) -->
+<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_mDvwsCnHjKfZGLTkgxp2M8gnUKkLFhAetgfcsLYvDpnU',{api_host:'/qv3f',ui_host:'https://eu.posthog.com',person_profiles:'identified_only'})</script>
+<style>
+:root{--bg:#0A0B0E;--bg2:#111318;--bg3:#181A20;--bg4:#1E2028;--border:#ffffff0d;--border2:#ffffff16;--text:#F0F2F5;--text2:#9BA3AF;--text3:#6B7280;--green:#22C55E;--green2:#16A34A;--red:#EF4444;--amber:#F59E0B;--blue:#3B82F6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 20px;border-bottom:1px solid var(--border);background:rgba(10,11,14,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--text)}
+.logo-mark{width:26px;height:26px;background:#0D0F13 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='213 183 720 720'%3E%3Crect x='250' y='300' width='330' height='88' rx='20' fill='%2322C55E'/%3E%3Crect x='372' y='404' width='88' height='270' rx='20' fill='%2322C55E'/%3E%3Crect x='403' y='690' width='26' height='96' rx='13' fill='%2322C55E'/%3E%3Cpath d='M560 300h96a240 240 0 0 1 0 480h-96zM648 388v304h8a152 152 0 0 0 0-304z' fill='%23F0F2F5' fill-rule='evenodd'/%3E%3C/svg%3E") center/80% no-repeat;border:1px solid rgba(34,197,94,.28);border-radius:7px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;background:var(--green);color:#03170A;border:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:#2fd56a;text-decoration:none}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding:46px 0 22px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:12px}
+h1{font-size:clamp(28px,4.6vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.lead{font-size:17px;color:var(--text2);max-width:660px;margin:0 auto}
+.app{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;margin:26px 0 40px}
+.panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:18px}
+.panel h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin:4px 0 12px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.presets button.on,.presets button:hover{color:var(--text);border-color:var(--green)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:10px;margin:9px 0}
+.row label{font-size:13px;color:var(--text2)}
+.row label small{display:block;font-size:11px;color:var(--text3)}
+.row input,.row select{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 9px;color:var(--text);font-size:14px;font-family:inherit;text-align:right}
+.row input:focus{outline:none;border-color:var(--green)}
+.sep{height:1px;background:var(--border2);margin:14px 0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:14px}
+.kpi .v{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.kpi .l{font-size:12px;color:var(--text3)}
+.kpi.main{background:radial-gradient(120% 120% at 0% 0%,#22C55E22,transparent 60%),var(--bg3);border-color:#22C55E55}
+.bars{margin:16px 0 6px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg3)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:10px;height:10px;border-radius:3px;display:inline-block}
+canvas{width:100%;height:260px;display:block;margin-top:14px;border-radius:10px;background:#0B0D12;border:1px solid var(--border)}
+.insight{margin-top:14px;padding:12px 14px;border-radius:11px;background:#0E1726;border:1px solid #3B82F655;font-size:13.5px;color:#C7D7F5;line-height:1.55}
+.insight b{color:#fff}
+.cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.cmp th,.cmp td{padding:7px 8px;border-bottom:1px solid var(--border2);text-align:right}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{color:var(--text3);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.cmp tr.me td{color:var(--green);font-weight:700}
+.cta{margin:6px 0 40px;padding:26px;border-radius:16px;background:radial-gradient(100% 140% at 100% 0%,#22C55E26,transparent 60%),var(--bg2);border:1px solid #22C55E44;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.cta h3{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.cta p{color:var(--text2);font-size:14.5px}
+article{max-width:760px;margin:0 auto 50px}
+article h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+article p,article li{color:var(--text2);margin-bottom:12px}
+article ul{margin-left:20px}
+article strong{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--text3);margin-top:10px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--text3);font-size:13px}
+footer .links{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+footer a{color:var(--text2)}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi .v{font-size:22px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/"><span class="logo-mark"></span>TradeDay</a>
+  <a class="btn" href="/?utm_source=herramienta&utm_medium=web&utm_campaign=simulador-fondeo">Empezar gratis</a>
+</nav>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Herramienta gratis · sin registro</span>
+    <h1>¿Pasarías el challenge?</h1>
+    <p class="lead">Mete tu acierto, tu ratio y tu riesgo. Jugamos <b>10.000 challenges</b> con las reglas de tu prop firm y te decimos tu probabilidad real de aprobar, por qué lo suspenderías y cuánto te cuesta de media cada cuenta aprobada.</p>
+  </header>
+
+  <div class="app">
+    <div class="panel">
+      <h2>Reglas del challenge</h2>
+      <div class="presets" id="presets">
+        <button data-p="ftmo">2 fases 10/5/10</button>
+        <button data-p="one">1 fase 10/4/6</button>
+        <button data-p="fut">Futuros 6/–/4</button>
+        <button data-p="custom">Personalizado</button>
+      </div>
+      <div class="row"><label>Tamaño de la cuenta ($)</label><input id="acc" type="number" value="100000" step="1000" min="1000"></div>
+      <div class="row"><label>Objetivo de beneficio (%)<small>Fase 1</small></label><input id="tgt" type="number" value="10" step="0.5" min="0.5"></div>
+      <div class="row"><label>Pérdida diaria máx. (%)<small>0 = sin límite diario</small></label><input id="dd" type="number" value="5" step="0.5" min="0"></div>
+      <div class="row"><label>Pérdida máxima total (%)</label><input id="mdd" type="number" value="10" step="0.5" min="0.5"></div>
+      <div class="row"><label>Tipo de pérdida máxima</label><select id="mtype"><option value="static">Estática (desde el inicio)</option><option value="trail">Arrastrada (desde el máximo)</option></select></div>
+      <div class="row"><label>Días máximos<small>0 = sin límite</small></label><input id="days" type="number" value="0" step="1" min="0"></div>
+      <div class="row"><label>Precio del challenge ($)</label><input id="price" type="number" value="540" step="10" min="0"></div>
+      <div class="sep"></div>
+      <h2>Tu forma de operar</h2>
+      <div class="row"><label>Porcentaje de acierto (%)</label><input id="wr" type="number" value="42" step="1" min="1" max="99"></div>
+      <div class="row"><label>Ratio beneficio / riesgo<small>1:2 → escribe 2</small></label><input id="rr" type="number" value="1.5" step="0.1" min="0.1"></div>
+      <div class="row"><label>Riesgo por operación (%)</label><input id="risk" type="number" value="1" step="0.25" min="0.05"></div>
+      <div class="row"><label>Operaciones por día</label><input id="tpd" type="number" value="2" step="1" min="1" max="20"></div>
+      <div class="sep"></div>
+      <button class="btn" style="width:100%;justify-content:center" id="run">Simular 10.000 challenges</button>
+      <p class="disclaimer">Simulación estadística con operaciones independientes. No es una garantía ni una recomendación de inversión.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Resultado</h2>
+      <div class="big">
+        <div class="kpi main"><div class="v" id="k-pass">–</div><div class="l">probabilidad de aprobar</div></div>
+        <div class="kpi"><div class="v" id="k-days">–</div><div class="l">días hasta aprobar (mediana)</div></div>
+        <div class="kpi"><div class="v" id="k-cost">–</div><div class="l">coste medio por cuenta aprobada</div></div>
+      </div>
+      <div class="bars"><div class="bar" id="bar"></div>
+        <div class="legend"><span><b style="background:var(--green)"></b>Aprueba <em id="l-pass"></em></span><span><b style="background:var(--amber)"></b>Pérdida diaria <em id="l-dd"></em></span><span><b style="background:var(--red)"></b>Pérdida máxima <em id="l-mdd"></em></span><span><b style="background:#6B7280"></b>Se acaba el tiempo <em id="l-time"></em></span></div>
+      </div>
+      <canvas id="cv" width="1200" height="520" aria-label="Curvas de 40 challenges simulados"></canvas>
+      <div class="insight" id="insight">Pulsa «Simular» para ver tus resultados.</div>
+      <table class="cmp" id="cmp"></table>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><h3>¿Y si tus números no son los que crees?</h3><p>Casi todos los traders sobreestiman su acierto y su ratio. Apunta tus operaciones en TradeDay y en una semana tendrás tus números <b>reales</b> por sesión, activo y día de la semana. Gratis, sin tarjeta.</p></div>
+    <a class="btn" href="/?utm_source=herramienta&utm_medium=web&utm_campaign=simulador-fondeo" onclick="try{posthog.capture('tool_cta',{tool:'simulador-fondeo'})}catch(e){}">Saber mis números reales →</a>
+  </div>
+
+  <article>
+    <h2>Cómo funciona el simulador de cuentas de fondeo</h2>
+    <p>Cada simulación es un challenge completo: operación a operación, con tu <strong>porcentaje de acierto</strong>, tu <strong>ratio beneficio/riesgo</strong> y tu <strong>riesgo por operación</strong> sobre el saldo inicial. Se aplican las tres reglas que suspenden a casi todo el mundo: el <strong>objetivo de beneficio</strong>, la <strong>pérdida diaria máxima</strong> y la <strong>pérdida máxima total</strong> (estática o arrastrada). Repetimos el proceso 10.000 veces y contamos cuántas veces apruebas y por qué suspendes las demás.</p>
+    <h2>Lo que suele enseñar</h2>
+    <ul>
+      <li><strong>Más riesgo no es aprobar antes.</strong> A partir de cierto punto, subir el riesgo por operación baja tu probabilidad porque una mala racha normal te lleva a la pérdida diaria.</li>
+      <li><strong>El coste real de una cuenta</strong> es el precio del challenge dividido por tu probabilidad de aprobar. Con un 25 % de probabilidad, una cuenta de 540 $ te cuesta de media 2.160 $.</li>
+      <li><strong>Tus números importan más que la prop firm.</strong> Un 5 % más de acierto o un poco más de ratio cambian el resultado más que cualquier regla.</li>
+    </ul>
+    <h2>¿De dónde saco mis números?</h2>
+    <p>De tu diario de trading. Si no lo llevas, tus números son una suposición. En <a href="/?utm_source=herramienta&utm_medium=web&utm_campaign=simulador-fondeo">TradeDay</a> registras cada operación en segundos y ves tu acierto, tu ratio, tu riesgo medio y en qué sesión o día pierdes más. También puedes practicar el challenge en el <a href="/backtesting">backtesting</a> con velas reales antes de pagarlo.</p>
+    <p class="disclaimer">Herramienta educativa. El trading conlleva riesgo de pérdida. Los resultados simulados no garantizan resultados futuros. Las reglas de cada prop firm cambian: revisa siempre sus condiciones oficiales.</p>
+  </article>
+</div>
+
+<footer><div class="wrap">
+  <a class="logo" href="/"><span class="logo-mark"></span>TradeDay</a>
+  <div class="links"><a href="/calculadora-lotaje">Calculadora de lotaje</a><a href="/trading-journal-prop-firms">Journal para prop firms</a><a href="/diario-de-trading">Diario de trading</a><a href="/metricas-de-trading">Métricas</a><a href="/privacidad">Privacidad</a></div>
+  <div>© 2026 TradeDay · Tu diario de trading online</div>
+</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const PRESETS={ftmo:{tgt:10,dd:5,mdd:10,mtype:'static',days:0,price:540},one:{tgt:10,dd:4,mdd:6,mtype:'trail',days:0,price:420},fut:{tgt:6,dd:0,mdd:4,mtype:'trail',days:0,price:150}};
+const q=new URLSearchParams(location.search);
+['acc','tgt','dd','mdd','days','price','wr','rr','risk','tpd'].forEach(k=>{if(q.get(k)!==null)$(k).value=q.get(k);});if(q.get('mtype'))$('mtype').value=q.get('mtype');
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));const p=PRESETS[b.dataset.p];if(p)Object.keys(p).forEach(k=>$(k).value=p[k]);if(b.dataset.p!=='custom')run();});
+document.querySelector('#presets button').classList.add('on');
+let seed=12345;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+function sim(o,N,keep){
+  let pass=0,fdd=0,fmdd=0,ftime=0;const days=[];const paths=[];
+  const maxDays=o.days>0?o.days:400;
+  for(let n=0;n<N;n++){
+    let eq=100,peak=100,d=0,res=null;const path=keep&&n<40?[100]:null;
+    while(!res){
+      d++;const dayStart=eq;
+      for(let t=0;t<o.tpd;t++){
+        const win=rnd()<o.wr;eq+=win?o.risk*o.rr:-o.risk;if(path)path.push(eq);
+        if(eq>peak)peak=eq;
+        const floor=o.mtype==='trail'?Math.min(peak-o.mdd,100):100-o.mdd; // arrastrada: sigue al máximo hasta llegar al saldo inicial (regla habitual)
+        if(o.dd>0&&dayStart-eq>=o.dd-1e-9){res='dd';break;}
+        if(eq<=floor+1e-9){res='mdd';break;}
+        if(eq>=100+o.tgt-1e-9){res='pass';break;}
+      }
+      if(!res&&d>=maxDays)res='time';
+    }
+    if(res==='pass'){pass++;days.push(d);}else if(res==='dd')fdd++;else if(res==='mdd')fmdd++;else ftime++;
+    if(path)paths.push({path,res});
+  }
+  days.sort((a,b)=>a-b);
+  return{pass:pass/N,fdd:fdd/N,fmdd:fmdd/N,ftime:ftime/N,med:days.length?days[Math.floor(days.length/2)]:null,paths};
+}
+function read(){return{acc:+$('acc').value||100000,tgt:+$('tgt').value||10,dd:Math.max(0,+$('dd').value||0),mdd:+$('mdd').value||10,mtype:$('mtype').value,days:Math.max(0,Math.round(+$('days').value||0)),price:Math.max(0,+$('price').value||0),wr:Math.min(.99,Math.max(.01,(+$('wr').value||45)/100)),rr:Math.max(.05,+$('rr').value||2),risk:Math.max(.05,+$('risk').value||1),tpd:Math.min(20,Math.max(1,Math.round(+$('tpd').value||2)))};}
+const pct=x=>x>.995&&x<1?'>99 %':x>0&&x<.005?'<0,5 %':(x*100).toLocaleString('es-ES',{maximumFractionDigits:x<.1?1:0})+' %';
+const money=x=>isFinite(x)?Math.round(x).toLocaleString('es-ES')+' $':'∞';
+function draw(r,o){
+  const c=$('cv'),g=c.getContext('2d'),W=c.width,H=c.height,P=50;g.clearRect(0,0,W,H);
+  let lo=100-o.mdd-1,hi=100+o.tgt+1;const maxLen=Math.max(...r.paths.map(p=>p.path.length));
+  const X=i=>P+(W-P-14)*i/Math.max(1,maxLen-1),Y=v=>H-26-(H-52)*(v-lo)/(hi-lo);
+  g.font='22px Inter,sans-serif';g.fillStyle='#6B7280';
+  [[100+o.tgt,'#22C55E','Objetivo'],[100,'#9BA3AF','Inicio'],[100-o.mdd,'#EF4444','Pérdida máx.']].forEach(([v,col,t])=>{g.strokeStyle=col;g.globalAlpha=.6;g.setLineDash([8,8]);g.beginPath();g.moveTo(P,Y(v));g.lineTo(W-14,Y(v));g.stroke();g.setLineDash([]);g.globalAlpha=1;g.fillStyle=col;g.fillText(t,P+6,Y(v)-8);});
+  r.paths.forEach(({path,res})=>{g.strokeStyle=res==='pass'?'#22C55E':res==='dd'?'#F59E0B':res==='mdd'?'#EF4444':'#6B7280';g.globalAlpha=.55;g.lineWidth=2;g.beginPath();path.forEach((v,i)=>{const y=Y(Math.max(lo,Math.min(hi,v)));i?g.lineTo(X(i),y):g.moveTo(X(i),y);});g.stroke();});
+  g.globalAlpha=1;g.fillStyle='#6B7280';g.fillText('40 challenges simulados · eje X = operaciones',P,H-4);
+}
+function run(){
+  const o=read();seed=987654321;
+  const r=sim(o,10000,true);
+  $('k-pass').textContent=pct(r.pass);$('k-pass').style.color=r.pass>=.5?'#4ADE80':r.pass>=.25?'#FBBF24':'#F87171';
+  $('k-days').textContent=r.med?r.med+' días':'–';
+  $('k-cost').textContent=r.pass>0?money(o.price/r.pass):'∞';
+  $('bar').innerHTML=`<i style="width:${r.pass*100}%;background:var(--green)"></i><i style="width:${r.fdd*100}%;background:var(--amber)"></i><i style="width:${r.fmdd*100}%;background:var(--red)"></i><i style="width:${r.ftime*100}%;background:#6B7280"></i>`;
+  $('l-pass').textContent=pct(r.pass);$('l-dd').textContent=pct(r.fdd);$('l-mdd').textContent=pct(r.fmdd);$('l-time').textContent=pct(r.ftime);
+  draw(r,o);
+  // comparar riesgos
+  const risks=[.25,.5,.75,1,1.5,2].filter(x=>x!==o.risk);risks.push(o.risk);risks.sort((a,b)=>a-b);
+  let best=null;const rows=risks.map(k=>{seed=987654321;const s=k===o.risk?r:sim({...o,risk:k},4000,false);if(!best||s.pass>best.p)best={k,p:s.pass,med:s.med};return{k,s};});
+  $('cmp').innerHTML='<tr><th>Riesgo por operación</th><th>Aprueba</th><th>Días (mediana)</th><th>Coste por cuenta</th></tr>'+rows.map(({k,s})=>`<tr class="${k===o.risk?'me':''}"><td>${k.toLocaleString('es-ES')} %${k===o.risk?' (tú)':''}</td><td>${pct(s.pass)}</td><td>${s.med||'–'}</td><td>${s.pass>0?money(o.price/s.pass):'∞'}</td></tr>`).join('');
+  const ev=o.wr*o.rr-(1-o.wr);
+  let msg='';
+  if(ev<=0)msg=`<b>Con un ${Math.round(o.wr*100)} % de acierto y ratio ${o.rr} tu esperanza es negativa</b> (${ev.toFixed(2)} R por operación): a la larga pierdes. Antes de pagar un challenge, mejora el acierto o el ratio. Necesitas al menos un <b>${Math.ceil(100/(1+o.rr))} % de acierto</b> con ese ratio para no perder.`;
+  else if(best&&best.k!==o.risk&&best.p>r.pass+.03)msg=`Con tus números, <b>arriesgar un ${best.k.toLocaleString('es-ES')} % por operación</b> sube tu probabilidad de aprobar a <b>${pct(best.p)}</b> (ahora ${pct(r.pass)})${best.med?`, aunque tardarías unos <b>${best.med} días</b>`:''}. ${r.fdd>r.fmdd?'Lo que más te suspende es la <b>pérdida diaria</b>: menos operaciones por día o menos riesgo te ayudan.':''}`;
+  else msg=`Tu riesgo actual es de los mejores para tus números. Tu esperanza es <b>+${ev.toFixed(2)} R por operación</b>. ${r.fdd>r.fmdd?'Tu principal peligro es la <b>pérdida diaria</b>: una regla de «máximo X pérdidas al día» te protege.':'Tu principal peligro es la <b>pérdida máxima</b> en una mala racha.'}`;
+  msg+=` <br><span style="color:#9BA3AF">¿Son tus números reales? <a href="/?utm_source=herramienta&utm_medium=web&utm_campaign=simulador-fondeo">Compruébalo gratis con tu diario →</a></span>`;
+  $('insight').innerHTML=msg;
+  try{posthog.capture('tool_used',{tool:'simulador-fondeo',pass:Math.round(r.pass*100),risk:o.risk,wr:Math.round(o.wr*100),rr:o.rr});}catch(e){}
+  try{const u=new URL(location.href);['acc','tgt','dd','mdd','days','price','wr','rr','risk','tpd'].forEach(k=>u.searchParams.set(k,$(k).value));u.searchParams.set('mtype',$('mtype').value);history.replaceState(null,'',u);}catch(e){}
+}
+$('run').onclick=run;
+run();
+})();
+</script>
+</body>
+</html>

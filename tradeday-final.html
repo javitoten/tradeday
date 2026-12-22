@@ -24,6 +24,7 @@
   k.forEach(function(x){var v=q.get('utm_'+x);if(v)o[x]=String(v).slice(0,100);});
   if(q.get('fbclid'))o.fbclid=1;
   if(q.get('gclid'))o.gclid=1;
+  var rc=(q.get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(rc.length>=4){localStorage.setItem('td_ref',JSON.stringify({code:rc,ts:Date.now()}));o.campaign=o.campaign||'referido';o.source=o.source||'referido';}
   var ref=document.referrer||'';
   if(Object.keys(o).length){o.ts=new Date().toISOString();o.path=location.pathname;if(ref&&!/tradeday\.me/i.test(ref))o.ref=ref.slice(0,200);localStorage.setItem('td_acq',JSON.stringify(o));}
   else if(!localStorage.getItem('td_acq')&&ref&&!/tradeday\.me|accounts\.google|supabase\.co/i.test(ref)){localStorage.setItem('td_acq',JSON.stringify({ref:ref.slice(0,200),ts:new Date().toISOString(),path:location.pathname}));}
@@ -2633,6 +2634,33 @@ html.td-scroll-lock,html.td-scroll-lock body,html.td-scroll-lock .main-content,h
   #view-study .st-mbar{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   #view-study .st-pan{z-index:150}
 }
+/* ── Referidos «Invita y gana» (22-dic-2026) ── */
+.ref-modal{max-width:460px;width:calc(100vw - 24px);position:relative;padding:26px 24px 20px}
+.ref-x{position:absolute;top:12px;right:12px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer}
+.ref-hero{text-align:center}
+.ref-gift{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#22C55E55,#22C55E14);border:1px solid #22C55E55;color:#4ADE80;font-size:26px;box-shadow:0 0 30px #22C55E33}
+.ref-hero h3{font-size:19px;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+.ref-hero p{font-size:13px;color:var(--text2);line-height:1.55;margin:0}
+.ref-hero b{color:var(--text)}
+.ref-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 14px}
+.ref-steps div{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 8px;font-size:11.5px;color:var(--text2);text-align:center;line-height:1.35}
+.ref-steps span{display:flex;width:20px;height:20px;border-radius:50%;background:#22C55E26;color:#4ADE80;font-weight:800;font-size:11px;align-items:center;justify-content:center;margin:0 auto 6px}
+.ref-link{display:flex;gap:8px}
+.ref-link input{flex:1;min-width:0;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:9px 11px;color:var(--text);font-size:13px;font-family:inherit}
+.ref-share{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.ref-share button{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:8px 4px;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit}
+.ref-share button:hover{color:var(--text);border-color:var(--border3)}
+.ref-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.ref-stats div{text-align:center;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px}
+.ref-stats b{display:block;font-size:18px}
+.ref-stats small{font-size:11px;color:var(--text3)}
+.ref-fine{font-size:10.5px;color:var(--text3);line-height:1.5;margin:12px 0 0}
+#si-referral i{color:#4ADE80}
+#ref-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:10px;background:#0E1A12;border:1px solid #22C55E66;border-radius:14px;padding:10px 12px 10px 14px;box-shadow:0 14px 40px #000a,0 0 30px #22C55E22;font-size:13px;color:#D1FAE5;max-width:calc(100vw - 20px)}
+#ref-bar>i{color:#4ADE80;font-size:18px}
+#ref-bar button{background:#22C55E;color:#052C14;border:none;border-radius:9px;padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
+#ref-bar button.x{background:none;color:#86EFAC;padding:4px}
+@media(max-width:560px){#ref-bar{font-size:12px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -3329,6 +3357,8 @@ function initLandingFX(){
       <a href="/plan-de-trading" style="color:var(--text2)">Plan de trading</a>
       <a href="/disciplina-en-trading" style="color:var(--text2)">Disciplina</a>
       <a href="/trading-journal-prop-firms" style="color:var(--text2)">Journal para prop firms</a>
+      <a href="/simulador-fondeo" style="color:var(--text2)">Simulador de challenge</a>
+      <a href="/calculadora-lotaje" style="color:var(--text2)">Calculadora de lotaje</a>
       <a href="/psicologia-del-trading" style="color:var(--text2)">Psicología del trading</a>
       <a href="/blog/" style="color:var(--text2)">Blog</a>
       <a href="https://www.trustpilot.com/review/tradeday.me" target="_blank" rel="noopener" style="color:var(--text2)">Opiniones en Trustpilot</a>
@@ -3602,6 +3632,7 @@ function initLandingFX(){
         <div class="sidebar-divider"></div>
         <div class="sidebar-item" onclick="gotoView('plan')" id="si-plan"><i class="ti ti-target"></i>Mi plan</div>
         <div class="sidebar-item" onclick="gotoView('routine')" id="si-routine"><i class="ti ti-sun"></i>Mi rutina</div>
+        <div class="sidebar-item" onclick="openReferral()" id="si-referral"><i class="ti ti-gift"></i>Invita y gana</div>
         <div class="sidebar-item" onclick="gotoView('config')" id="si-config"><i class="ti ti-settings"></i>Configuración</div>
         <div class="sidebar-item" onclick="openChoice()"><i class="ti ti-plus"></i>Nueva entrada</div>
         <div class="sidebar-item mobile-only-item" onclick="doLogout()"><i class="ti ti-logout"></i>Cerrar sesión</div>
@@ -6311,6 +6342,7 @@ async function loadProfile(){
   renderWelcome();
   try{rebuildTechDropdowns();}catch(_){}
   saveAcquisition();
+  try{if(typeof tdClaimReferral==='function')tdClaimReferral();}catch(_){}
 }
 
 /* ── SUSCRIPCIÓN (Stripe): Free vs Premium ── */
@@ -6323,6 +6355,7 @@ async function loadSubscription(){
 // que salta RLS) tras confirmar el pago con Stripe. El cliente nunca puede escribir aquí,
 // así que un usuario no puede marcarse Premium a si mismo manipulando el navegador.
 function isPremiumUser(){
+  if(currentSubscription&&currentSubscription.plan==='bonus'&&currentSubscription.current_period_end&&Date.parse(currentSubscription.current_period_end)<Date.now())return false; // Premium regalado (referidos) vencido
   return !!(currentSubscription&&['active','trialing'].includes(currentSubscription.status));
 }
 // Gate reutilizable para cualquier función Premium: si el usuario no es Premium,
@@ -6360,6 +6393,8 @@ function openPricingModal(){
   if(cbtn)cbtn.innerHTML=trialOffer?'<i class="ti ti-gift"></i>Empezar 7 días gratis':'<i class="ti ti-crown"></i>Continuar con Premium';
   const tb=document.getElementById('pp-trial-banner');
   if(tb)tb.style.display=trialOffer?'flex':'none';
+  if(tb&&tb.dataset.orig){const d0=tb.querySelector('div');if(d0)d0.innerHTML=tb.dataset.orig;}
+  try{if(!trialOffer&&typeof refPricingCue==='function')refPricingCue();}catch(_){}
   showPricingScreen(1);
   openModal('modal-pricing');
   // Durante la oferta activa (OFFER): franja visible en planes + código ya aplicado al Mensual.
@@ -6568,12 +6603,15 @@ function updateSubscriptionUI(){
     const dEl=document.getElementById('cfg-sub-premium-detail');
     if(dEl)dEl.textContent='';
   }
+  const pb=document.getElementById('cfg-portal-btn');if(pb)pb.style.display=(currentSubscription&&currentSubscription.plan==='bonus'&&!currentSubscription.stripe_subscription_id)?'none':'';
   if(premium&&currentSubscription){
     const detailEl=document.getElementById('cfg-sub-premium-detail');
     if(detailEl){
+      if(currentSubscription.plan==='bonus'){const d=new Date(currentSubscription.current_period_end);detailEl.textContent=(lang==='en'?'Free Premium for inviting friends · until ':'Premium regalado por invitar amigos · hasta ')+d.toLocaleDateString(lang==='en'?'en-GB':'es-ES',{day:'numeric',month:'long'});}
+      else{
       const planLabel=window.t(currentSubscription.plan==='annual'?'Plan Anual':'Plan Mensual');
       const renews=window.t(currentSubscription.cancel_at_period_end?'Se cancelará al final del periodo actual':'Renovación automática activa');
-      detailEl.textContent=`${planLabel} · ${renews}`;
+      detailEl.textContent=`${planLabel} · ${renews}`;}
     }
   }
 }
@@ -14976,6 +15014,8 @@ var I18N_EN = {
   'Calendario':'Calendar',
   'Plan de trading':'Trading plan',
   'Journal para prop firms':'Journal for prop firms',
+  'Simulador de challenge':'Challenge simulator',
+  'Calculadora de lotaje':'Position size calculator',
   'Psicología del trading':'Trading psychology',
   'Opiniones en Trustpilot':'Reviews on Trustpilot',
   'Sobre TradeDay':'About TradeDay',
@@ -15287,6 +15327,7 @@ var I18N_EN = {
   'Estadísticas rápidas':'Quick stats',
   'Estructura':'Structure',
   'Estudio':'Study',
+  'Invita y gana':'Invite & earn',
   'Euforia':'Euphoria',
   'Euforia tras ganar':'Euphoria after a win',
   'Evitar operar por autocontrol':'Not trading, by choice',
@@ -16461,6 +16502,89 @@ function cycleLang(){ setLang(lang==='en' ? 'es' : 'en'); }
 })();
 </script>
 <script>
+/* ══ REFERIDOS «Invita y gana» (22-dic-2026) ══
+   Enlace personal tradeday.me/?ref=CÓDIGO (tablas ref_codes / referrals; RPC td_my_ref_code, td_ref_info, td_claim_referral, td_my_referrals).
+   Invitado: primer mes de Premium gratis en el plan mensual (cupón TDREF1M en create-checkout-session v18).
+   El que invita: 1 mes gratis cuando el invitado paga su primera factura (Edge Function referral-rewards, cron diario):
+   crédito de 9,99 € en Stripe si ya paga, o 30 días de Premium regalado (subscriptions plan 'bonus') si no. */
+const REF={code:null,stats:null,invited:false,claimed:false};
+function refStored(){try{const o=JSON.parse(localStorage.getItem('td_ref')||'null');if(o&&o.code&&Date.now()-o.ts<60*86400000)return o.code;}catch(_){}return null;}
+async function tdClaimReferral(){
+  if(!currentUser||REF.claimed)return;REF.claimed=true;
+  const code=refStored();
+  try{
+    if(code){const{data}=await sb.rpc('td_claim_referral',{p_code:code});if(data){try{posthog.capture('referral_claimed',{code});}catch(_){}}try{localStorage.removeItem('td_ref');}catch(_){}}
+    const{data:st}=await sb.rpc('td_my_referrals');if(st){REF.stats=st;REF.invited=!!st.invited;}
+  }catch(e){console.warn('[ref]',e);}
+}
+function refLink(){return 'https://tradeday.me/?ref='+(REF.code||'');}
+async function refEnsureCode(){if(REF.code)return REF.code;const{data,error}=await sb.rpc('td_my_ref_code');if(error)throw error;REF.code=data;return data;}
+function refPricingCue(){
+  const tb=document.getElementById('pp-trial-banner');if(!tb)return;
+  const d0=tb.querySelector('div');if(d0&&!tb.dataset.orig)tb.dataset.orig=d0.innerHTML;
+  const hadSub=currentSubscription&&currentSubscription.stripe_subscription_id;
+  if(!REF.invited||hadSub||isPremiumUser()){if(d0&&tb.dataset.orig)d0.innerHTML=tb.dataset.orig;return;}
+  tb.style.display='flex';
+  const d=tb.querySelector('div');if(d)d.innerHTML=tdL('<strong style="color:var(--text)">Te ha invitado un amigo: tu primer mes es gratis</strong> en el plan mensual. Se aplica solo al pagar; cancela cuando quieras.','<strong style="color:var(--text)">A friend invited you: your first month is free</strong> on the monthly plan. Applied automatically at checkout; cancel anytime.');
+  try{if(typeof selectPricingPlan==='function')selectPricingPlan('monthly');else selectedPricingPlan='monthly';}catch(_){}
+}
+function refModalEl(){
+  let m=document.getElementById('modal-referral');if(m)return m;
+  m=document.createElement('div');m.id='modal-referral';m.className='modal-overlay';m.style.display='none';m.setAttribute('data-no-i18n','');
+  m.onclick=e=>{if(e.target===m)closeModal('modal-referral');};
+  document.body.appendChild(m);return m;
+}
+async function openReferral(){
+  closeMobileSidebar&&closeMobileSidebar();
+  const m=refModalEl();
+  m.innerHTML=`<div class="modal ref-modal"><button class="ref-x" onclick="closeModal('modal-referral')"><i class="ti ti-x"></i></button>
+    <div class="ref-hero"><div class="ref-gift"><i class="ti ti-gift"></i></div>
+      <h3>${tdL('Invita a un amigo y ganad los dos','Invite a friend and you both win')}</h3>
+      <p>${tdL('Tu amigo tiene <b>el primer mes de Premium gratis</b>. Y cuando pague su primera mensualidad, <b>tú también ganas un mes gratis</b>. Sin límite: 5 amigos = 5 meses.','Your friend gets <b>the first month of Premium free</b>. When they pay their first month, <b>you get a free month too</b>. No limit: 5 friends = 5 months.')}</p></div>
+    <div class="ref-steps"><div><span>1</span>${tdL('Comparte tu enlace','Share your link')}</div><div><span>2</span>${tdL('Se registra y prueba Premium gratis','They sign up and try Premium free')}</div><div><span>3</span>${tdL('Cuando paga, ganas 1 mes','When they pay, you earn 1 month')}</div></div>
+    <div class="ref-link"><input id="ref-link-inp" readonly value="${tdL('Generando tu enlace…','Generating your link…')}"><button class="btn btn-primary btn-sm" id="ref-copy" onclick="refCopy()"><i class="ti ti-copy"></i>${tdL('Copiar','Copy')}</button></div>
+    <div class="ref-share">
+      <button onclick="refShare('wa')"><i class="ti ti-brand-whatsapp"></i>WhatsApp</button>
+      <button onclick="refShare('tg')"><i class="ti ti-brand-telegram"></i>Telegram</button>
+      <button onclick="refShare('x')"><i class="ti ti-brand-x"></i>X</button>
+      <button onclick="refShare('native')"><i class="ti ti-share"></i>${tdL('Más','More')}</button>
+    </div>
+    <div class="ref-stats" id="ref-stats"></div>
+    <p class="ref-fine">${tdL('Tu amigo debe registrarse con tu enlace (en los 60 días siguientes) y ser nuevo en TradeDay. El mes gratis del invitado aplica al plan mensual. Si ya pagas Premium, tu mes se descuenta de tu próxima factura; si no, se activa Premium 30 días.','Your friend must sign up with your link (within 60 days) and be new to TradeDay. The friend\'s free month applies to the monthly plan. If you already pay Premium, your month is credited on your next invoice; otherwise Premium is activated for 30 days.')}</p>
+  </div>`;
+  openModal('modal-referral');
+  try{posthog.capture('referral_open');}catch(_){}
+  try{await refEnsureCode();const i=document.getElementById('ref-link-inp');if(i)i.value=refLink();}catch(e){const i=document.getElementById('ref-link-inp');if(i)i.value=tdL('No se pudo crear el enlace. Inténtalo de nuevo.','Could not create the link. Try again.');}
+  try{const{data:st}=await sb.rpc('td_my_referrals');if(st){REF.stats=st;}}catch(_){}
+  const s=REF.stats||{signed:0,subscribed:0,rewarded:0};const box=document.getElementById('ref-stats');
+  if(box)box.innerHTML=`<div><b>${s.signed||0}</b><small>${tdL('registrados','signed up')}</small></div><div><b>${s.subscribed||0}</b><small>${tdL('suscritos','subscribed')}</small></div><div><b>${s.rewarded||0}</b><small>${tdL('meses ganados','months earned')}</small></div>`;
+}
+function refMsg(){return tdL('Uso TradeDay para llevar mi diario de trading y ver mis errores con datos. Con mi enlace tienes el primer mes de Premium gratis: ','I use TradeDay as my trading journal to spot my mistakes with data. With my link you get the first month of Premium free: ')+refLink();}
+async function refCopy(){try{await refEnsureCode();await navigator.clipboard.writeText(refLink());const b=document.getElementById('ref-copy');if(b){b.innerHTML='<i class="ti ti-check"></i>'+tdL('Copiado','Copied');setTimeout(()=>{b.innerHTML='<i class="ti ti-copy"></i>'+tdL('Copiar','Copy');},1800);}try{posthog.capture('referral_share',{via:'copy'});}catch(_){}}catch(_){const i=document.getElementById('ref-link-inp');if(i){i.select();}}}
+async function refShare(via){
+  try{await refEnsureCode();}catch(_){return;}
+  const t=encodeURIComponent(refMsg()),u=encodeURIComponent(refLink());
+  try{posthog.capture('referral_share',{via});}catch(_){}
+  if(via==='native'&&navigator.share){try{await navigator.share({title:'TradeDay',text:refMsg()});}catch(_){}return;}
+  const url=via==='wa'?'https://wa.me/?text='+t:via==='tg'?'https://t.me/share/url?url='+u+'&text='+encodeURIComponent(refMsg().replace(refLink(),'')):via==='x'?'https://twitter.com/intent/tweet?text='+t:null;
+  if(url)window.open(url,'_blank','noopener');else refCopy();
+}
+/* Landing: aviso «X te invita» cuando se entra con ?ref= y no hay sesión */
+(function refLanding(){
+  const code=refStored();if(!code)return;
+  const show=async()=>{
+    if(typeof currentUser!=='undefined'&&currentUser)return;
+    let name='';try{const{data}=await sb.rpc('td_ref_info',{p_code:code});name=data||'';}catch(_){}
+    if(!name)return; // código inexistente
+    if(name==='Un amigo')name=tdL('Un amigo','A friend');
+    if(document.getElementById('ref-bar'))return;
+    const b=document.createElement('div');b.id='ref-bar';b.setAttribute('data-no-i18n','');
+    b.innerHTML=`<i class="ti ti-gift"></i><span>${tdL('<b>'+esc(name)+'</b> te invita a TradeDay: <b>primer mes de Premium gratis</b>','<b>'+esc(name)+'</b> invited you to TradeDay: <b>first month of Premium free</b>')}</span><button onclick="showScreen('signup')">${tdL('Crear cuenta','Sign up')}</button><button class="x" onclick="this.parentNode.remove()" aria-label="Cerrar"><i class="ti ti-x"></i></button>`;
+    document.body.appendChild(b);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(show,1200));else setTimeout(show,1200);
+})();
+
 /* ══ ESTUDIO (20-dic-2026) ══ Biblioteca de estudios + editor por bloques + modelos animados (solo Premium).
    El código vive en /estudio.css, /estudio-motor.js y /estudio.js (fuente en 3_ESTUDIO_DEV/) y se carga al entrar.
    Tablas studies / study_folders; imágenes en trade-images/<uid>/study/. */
