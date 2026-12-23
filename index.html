@@ -16591,7 +16591,7 @@ async function refShare(via){
 /* ══ ESTUDIO (20-dic-2026) ══ Biblioteca de estudios + editor por bloques + modelos animados. Free limitado (23-dic-2026): 2 estudios + ejemplo, 5 imágenes por estudio y 1 modelo animado (el que quiera) en total (límites en estudio.js; el de estudios también en BD, trigger td_studies_limit).
    El código vive en /estudio.css, /estudio-motor.js y /estudio.js (fuente en 3_ESTUDIO_DEV/) y se carga al entrar.
    Tablas studies / study_folders; imágenes en trade-images/<uid>/study/. */
-const STUDY_V='20261223b';let _tdStudyApp=null,_tdStudyLoading=null;
+const STUDY_V='20261223c';let _tdStudyApp=null,_tdStudyLoading=null;
 function tdLoadStudy(){
   if(window.TDStudy&&window.TDModels)return Promise.resolve();
   if(_tdStudyLoading)return _tdStudyLoading;
