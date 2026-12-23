@@ -41,7 +41,7 @@ const I={
   t1:'Ponle un nombre a tu estudio',t1d:'Por ejemplo: «Barrido de liquidez en Londres».',t2:'Escribe tu primera anotación',t2d:'Escribe directamente. Pulsa «/» para ver todos los bloques.',
   t3:'Añade una captura de tu gráfico',t3d:'Pégala con Cmd/Ctrl+V, arrástrala aquí o usa este botón.',t4:'Inserta un modelo animado',t4d:'Desde «＋» → Modelo animado. Puedes reproducirlo fase a fase.',
   t5:'Organiza tu estudio y programa un repaso',t5d:'Estado, carpeta, etiquetas y fecha de repaso. Todo es opcional.',
-  gateT:'Estudio es parte de TradeDay Premium',gateTx:'Crea tu propia biblioteca de trading: análisis, capturas, conclusiones y modelos animados de Order Block, FVG, BOS, CHOCH, barridos de liquidez y AMD.',gateBtn:'Ver Premium',planFree:'Plan Free',limStudies:'{0}/{1} estudio',limImages:'{0}/{1} imágenes',seePremium:'Premium: sin límites',limT:'Has llegado al límite del plan Free',limStudiesTx:'Con el plan Free puedes tener {0} estudio (además del ejemplo). Hazte Premium para crear todos los que quieras.',limImagesTx:'Con el plan Free puedes guardar {0} imágenes en Estudio. Hazte Premium para subir sin límite.',limModelsTx:'Con el plan Free puedes usar el modelo animado de Order Block. Hazte Premium para desbloquear FVG, BOS, CHOCH, barridos de liquidez y AMD.',notNow:'Ahora no',goPremium:'Ver Premium',lockedModel:'Premium',
+  gateT:'Estudio es parte de TradeDay Premium',gateTx:'Crea tu propia biblioteca de trading: análisis, capturas, conclusiones y 12 modelos animados: Order Block, FVG, Breaker, OTE, oferta y demanda, BOS, CHOCH y más.',gateBtn:'Ver Premium',planFree:'Plan Free',limStudies:'{0}/{1} estudios',limImages:'{0} imágenes por estudio',seePremium:'Premium: sin límites',limT:'Has llegado al límite del plan Free',limStudiesTx:'Con el plan Free puedes tener {0} estudios (además del ejemplo). Hazte Premium para crear todos los que quieras.',limImagesTx:'Con el plan Free puedes añadir {0} imágenes por estudio. Hazte Premium para subir sin límite.',limModelsTx:'Con el plan Free puedes usar {0} modelo animado (el que quieras). Hazte Premium para usar todos los modelos en todos tus estudios.',notNow:'Ahora no',goPremium:'Ver Premium',lockedModel:'Premium',limModels:'{0}/{1} modelo animado',modelsFreeNote:'Plan Free: puedes insertar {0} modelo animado en total. Míralos todos y elige.',
   undo:'Deshacer',redo:'Rehacer',copyOf:'Copia de',due:'Repasar',today:'hoy',ago:'hace {0}',min:'{0} min',h:'{0} h',d:'{0} d'},
  en:{title:'Study',subtitle:'Your space to learn, analyse and improve.',newStudy:'New study',search:'Search titles and content…',
   all:'All studies',recent:'Recent',fav:'Favourites',review:'Due for review',archived:'Archived',trash:'Trash',folders:'Folders',tags:'Tags',newFolder:'New folder',
@@ -72,7 +72,7 @@ const I={
   t1:'Give your study a name',t1d:'For example: "London liquidity sweep".',t2:'Write your first note',t2d:'Just type. Press "/" to see all blocks.',
   t3:'Add a screenshot of your chart',t3d:'Paste it with Cmd/Ctrl+V, drop it here or use this button.',t4:'Insert an animated model',t4d:'From "＋" → Animated model. Play it phase by phase.',
   t5:'Organise your study and schedule a review',t5d:'Status, folder, tags and review date. All optional.',
-  gateT:'Study is part of TradeDay Premium',gateTx:'Build your own trading library: analyses, screenshots, conclusions and animated models of Order Blocks, FVGs, BOS, CHOCH, liquidity sweeps and AMD.',gateBtn:'See Premium',planFree:'Free plan',limStudies:'{0}/{1} study',limImages:'{0}/{1} images',seePremium:'Premium: no limits',limT:'You\'ve reached the Free plan limit',limStudiesTx:'On the Free plan you can have {0} study (plus the example). Go Premium to create as many as you want.',limImagesTx:'On the Free plan you can store {0} images in Study. Go Premium for unlimited uploads.',limModelsTx:'On the Free plan you can use the Order Block animated model. Go Premium to unlock FVG, BOS, CHOCH, liquidity sweeps and AMD.',notNow:'Not now',goPremium:'See Premium',lockedModel:'Premium',
+  gateT:'Study is part of TradeDay Premium',gateTx:'Build your own trading library: analyses, screenshots, conclusions and 12 animated models: Order Block, FVG, Breaker, OTE, supply & demand, BOS, CHOCH and more.',gateBtn:'See Premium',planFree:'Free plan',limStudies:'{0}/{1} studies',limImages:'{0} images per study',seePremium:'Premium: no limits',limT:'You\'ve reached the Free plan limit',limStudiesTx:'On the Free plan you can have {0} studies (plus the example). Go Premium to create as many as you want.',limImagesTx:'On the Free plan you can add {0} images per study. Go Premium for unlimited uploads.',limModelsTx:'On the Free plan you can use {0} animated model (any one you like). Go Premium to use every model in all your studies.',notNow:'Not now',goPremium:'See Premium',lockedModel:'Premium',limModels:'{0}/{1} animated model',modelsFreeNote:'Free plan: you can insert {0} animated model in total. Preview them all and choose.',
   undo:'Undo',redo:'Redo',copyOf:'Copy of',due:'Review',today:'today',ago:'{0} ago',min:'{0} min',h:'{0} h',d:'{0} d'}
 };
 let LANG='es';
@@ -175,6 +175,7 @@ function localStore(){
     async uploadImage(file){const{main}=await prepImage(file);const key='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await idbOp('readwrite',st=>st.put(main,key));return{url:'idb:'+key};},
     async resolveImage(url){if(!/^idb:/.test(url))return url;if(urlCache.has(url))return urlCache.get(url);const b=await idbOp('readonly',st=>st.get(url.slice(4)));if(!b)return'';const u=URL.createObjectURL(b);urlCache.set(url,u);return u;},
     async removeImages(urls){for(const u of urls){if(/^idb:/.test(u))try{await idbOp('readwrite',st=>st.delete(u.slice(4)));}catch(_){}}},
+    async countModels(exclude){let n=0;load().studies.forEach(s=>{if(s.id===exclude||s.deleted_at)return;const k=((s.doc&&s.doc.blocks)||[]).filter(b=>b&&b.type==='model').length;n+=s.is_demo?Math.max(0,k-1):k;});return n;},
     async countImages(exclude){let n=0;load().studies.forEach(s=>{if(s.id===exclude)return;const urls=new Set();((s.doc&&s.doc.blocks)||[]).forEach(b=>{if(b&&b.type==='img')(b.items||[]).forEach(i=>{if(i&&i.url&&!/^data:/.test(i.url)){n++;urls.add(i.url);}});});if(s.cover&&s.cover.type==='image'&&s.cover.url&&!/^data:/.test(s.cover.url)&&!urls.has(s.cover.url))n++;});return n;},
     async copyImages(urls){const map={};for(const u of urls){if(!/^idb:/.test(u))continue;const b=await idbOp('readonly',st=>st.get(u.slice(4)));if(!b)continue;const key='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await idbOp('readwrite',st=>st.put(b,key));map[u]='idb:'+key;}return map;}
   };
@@ -202,6 +203,7 @@ function supabaseStore(sb,user,SUPA_URL){
       const path=`${base}${mark}.${ext}`;const{error}=await st.upload(path,main,{contentType:main.type,cacheControl:'31536000'});if(error)throw error;return{url:pubBase+path};},
     async resolveImage(url,thumb){const p0=pathOf(url);if(!p0)return url;let p=p0;if(thumb){const m=/^(.*)_(m|mj)\.[a-z0-9]+$/i.exec(p0);if(m)p=`${m[1]}_t.${m[2]==='m'?'webp':'jpg'}`;}
       const c=sig.get(p);if(c&&c.exp>Date.now())return c.u;const{data,error}=await sb.storage.from(B).createSignedUrl(p,604800);if(error||!data){if(thumb)return this.resolveImage(url,false);return'';}sig.set(p,{u:data.signedUrl,exp:Date.now()+6*86400000});return data.signedUrl;},
+    async countModels(exclude){const{data,error}=await sb.rpc('td_study_model_count',exclude?{p_exclude:exclude}:{});if(error)throw error;return data||0;},
     async countImages(exclude){const{data,error}=await sb.rpc('td_study_image_count',exclude?{p_exclude:exclude}:{});if(error)throw error;return data||0;},
     async copyImages(urls){const st=sb.storage.from(B),map={};for(const u of urls){const p=pathOf(u);if(!p||!p.startsWith(user.id+'/study/'))continue;const m=/^(.*)_(m|mj)\.([a-z0-9]+)$/i.exec(p);
         const base=`${user.id}/study/${Date.now()}_${Math.random().toString(36).slice(2,8)}`;const np=m?`${base}_${m[2]}.${m[3]}`:`${base}.${(p.split('.').pop()||'webp')}`;
@@ -227,7 +229,7 @@ const ssSet=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setI
 function mount(root,opts){
   if(ST)destroy();
   LANG=opts.lang==='en'?'en':'es';
-  const LIM=Object.assign({studies:1,images:10,models:['order-block']},opts.limits||{});
+  const LIM=Object.assign({studies:2,imagesPerStudy:5,models:1},opts.limits||{});
   ST={lim:opts.premium?null:LIM,root,opts,store:opts.store,studies:[],folders:[],view:'all',folder:null,tags:new Set(),q:'',cat:'',status:'',sort:'edited',layout:lsGet('td_study_layout')||'grid',cur:null,players:new Map(),listeners:[]};
   root.classList.add('st-app');
   on(document,'selectionchange',onSelChange);
@@ -348,7 +350,7 @@ async function newStudy(){
   ST.studies.push(metaOf(row));track('study_created');await openStudy(row.id,false,true);return true;
 }
 async function duplicateStudy(id){if(!canCreateStudy())return;const full=await ST.store.getStudy(id);if(!full)return;let doc=full.doc,cover=full.cover;
-  const urls=[...imgUrlsOf(doc&&doc.blocks,cover)];if(ST.lim&&urls.length&&(await imagesUsed(null))+urls.length>ST.lim.images){upsell('images');return;}let copied=false;
+  const urls=[...imgUrlsOf(doc&&doc.blocks,cover)];if(ST.lim){if(urls.length>ST.lim.imagesPerStudy){upsell('images');return;}const nm=((doc&&doc.blocks)||[]).filter(b=>b.type==='model').length;if(nm&&(await modelsUsed(null))+nm>ST.lim.models){upsell('models');return;}}let copied=false;
   if(urls.length&&ST.store.copyImages){let map={};try{map=await ST.store.copyImages(urls);copied=true;}catch(e){console.warn(e);toast(t('saveErr'));return;}
     doc=JSON.parse(JSON.stringify(doc||{schema:1,blocks:[]}));(doc.blocks||[]).forEach(b=>{if(b.type==='img')b.items.forEach(i=>{if(map[i.url])i.url=map[i.url];});});if(cover&&map[cover.url])cover=Object.assign({},cover,{url:map[cover.url]});}
   let row;try{row=await ST.store.createStudy({title:(t('copyOf')+' '+(full.title||t('untitled'))).slice(0,300),doc,cover,category:full.category,tags:full.tags,folder_id:full.folder_id,status:full.status,search_text:full.search_text});}catch(e){if(copied&&ST.store.removeImages)ST.store.removeImages([...imgUrlsOf(doc.blocks,cover)]).catch(()=>{});if(isLimitErr(e)){upsell('studies');return;}toast(t('saveErr'));return;}ST.studies.push(metaOf(row));toast(t('duplicated'));if(!ST.cur)renderLibrary();}
@@ -356,16 +358,20 @@ const metaOf=r=>{const o=Object.assign({},r);delete o.doc;return o;};
 /* ── Plan Free: límites (Premium = ST.lim null) ── */
 const ownCount=()=>ST.studies.filter(s=>!s.is_demo&&!s.deleted_at).length;
 function canCreateStudy(){if(!ST.lim)return true;if(ownCount()>=ST.lim.studies){upsell('studies');return false;}return true;}
-function modelAllowed(id){return !ST.lim||ST.lim.models.includes(id);}
+function modelAllowed(){return true;} // Free: cualquier modelo, pero solo ST.lim.models en total
+/* modelos usados: bloques de modelo en estudios propios + los añadidos al ejemplo (el suyo de serie no cuenta) */
+function curModelCount(C){const n=C.blocks.filter(b=>b.type==='model').length;return C.row.is_demo?Math.max(0,n-1):n;}
+async function modelsUsed(excludeId){try{return await ST.store.countModels(excludeId);}catch(e){console.warn('[estudio] contar modelos',e);return 0;}}
+async function modelsLeft(){if(!ST.lim)return Infinity;return ST.lim.models-((await modelsUsed(ST.cur?ST.cur.row.id:null))+(ST.cur?curModelCount(ST.cur):0));}
 function isLimitErr(e){return /td_study_limit/.test(String((e&&(e.message||e.details))||e||''));}
 function upsell(kind){track('study_limit_hit',{kind});const d=document.createElement('div');d.className='st-conf';d.setAttribute('data-no-i18n','');
-  const tx=kind==='images'?t('limImagesTx',ST.lim.images):kind==='models'?t('limModelsTx'):t('limStudiesTx',ST.lim.studies);
+  const tx=kind==='images'?t('limImagesTx',ST.lim.imagesPerStudy):kind==='models'?t('limModelsTx',ST.lim.models):t('limStudiesTx',ST.lim.studies);
   d.innerHTML=`<div class="box st-up"><div class="st-up-ic">♛</div><b>${esc(t('limT'))}</b><p>${esc(tx)}</p><div class="acts"><button class="st-btn" data-a="0">${esc(t('notNow'))}</button><button class="st-btn pri" data-a="1">${esc(t('goPremium'))}</button></div></div>`;
   d.onclick=e=>{const b=e.target.closest('[data-a]');if(b||e.target===d){d.remove();if(b&&b.dataset.a==='1'){track('study_upgrade_click',{kind});ST.opts.onUpgrade&&ST.opts.onUpgrade(kind);}}};document.body.appendChild(d);}
 async function imagesUsed(excludeId){try{return await ST.store.countImages(excludeId);}catch(e){console.warn('[estudio] contar imágenes',e);return 0;}}
 function curImageCount(C){const urls=new Set();let n=0;C.blocks.forEach(b=>{if(b.type==='img')b.items.forEach(i=>{if(i.url&&/^data:/.test(i.url))return;n++;if(i.url)urls.add(i.url);});});if(C.row.cover&&C.row.cover.type!=='auto'&&C.row.cover.url&&!urls.has(C.row.cover.url)&&!/^data:/.test(C.row.cover.url))n++;return n;}
-async function planChip(){const el=$('#st-plan',ST.root);if(!el||!ST.lim)return;const used=await imagesUsed(null);if(!el.isConnected)return;
-  el.innerHTML=`<b>${esc(t('planFree'))}</b> · ${esc(t('limStudies',Math.min(ownCount(),99),ST.lim.studies))} · ${esc(t('limImages',used,ST.lim.images))} · <a data-a="up">${esc(t('seePremium'))} →</a>`;}
+async function planChip(){const el=$('#st-plan',ST.root);if(!el||!ST.lim)return;const mu=await modelsUsed(null);if(!el.isConnected)return;
+  el.innerHTML=`<b>${esc(t('planFree'))}</b> · ${esc(t('limStudies',Math.min(ownCount(),99),ST.lim.studies))} · ${esc(t('limImages',ST.lim.imagesPerStudy))} · ${esc(t('limModels',Math.min(mu,99),ST.lim.models))} · <a data-a="up">${esc(t('seePremium'))} →</a>`;}
 /* Imágenes propias del estudio (las data: del ejemplo no cuentan) */
 function imgUrlsOf(blocks,cover){const u=new Set();(blocks||[]).forEach(b=>{if(b&&b.type==='img')(b.items||[]).forEach(i=>{if(i&&i.url&&!/^data:/.test(i.url))u.add(i.url);});});if(cover&&cover.url&&!/^data:/.test(cover.url))u.add(cover.url);return u;}
 async function purgeStudy(id){let full=null;try{full=await ST.store.getStudy(id);}catch(_){}await ST.store.deleteStudy(id);
@@ -608,12 +614,12 @@ function chooseBlock(k,afterId,slash){const C=ST.cur;const cur=afterId&&C.blocks
   if(k==='hr'){if(replace){convertBlock(cur.id,'hr');insertBlock(cur.id,{id:bid(),type:'p',html:''},'start');}else{const h=insertBlock(afterId,{id:bid(),type:'hr'});insertBlock(h.id,{id:bid(),type:'p',html:''},'start');}return;}
   if(k==='link'){const nb={id:bid(),type:'link',url:'',title:''};if(replace){C.blocks[idx(cur.id)]=nb;nb.id=cur.id;rerenderBlock(cur.id);pushHist(true);markDirty();}else insertBlock(afterId,nb);setTimeout(()=>{const i=$(`.st-blk[data-id="${nb.id}"] input`,ST.root);i&&i.focus();},30);return;}
   if(k==='img'){pickImages(replace?cur.id:afterId,null,replace?cur.id:null);return;}
-  if(k==='model'){modelPicker(m=>{const nb={id:bid(),type:'model',model:m.id,version:m.version,variant:'bull',scenario:'react'};if(replace){nb.id=cur.id;C.blocks[idx(cur.id)]=nb;rerenderBlock(cur.id);pushHist(true);markDirty();}else insertBlock(afterId,nb);
-    const last=C.blocks[C.blocks.length-1];if(last.id===nb.id)insertBlock(nb.id,{id:bid(),type:'p',html:''},null);track('model_inserted',{model:m.id});tourEvent('model');});return;}
+  if(k==='model'){(async()=>{const left=await modelsLeft();modelPicker(m=>{const nb={id:bid(),type:'model',model:m.id,version:m.version,variant:'bull',scenario:'react'};if(replace){nb.id=cur.id;C.blocks[idx(cur.id)]=nb;rerenderBlock(cur.id);pushHist(true);markDirty();}else insertBlock(afterId,nb);
+    const last=C.blocks[C.blocks.length-1];if(last.id===nb.id)insertBlock(nb.id,{id:bid(),type:'p',html:''},null);track('model_inserted',{model:m.id});tourEvent('model');},{locked:left<=0,note:ST.lim?t('modelsFreeNote',ST.lim.models):''});})();return;}
 }
 function blockMenu(id,anchor){const b=ST.cur.blocks.find(x=>x.id===id);if(!b)return;const i=idx(id);const items=[];
   if(TEXT_TYPES.includes(b.type)){items.push({group:t('turnInto')});['p','h1','h2','li','todo','call'].forEach(k=>items.push({icon:ICON[k],label:t('b_'+k)+(b.type===k?' ✓':''),fn:()=>convertBlock(id,k)}));items.push({group:''});}
-  items.push({icon:'⧉',label:t('duplicate'),fn:()=>{const c=JSON.parse(JSON.stringify(b));c.id=bid();insertBlock(id,c);}});
+  items.push({icon:'⧉',label:t('duplicate'),fn:async()=>{if(ST.lim){if(b.type==='model'&&(await modelsLeft())<=0){upsell('models');return;}if(b.type==='img'&&curImageCount(ST.cur)+b.items.length>ST.lim.imagesPerStudy){upsell('images');return;}}const c=JSON.parse(JSON.stringify(b));c.id=bid();insertBlock(id,c);}});
   if(i>0)items.push({icon:'↑',label:t('moveUp'),fn:()=>moveBlock(id,i-1)});if(i<ST.cur.blocks.length-1)items.push({icon:'↓',label:t('moveDown'),fn:()=>moveBlock(id,i+1)});
   items.push({icon:'✕',label:t('del'),cls:'dang',fn:()=>removeBlock(id)});pop(anchor,items);}
 function coverMenu(anchor){const imgs=ST.cur.blocks.filter(b=>b.type==='img').flatMap(b=>b.items.filter(i=>i.url));
@@ -646,7 +652,7 @@ function syncTx(tx){const w=tx.closest('.st-blk');const b=ST.cur.blocks.find(x=>
 function pickImages(afterId,intoId,replaceId){ST._pickAfter=afterId;ST._pickInto=intoId||null;ST._pickReplace=replaceId||null;const f=$('#st-file',ST.root);f&&f.click();}
 async function addImages(files,afterId,intoId){
   const C=ST.cur;const ok=[];for(const f of files){if(!/^image\/(png|jpe?g|webp|gif)$/i.test(f.type)){toast(t('notImage'));continue;}if(f.size>15*1024*1024){toast(t('tooBig'));continue;}ok.push(f);}if(!ok.length)return;
-  if(ST.lim){const used=(await imagesUsed(C.row.id))+curImageCount(C);const left=ST.lim.images-used;if(left<=0){ST._coverPick=false;ST._pickReplace=null;upsell('images');return;}if(ok.length>left){ok.splice(left);toast(t('limImagesTx',ST.lim.images));}}
+  if(ST.lim){const left=ST.lim.imagesPerStudy-curImageCount(C);if(left<=0){ST._coverPick=false;ST._pickReplace=null;upsell('images');return;}if(ok.length>left){ok.splice(left);toast(t('limImagesTx',ST.lim.imagesPerStudy));}}
   if(ST._coverPick){ST._coverPick=false;try{const{url}=await ST.store.uploadImage(ok[0]);C.known&&C.known.add(url);C.row.cover={type:'image',url};markDirty();renderEditor(true);}catch(e){toast(t('uploadErr'));}return;}
   let b=intoId&&C.blocks.find(x=>x.id===intoId&&x.type==='img');const rep=ST._pickReplace&&C.blocks.find(x=>x.id===ST._pickReplace);ST._pickReplace=null;
   const items=ok.map(f=>({url:'',cap:'',local:URL.createObjectURL(f),_f:f}));
@@ -663,20 +669,20 @@ function hydrateImgs(root){$$('img[data-src]',root).forEach(async im=>{const u=i
 async function lightbox(url){const d=document.createElement('div');d.className='st-light';d.setAttribute('data-no-i18n','');d.innerHTML='<img alt="">';document.body.appendChild(d);d.onclick=()=>d.remove();const r=/^(blob:|data:)/.test(url)?url:await ST.store.resolveImage(url,false);d.querySelector('img').src=r;}
 
 /* ── biblioteca de modelos ── */
-function modelPicker(onPick){
+function modelPicker(onPick,o){o=o||{};
   const list=window.TDModels?TDModels.list(LANG):[];const cats=[...new Set(list.map(m=>m.category))];let q='',cat='';
   const d=document.createElement('div');d.className='st-modal';d.setAttribute('data-no-i18n','');
-  d.innerHTML=`<div class="box"><div class="hd"><b>◈ ${esc(t('models'))}</b><button class="st-ic x">✕</button></div><div class="bd"><div class="st-bar"><div class="st-search">⌕<input placeholder="${esc(t('modelsSearch'))}"></div><span class="st-seg cats"><button data-c="" class="on">${esc(t('allCats'))}</button>${cats.map(c=>`<button data-c="${c}">${esc(TDModels.CATS[c][LANG])}</button>`).join('')}</span></div><div class="st-mlib"></div><div class="prev"></div></div></div>`;
+  d.innerHTML=`<div class="box"><div class="hd"><b>◈ ${esc(t('models'))}</b><button class="st-ic x">✕</button></div><div class="bd"><div class="st-bar"><div class="st-search">⌕<input placeholder="${esc(t('modelsSearch'))}"></div><span class="st-seg cats"><button data-c="" class="on">${esc(t('allCats'))}</button>${cats.map(c=>`<button data-c="${c}">${esc(TDModels.CATS[c][LANG])}</button>`).join('')}</span></div>${o.note?`<p class="st-mnote">${o.locked?'♛ ':''}${esc(o.note)}</p>`:''}<div class="st-mlib"></div><div class="prev"></div></div></div>`;
   document.body.appendChild(d);const grid=$('.st-mlib',d),prev=$('.prev',d);let player=null;
   const close=()=>{player&&player.destroy();d.remove();};
   const render=()=>{const nq=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const L=list.filter(m=>(!cat||m.category===cat)&&(!nq||m.keywords.normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(nq)));
-    grid.innerHTML=L.length?L.map(m=>`<div class="st-mcard"><canvas data-th="${m.id}"></canvas><div class="in"><b>${esc(m.name)} <em>${esc(m.abbr)}</em></b><p>${esc(m.desc)}</p><div class="acts"><button class="st-btn sm" data-view="${m.id}">▶ ${esc(t('view'))}</button>${modelAllowed(m.id)?`<button class="st-btn sm pri" data-ins="${m.id}">＋ ${esc(t('insert'))}</button>`:`<button class="st-btn sm st-lock" data-lock="${m.id}">♛ ${esc(t('lockedModel'))}</button>`}</div></div></div>`).join(''):`<div class="st-empty">${esc(t('noResults'))}</div>`;
+    grid.innerHTML=L.length?L.map(m=>`<div class="st-mcard"><canvas data-th="${m.id}"></canvas><div class="in"><b>${esc(m.name)} <em>${esc(m.abbr)}</em></b><p>${esc(m.desc)}</p><div class="acts"><button class="st-btn sm" data-view="${m.id}">▶ ${esc(t('view'))}</button>${!o.locked&&modelAllowed(m.id)?`<button class="st-btn sm pri" data-ins="${m.id}">＋ ${esc(t('insert'))}</button>`:`<button class="st-btn sm st-lock" data-lock="${m.id}">♛ ${esc(t('lockedModel'))}</button>`}</div></div></div>`).join(''):`<div class="st-empty">${esc(t('noResults'))}</div>`;
     requestAnimationFrame(()=>$$('canvas[data-th]',grid).forEach(c=>TDModels.thumb(c,c.dataset.th,{lang:LANG})));};
   render();$('input',d).oninput=e=>{q=e.target.value;render();};setTimeout(()=>$('input',d).focus(),30);
   d.onclick=e=>{if(e.target===d||e.target.closest('.x'))return close();const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;$$('.cats button',d).forEach(b=>b.classList.toggle('on',b===c));render();return;}
     const v=e.target.closest('[data-view]');if(v){player&&player.destroy();prev.style.marginTop='14px';player=TDModels.mount(prev,{model:v.dataset.view,lang:LANG});prev.scrollIntoView({behavior:'smooth',block:'nearest'});player.play();return;}
     const lk=e.target.closest('[data-lock]');if(lk){close();upsell('models');return;}
-    const ins=e.target.closest('[data-ins]');if(ins){if(!modelAllowed(ins.dataset.ins)){close();upsell('models');return;}const m=list.find(x=>x.id===ins.dataset.ins);close();onPick(m);}};
+    const ins=e.target.closest('[data-ins]');if(ins){if(o.locked){close();upsell('models');return;}const m=list.find(x=>x.id===ins.dataset.ins);close();onPick(m);}};
   d.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 }
 

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   TradeDay · Estudio · Motor de modelos animados (v1, 20-dic-2026)
+   TradeDay · Estudio · Motor de modelos animados (v1, 20-dic-2026; 12 modelos desde el 23-dic-2026)
    - Los MODELOS son datos (velas OHLC, fases, elementos, textos ES/EN, criterios).
    - El MOTOR reproduce: reloj en «velas», fases con pausas, velas que se forman tick a tick,
      elementos que aparecen solo cuando se pueden identificar (sin spoilers), escala suave.
@@ -203,10 +203,9 @@ register({id:'liquidity-sweep',version:1,abbr:'SWEEP',category:'liquidity',mirro
       invalid:{es:'<b>Ruptura real.</b> El precio sigue {dirwOpp}: no era un barrido. Por eso se espera al <b>cierre</b> de la vela antes de concluir.',en:'<b>Real breakout.</b> Price keeps going {dirwOpp}: it was not a sweep. That is why you wait for the candle <b>close</b> before concluding.'}}}
   ],
   elements:[
-    {type:'hline',price:104.6,from:1,at:6,color:'#F59E0B',dash:true},
+    {type:'hline',price:104.6,from:1,at:6,color:'#F59E0B',dash:true,label:'liq'},
     {type:'label',candle:1,price:104.6,pos:'below',at:6,text:'eq',color:'#F59E0B'},
-    {type:'label',candle:5,price:104.6,pos:'below',at:6,text:'eq',color:'#F59E0B'},
-    {type:'label',candle:3,price:104.6,pos:'below',at:6.2,text:'liq',color:'#F59E0B'}],
+    {type:'label',candle:5,price:104.6,pos:'below',at:6,text:'eq',color:'#F59E0B'}],
   words:words({es:{bull:{extr:'mínimos',side:'vendedor',liq:'SSL',beyond:'más bajos',dirwOpp:'a la baja'},bear:{extr:'máximos',side:'comprador',liq:'BSL',beyond:'más altos',dirwOpp:'al alza'},
       labels:{eq:'=',liq:'{liq} · EQ',sweep:'Barrido',stops:'Stops',brk:'Ruptura'}},
     en:{bull:{extr:'lows',side:'sell',liq:'SSL',beyond:'lower',dirwOpp:'lower'},bear:{extr:'highs',side:'buy',liq:'BSL',beyond:'higher',dirwOpp:'higher'},
@@ -225,7 +224,7 @@ register({id:'amd',version:1,abbr:'AMD',category:'models',mirror:210,
   vars:{rlo:104.6,rhi:105.7},
   scenarios:{
     react:{name:{es:'Distribución',en:'Distribution'},candles:[[104.4,105.6,104.3,105.5],[105.5,106.7,105.4,106.5],[106.5,107.8,106.3,107.6],[107.6,108.6,107.4,108.4],[108.4,108.9,108.0,108.7]],
-      elements:[{type:'label',candle:9,price:104.3,pos:'below',at:10,text:'back',color:'#22C55E'},{type:'label',candle:12,price:108.6,pos:'above',at:13,text:'dist',color:'#22C55E'}]},
+      elements:[{type:'label',candle:9,price:105.6,pos:'above',at:10,text:'back',color:'#22C55E'},{type:'label',candle:12,price:108.6,pos:'above',at:13,text:'dist',color:'#22C55E'}]},
     invalid:{name:{es:'Sin regreso',en:'No return'},candles:[[104.4,104.6,103.2,103.4],[103.4,103.7,102.5,102.7],[102.7,103.0,101.8,102.0],[102.0,102.4,101.3,101.6],[101.6,102.0,100.9,101.2]],
       elements:[{type:'label',candle:10,price:102.5,pos:'below',at:11,text:'noback',color:'#EF4444'}]}},
   phases:[
@@ -245,6 +244,239 @@ register({id:'amd',version:1,abbr:'AMD',category:'models',mirror:210,
   criteria:{es:['<b>Acumulación</b>: rango lateral claro (a menudo en Asia o al abrir la sesión).','<b>Manipulación</b>: salida falsa del rango que barre liquidez en contra.','<b>Distribución</b>: regreso al rango y expansión en la dirección real.','Si el precio no vuelve al rango tras la «manipulación», el modelo no se cumple.'],
     en:['<b>Accumulation</b>: a clear sideways range (often in Asia or at the session open).','<b>Manipulation</b>: a false break of the range that sweeps liquidity against the move.','<b>Distribution</b>: return to the range and expansion in the real direction.','If price does not return to the range after the "manipulation", the model fails.'],
     note:{es:'Se suele estudiar en velas diarias o por sesión (Asia = acumulación, Londres = manipulación, Nueva York = distribución), pero la idea es la misma en cualquier temporalidad.',en:'Often studied on daily candles or by session (Asia = accumulation, London = manipulation, New York = distribution), but the idea is the same on any timeframe.'}}
+});
+
+
+/* ═══ Modelos nuevos (23-dic-2026) ═══ */
+
+/* 7 · BREAKER BLOCK */
+register({id:'breaker-block',version:1,abbr:'BRK',category:'zones',mirror:210,
+  name:{es:'Breaker Block',en:'Breaker Block'},
+  desc:{es:'Order Block que falla tras un barrido de liquidez y cambia de papel.',en:'An Order Block that fails after a liquidity sweep and flips its role.'},
+  keywords:'breaker block bloque fallido barrido liquidez cambio de papel ict',
+  candles:[[106.0,106.3,105.3,105.5],[105.5,105.7,104.6,104.8],[104.8,105.0,103.9,104.1],[104.1,104.4,103.6,104.2],[104.2,105.2,104.0,105.0],[105.0,106.0,104.9,105.8],[105.8,105.9,104.7,104.9],[104.9,105.1,103.8,104.0],[104.0,104.2,102.8,103.1],[103.1,104.3,103.0,104.1],[104.1,105.4,104.0,105.3],[105.3,106.6,105.2,106.4],[106.4,107.2,106.2,107.0],[107.0,107.1,106.0,106.2],[106.2,106.4,105.4,105.6]],
+  vars:{h:106.0,l0:103.6,ll:102.8,ztop:106.0,zbot:104.9,entry:106.0,sl:104.7,tp:108.6},
+  scenarios:{
+    react:{candles:[[105.6,105.9,105.0,105.8],[105.8,107.3,105.7,107.1],[107.1,108.2,106.9,108.0],[108.0,108.7,107.7,108.4]],
+      elements:[{type:'label',candle:15,price:105.0,pos:'below',at:16,text:'react',color:'#22C55E'},{type:'trade',from:15,at:16},{type:'label',candle:18,price:108.7,pos:'above',at:19,text:'tphit',color:'#22C55E'}]},
+    invalid:{candles:[[105.6,105.7,104.5,104.6],[104.6,104.8,103.7,103.9],[103.9,104.2,103.1,103.3],[103.3,103.6,102.6,102.9]],
+      elements:[{type:'invalidate',ref:'z',at:16},{type:'label',candle:15,price:104.5,pos:'below',at:16,text:'inv',color:'#EF4444'}]}},
+  phases:[
+    {id:'context',name:{es:'Liquidez',en:'Liquidity'},from:0,to:4,hold:1.2,text:{es:'<b>Liquidez.</b> El precio marca un {lowW} en {l0}. {Beyond} quedan los stops de quien opera esa zona.',en:'<b>Liquidity.</b> Price prints a {lowW} at {l0}. {Beyond} sit the stops of those trading that area.'}},
+    {id:'setup',name:{es:'Candidata',en:'Candidate'},from:4,to:6,hold:0.6,text:{es:'<b>Candidata.</b> Rebote hasta {h}. La última vela {cand} antes de la caída sería un Order Block {dirOpp}… si se respetara.',en:'<b>Candidate.</b> Bounce up to {h}. The last {cand} candle before the drop would be a {dirOpp} Order Block… if it held.'}},
+    {id:'sweep',name:{es:'Barrido',en:'Sweep'},from:6,to:9,hold:1.4,text:{es:'<b>Barrido.</b> El precio supera el {lowW} anterior ({l0}) y llega a {ll}: se lleva la liquidez.',en:'<b>Sweep.</b> Price takes out the previous {lowW} ({l0}) and reaches {ll}: it grabs the liquidity.'}},
+    {id:'identify',name:{es:'Identificación',en:'Identification'},from:9,to:12,hold:3.2,quiz:true,text:{es:'<b>Identificación.</b> El impulso {dir} <b>cierra</b> {cross} {h}: rompe estructura. Aquel Order Block ha fallado y se convierte en un <b>Breaker {dir}</b>: zona {zone}.',en:'<b>Identification.</b> The {dir} impulse <b>closes</b> {cross} {h}: it breaks structure. That Order Block has failed and becomes a <b>{dir} Breaker</b>: zone {zone}.'}},
+    {id:'retest',name:{es:'Retesteo',en:'Retest'},from:12,to:15,hold:1.4,text:{es:'<b>Retesteo.</b> El precio vuelve a la zona. Lo que antes frenaba al precio ahora debería sostenerlo (50 %: {mid}).',en:'<b>Retest.</b> Price comes back to the zone. What used to stop price should now support it (50%: {mid}).'}},
+    {id:'resolution',name:{es:'Resolución',en:'Resolution'},from:15,to:19,hold:3,text:{
+      react:{es:'<b>Resolución · reacción.</b> El Breaker se respeta y el precio continúa {dirw}. Ejemplo: entrada en el borde ({entry}), stop al otro lado ({sl}) y objetivo en {tp}: riesgo-beneficio {rr}.',en:'<b>Resolution · reaction.</b> The Breaker holds and price continues {dirw}. Example: entry at the edge ({entry}), stop on the other side ({sl}) and target at {tp}: risk-reward {rr}.'},
+      invalid:{es:'<b>Resolución · invalidación.</b> Una vela <b>cierra</b> al otro lado de la zona ({zedge}): el Breaker no aguanta y la idea {dir} se descarta.',en:'<b>Resolution · invalidation.</b> A candle <b>closes</b> beyond the zone ({zedge}): the Breaker fails and the {dir} idea is dropped.'}}}
+  ],
+  elements:[
+    {type:'hline',price:103.6,from:3,to:8.6,at:4,color:'#F59E0B',dash:true},
+    {type:'label',candle:3,price:103.6,pos:'below',at:4,until:8.6,text:'liq',color:'#F59E0B'},
+    {type:'hline',price:106.0,from:5,at:6,color:'#9BA3AF',dash:true},
+    {type:'outline',candle:5,at:6,until:12,color:'#F59E0B',label:'cand'},
+    {type:'label',candle:8,price:102.8,pos:'below',at:9,text:'sweep',color:'#F59E0B'},
+    {id:'z',type:'zone',candle:5,top:106.0,bottom:104.9,at:12,label:'zname',quiz:true,labelAt:12.8},
+    {type:'label',candle:11,price:106.6,pos:'above',at:12,text:'brk',color:'#22C55E',quiz:true},
+    {type:'arrow',from:[15.3,107.4],to:[14.3,106.1],at:14.5,until:16,label:'retest'}],
+  quiz:{target:{candle:5}},
+  words:words({es:{bull:{lowW:'mínimo',Beyond:'Debajo',cand:'alcista',cross:'por encima de'},bear:{lowW:'máximo',Beyond:'Encima',cand:'bajista',cross:'por debajo de'},
+      labels:{liq:'Liquidez',cand:'OB candidato',sweep:'Barrido',brk:'Ruptura',retest:'Retesteo',react:'Reacción',tphit:'Objetivo',inv:'Cierre fuera: inválido',zname:'Breaker {dir}',zinv:'Breaker invalidado',q:'¿Qué vela se convierte en el Breaker? Tócala.',qok:'¡Correcto! Es el Order Block que falló: la última vela {cand} antes de la caída.',qko:'Casi. El Breaker es la última vela {cand} antes del barrido (te la marco).'}},
+    en:{bull:{lowW:'low',Beyond:'Below it',cand:'bullish',cross:'above'},bear:{lowW:'high',Beyond:'Above it',cand:'bearish',cross:'below'},
+      labels:{liq:'Liquidity',cand:'OB candidate',sweep:'Sweep',brk:'Break',retest:'Retest',react:'Reaction',tphit:'Target',inv:'Close beyond: invalid',zname:'{dir} Breaker',zinv:'Breaker invalidated',q:'Which candle becomes the Breaker? Tap it.',qok:'Correct! It is the Order Block that failed: the last {cand} candle before the drop.',qko:'Close. The Breaker is the last {cand} candle before the sweep (highlighted).'}}}),
+  criteria:{es:['Primero hay un barrido: el precio supera un {lowW} anterior y se lleva la liquidez.','La zona es la última vela {cand} antes de ese movimiento (un Order Block que no se respetó).','El impulso posterior <b>cierra</b> {cross} el extremo de esa vela: rompe estructura.','Se busca la reacción al volver a la zona; se invalida con un cierre al otro lado.'],
+    en:['First there is a sweep: price takes out a previous {lowW} and grabs the liquidity.','The zone is the last {cand} candle before that move (an Order Block that did not hold).','The following impulse <b>closes</b> {cross} that candle\'s extreme: it breaks structure.','Look for a reaction on the return to the zone; it is invalidated by a close beyond it.'],
+    note:{es:'Diferencia con el «mitigation block»: en el Breaker sí hay barrido del extremo anterior; en el mitigation block no.',en:'Difference from a mitigation block: a Breaker does sweep the previous extreme; a mitigation block does not.'}}
+});
+
+/* 8 · INVERSE FVG */
+register({id:'inverse-fvg',version:1,abbr:'IFVG',category:'zones',mirror:212,
+  name:{es:'FVG invertido (IFVG)',en:'Inverse FVG (IFVG)'},
+  desc:{es:'FVG que el precio atraviesa con un cierre y pasa a actuar al revés.',en:'An FVG that price closes through and that then acts the other way.'},
+  keywords:'ifvg inverse fvg invertido fair value gap inversion hueco',
+  candles:[[108.0,108.3,107.6,107.8],[107.8,108.0,107.2,107.4],[107.4,107.6,106.9,107.1],[107.1,107.2,104.9,105.1],[105.1,105.8,104.6,105.5],[105.5,105.6,104.4,104.6],[104.6,105.0,104.1,104.8],[104.8,106.0,104.7,105.9],[105.9,107.4,105.8,107.2],[107.2,108.0,107.0,107.8],[107.8,107.9,107.0,107.2],[107.2,107.3,106.4,106.6]],
+  vars:{c1:106.9,c3:105.8,ztop:106.9,zbot:105.8,entry:106.9,sl:105.6,tp:109.3},
+  scenarios:{
+    react:{candles:[[106.6,106.8,106.0,106.7],[106.7,108.1,106.6,107.9],[107.9,109.0,107.7,108.8],[108.8,109.4,108.4,109.1]],
+      elements:[{type:'label',candle:12,price:106.0,pos:'below',at:13,text:'react',color:'#22C55E'},{type:'trade',from:12,at:13},{type:'label',candle:15,price:109.4,pos:'above',at:16,text:'tphit',color:'#22C55E'}]},
+    invalid:{candles:[[106.6,106.7,105.4,105.6],[105.6,105.8,104.7,104.9],[104.9,105.2,104.1,104.3],[104.3,104.6,103.7,103.9]],
+      elements:[{type:'invalidate',ref:'z',at:13},{type:'label',candle:12,price:105.4,pos:'below',at:13,text:'inv',color:'#EF4444'}]}},
+  phases:[
+    {id:'fvg',name:{es:'FVG',en:'FVG'},from:0,to:5,hold:1.6,text:{es:'<b>FVG.</b> Un desplazamiento {dirwOpp} deja un <b>FVG {dirOpp}</b> ({zone}): la {e3} de la vela 3 ({c3}) no llega a la {e1} de la vela 1 ({c1}).',en:'<b>FVG.</b> A move {dirwOpp} leaves a <b>{dirOpp} FVG</b> ({zone}): candle 3\'s {e3} ({c3}) does not reach candle 1\'s {e1} ({c1}).'}},
+    {id:'cont',name:{es:'Continuación',en:'Continuation'},from:5,to:7,hold:0.6,text:{es:'<b>Continuación.</b> El precio sigue un poco más {dirwOpp} y deja el hueco atrás.',en:'<b>Continuation.</b> Price keeps going {dirwOpp} a little and leaves the gap behind.'}},
+    {id:'inversion',name:{es:'Inversión',en:'Inversion'},from:7,to:9,hold:3.2,quiz:true,text:{es:'<b>Inversión.</b> Una vela {dir} <b>cierra</b> {cross} el hueco ({c1}). El FVG ha fallado y queda <b>invertido</b>: ahora es un <b>IFVG {dir}</b> y se espera que actúe como {role}.',en:'<b>Inversion.</b> A {dir} candle <b>closes</b> {cross} the gap ({c1}). The FVG has failed and is now <b>inverted</b>: it is a <b>{dir} IFVG</b> and is expected to act as {role}.'}},
+    {id:'retest',name:{es:'Retesteo',en:'Retest'},from:9,to:12,hold:1.4,text:{es:'<b>Retesteo.</b> El precio vuelve al hueco, esta vez desde el otro lado.',en:'<b>Retest.</b> Price comes back to the gap, this time from the other side.'}},
+    {id:'resolution',name:{es:'Resolución',en:'Resolution'},from:12,to:16,hold:3,text:{
+      react:{es:'<b>Resolución · reacción.</b> El IFVG funciona como {role} y el precio continúa {dirw}. Ejemplo: entrada en el borde ({entry}), stop al otro lado ({sl}), objetivo {tp}: riesgo-beneficio {rr}.',en:'<b>Resolution · reaction.</b> The IFVG works as {role} and price continues {dirw}. Example: entry at the edge ({entry}), stop on the other side ({sl}), target {tp}: risk-reward {rr}.'},
+      invalid:{es:'<b>Resolución · invalidación.</b> Una vela vuelve a <b>cerrar</b> al otro lado ({zedge}): la inversión no se sostiene.',en:'<b>Resolution · invalidation.</b> A candle <b>closes</b> back beyond the gap ({zedge}): the inversion does not hold.'}}}
+  ],
+  elements:[
+    {type:'label',candle:2,price:106.9,pos:'below',at:5,text:'n1',color:'#F59E0B'},
+    {type:'label',candle:4,price:105.8,pos:'above',at:5,text:'n3',color:'#F59E0B'},
+    {type:'zone',from:2,top:106.9,bottom:105.8,at:5,until:9,label:'fvg0',tone:'opp',labelAt:6.2},
+    {type:'label',candle:8,price:107.4,pos:'above',at:9,text:'invl',color:'#22C55E',quiz:true},
+    {id:'z',type:'zone',from:2,top:106.9,bottom:105.8,at:9,label:'zname',quiz:true,labelAt:10.2}],
+  quiz:{target:{candle:8}},
+  words:words({es:{bull:{e3:'mecha superior',e1:'mecha inferior',cross:'por encima de',role:'soporte',dirwOpp:'a la baja'},bear:{e3:'mecha inferior',e1:'mecha superior',cross:'por debajo de',role:'resistencia',dirwOpp:'al alza'},
+      labels:{n1:'1',n3:'3',fvg0:'FVG {dirOpp}',invl:'Inversión',react:'Reacción',tphit:'Objetivo',inv:'Cierre fuera: inválido',zname:'IFVG {dir}',zinv:'IFVG invalidado',q:'¿Qué vela invierte el FVG? Tócala.',qok:'¡Correcto! Es la primera que cierra al otro lado del hueco.',qko:'Casi. La inversión la hace la vela que CIERRA al otro lado del hueco (te la marco).'}},
+    en:{bull:{e3:'high',e1:'low',cross:'above',role:'support',dirwOpp:'lower'},bear:{e3:'low',e1:'high',cross:'below',role:'resistance',dirwOpp:'higher'},
+      labels:{n1:'1',n3:'3',fvg0:'{dirOpp} FVG',invl:'Inversion',react:'Reaction',tphit:'Target',inv:'Close beyond: invalid',zname:'{dir} IFVG',zinv:'IFVG invalidated',q:'Which candle inverts the FVG? Tap it.',qok:'Correct! It is the first one closing beyond the gap.',qko:'Close. The inversion is made by the candle that CLOSES beyond the gap (highlighted).'}}}),
+  criteria:{es:['Existe un FVG {dirOpp} claro.','Una vela <b>cierra</b> al otro lado del hueco: el FVG falla y queda invertido.','El hueco pasa a actuar como {role} (IFVG {dir}).','Se invalida si el precio vuelve a cerrar al otro lado.'],
+    en:['There is a clear {dirOpp} FVG.','A candle <b>closes</b> beyond the gap: the FVG fails and is inverted.','The gap now acts as {role} ({dir} IFVG).','It is invalidated if price closes back beyond it.'],
+    note:{es:'Cuanto más fuerte es la vela que invierte el hueco, más fiable suele considerarse el IFVG.',en:'The stronger the candle that inverts the gap, the more reliable the IFVG is usually considered.'}}
+});
+
+/* 9 · OTE (FIBONACCI) */
+register({id:'ote-fibonacci',version:1,abbr:'OTE',category:'models',mirror:206,
+  name:{es:'OTE (retroceso de Fibonacci)',en:'OTE (Fibonacci retracement)'},
+  desc:{es:'Retroceso al 62–79 % de un impulso: la zona de entrada óptima.',en:'A 62–79% retracement of an impulse: the optimal trade entry zone.'},
+  keywords:'ote optimal trade entry fibonacci fibo retroceso 62 705 79 premium discount descuento equilibrio',
+  candles:[[101.5,101.8,100.6,100.8],[100.8,101.0,100.0,100.3],[100.3,101.6,100.2,101.4],[101.4,102.9,101.3,102.7],[102.7,104.4,102.6,104.2],[104.2,105.5,104.0,105.3],[105.3,106.0,105.0,105.6],[105.6,105.7,104.5,104.7],[104.7,104.9,103.6,103.8],[103.8,104.0,102.9,103.1],[103.1,103.3,102.1,102.3]],
+  vars:{a:100.0,b:106.0,f50:103.0,f62:102.3,f79:101.3,ztop:102.3,zbot:101.3,entry:101.8,sl:99.8,tp:107.6},
+  scenarios:{
+    react:{candles:[[102.3,102.5,101.6,102.4],[102.4,103.9,102.3,103.7],[103.7,105.2,103.6,105.0],[105.0,106.4,104.9,106.2],[106.2,107.8,106.0,107.6]],
+      elements:[{type:'label',candle:11,price:101.6,pos:'below',at:12,text:'react',color:'#22C55E'},{type:'trade',from:11,at:12},{type:'label',candle:15,price:107.8,pos:'above',at:16,text:'tphit',color:'#22C55E'}]},
+    invalid:{candles:[[102.3,102.4,101.0,101.2],[101.2,101.4,100.2,100.4],[100.4,100.6,99.4,99.6],[99.6,99.9,98.9,99.2],[99.2,99.5,98.5,98.8]],
+      elements:[{type:'invalidate',ref:'z',at:14},{type:'label',candle:13,price:99.4,pos:'below',at:14,text:'inv',color:'#EF4444'}]}},
+  phases:[
+    {id:'origin',name:{es:'Origen',en:'Origin'},from:0,to:2,hold:0.8,text:{es:'<b>Origen.</b> El precio marca un {lowW} en {a}.',en:'<b>Origin.</b> Price prints a {lowW} at {a}.'}},
+    {id:'impulse',name:{es:'Impulso',en:'Impulse'},from:2,to:7,hold:1.2,text:{es:'<b>Impulso.</b> Movimiento {dir} fuerte hasta {b}. Para medir el retroceso el tramo tiene que estar completo: esperamos a que el precio se gire.',en:'<b>Impulse.</b> A strong {dir} move to {b}. To measure the retracement the leg must be complete: we wait for price to turn.'}},
+    {id:'measure',name:{es:'Medición',en:'Measure'},from:7,to:8,hold:3.4,text:{es:'<b>Medición.</b> Fibonacci del {lowW} ({a}) al {highW} ({b}). Más allá del 50 % ({f50}) el precio está en <b>{zoneW}</b>. La zona <b>OTE</b> va del 62 % al 79 %: {zone}.',en:'<b>Measure.</b> Fibonacci from the {lowW} ({a}) to the {highW} ({b}). Beyond 50% ({f50}) price is at a <b>{zoneW}</b>. The <b>OTE</b> zone spans 62% to 79%: {zone}.'}},
+    {id:'retrace',name:{es:'Retroceso',en:'Retracement'},from:8,to:11,hold:1.4,text:{es:'<b>Retroceso.</b> El precio cruza el 50 % y entra en la OTE. Aquí se busca una reacción, idealmente con confirmación en temporalidad menor.',en:'<b>Retracement.</b> Price crosses 50% and enters the OTE. This is where you look for a reaction, ideally with lower-timeframe confirmation.'}},
+    {id:'resolution',name:{es:'Resolución',en:'Resolution'},from:11,to:16,hold:3,text:{
+      react:{es:'<b>Resolución · reacción.</b> El precio rechaza la OTE cerca del 70,5 % y continúa {dirw}, más allá de {b}. Ejemplo: entrada {entry}, stop al otro lado del origen ({sl}), objetivo en la extensión −27 % ({tp}): riesgo-beneficio {rr}.',en:'<b>Resolution · reaction.</b> Price rejects the OTE near 70.5% and continues {dirw}, beyond {b}. Example: entry {entry}, stop beyond the origin ({sl}), target at the −27% extension ({tp}): risk-reward {rr}.'},
+      invalid:{es:'<b>Resolución · invalidación.</b> El precio atraviesa la OTE y supera el origen ({a}): el impulso queda anulado. Por eso el stop va al otro lado del origen.',en:'<b>Resolution · invalidation.</b> Price slices through the OTE and goes beyond the origin ({a}): the impulse is cancelled. That is why the stop goes beyond the origin.'}}}
+  ],
+  elements:[
+    {type:'label',candle:1,price:100.0,pos:'below',at:2,until:7.8,text:'aL',color:'#9BA3AF'},
+    {type:'label',candle:6,price:106.0,pos:'above',at:8,text:'bL',color:'#9BA3AF'},
+    {type:'hline',price:106.0,from:1,at:8,color:'#9BA3AF',label:'f0',labelPos:'left'},
+    {type:'hline',price:103.0,from:1,at:8,color:'#60A5FA',dash:true,label:'f50',labelPos:'left'},
+    {type:'hline',price:102.3,from:1,at:8,color:'#A78BFA',dash:true,label:'f62',labelPos:'left'},
+    {type:'hline',price:101.3,from:1,at:8,color:'#A78BFA',dash:true,label:'f79',labelPos:'left'},
+    {type:'hline',price:100.0,from:1,at:8,color:'#9BA3AF',label:'f100',labelPos:'left'},
+    {id:'z',type:'zone',from:6,top:102.3,bottom:101.3,at:8,label:'zname',color:'#8B5CF6',labelAt:8.6}],
+  words:words({es:{bull:{lowW:'mínimo',highW:'máximo',zoneW:'descuento'},bear:{lowW:'máximo',highW:'mínimo',zoneW:'premium'},
+      labels:{aL:'Origen',bL:'Fin del impulso',f0:'0',f50:'50 % · equilibrio',f62:'62 %',f79:'79 %',f100:'1 · origen',zname:'OTE',zinv:'OTE invalidada',react:'Reacción',tphit:'Objetivo −27 %',inv:'Origen roto'}},
+    en:{bull:{lowW:'low',highW:'high',zoneW:'discount'},bear:{lowW:'high',highW:'low',zoneW:'premium'},
+      labels:{aL:'Origin',bL:'End of impulse',f0:'0',f50:'50% · equilibrium',f62:'62%',f79:'79%',f100:'1 · origin',zname:'OTE',zinv:'OTE invalidated',react:'Reaction',tphit:'−27% target',inv:'Origin broken'}}}),
+  criteria:{es:['Hay un impulso {dir} claro que, idealmente, rompe estructura.','Fibonacci del {lowW} al {highW} del impulso, una vez completado.','Solo se buscan entradas en <b>{zoneW}</b> (más allá del 50 %); la OTE es el 62–79 %, con el 70,5 % como referencia.','Stop al otro lado del origen del impulso; objetivos en el extremo anterior o en las extensiones (−27 %, −62 %).'],
+    en:['There is a clear {dir} impulse that ideally breaks structure.','Fibonacci from the {lowW} to the {highW} of the impulse, once complete.','Only look for entries at a <b>{zoneW}</b> (beyond 50%); the OTE is 62–79%, with 70.5% as reference.','Stop beyond the origin of the impulse; targets at the previous extreme or the extensions (−27%, −62%).'],
+    note:{es:'Los niveles exactos varían según la escuela (61,8 %, 70,5 %, 78,6 %); lo importante es entrar en descuento/premium y no en mitad del rango.',en:'Exact levels vary by school (61.8%, 70.5%, 78.6%); what matters is entering at a discount/premium, not mid-range.'}}
+});
+
+/* 10 · OFERTA Y DEMANDA (DBR / RBD) */
+register({id:'supply-demand',version:1,abbr:'S/D',category:'zones',mirror:210,
+  name:{es:'Zona de oferta y demanda',en:'Supply & demand zone'},
+  desc:{es:'Base de velas pequeñas entre una caída y un rally explosivo (Drop-Base-Rally).',en:'A base of small candles between a drop and an explosive rally (Drop-Base-Rally).'},
+  keywords:'oferta demanda supply demand dbr rbd drop base rally zona fresca',
+  candles:[[107.0,107.3,106.2,106.4],[106.4,106.6,105.4,105.6],[105.6,105.8,104.5,104.7],[104.7,105.0,104.4,104.8],[104.8,105.1,104.5,104.6],[104.6,104.9,104.3,104.7],[104.7,106.3,104.6,106.1],[106.1,107.6,106.0,107.4],[107.4,108.1,107.2,107.9],[107.9,108.0,107.0,107.2],[107.2,107.3,106.1,106.3],[106.3,106.4,105.3,105.5]],
+  vars:{ztop:105.1,zbot:104.3,hi:108.1,entry:105.1,sl:104.1,tp:108.1},
+  scenarios:{
+    react:{candles:[[105.5,105.6,104.6,105.4],[105.4,106.8,105.3,106.6],[106.6,107.9,106.4,107.7],[107.7,108.4,107.4,108.2]],
+      elements:[{type:'label',candle:12,price:104.6,pos:'below',at:13,text:'react',color:'#22C55E'},{type:'trade',from:12,at:13},{type:'label',candle:15,price:108.4,pos:'above',at:16,text:'tphit',color:'#22C55E'}]},
+    invalid:{candles:[[105.5,105.6,104.0,104.1],[104.1,104.3,103.2,103.4],[103.4,103.7,102.6,102.8],[102.8,103.1,102.1,102.4]],
+      elements:[{type:'invalidate',ref:'z',at:13},{type:'label',candle:12,price:104.0,pos:'below',at:13,text:'inv',color:'#EF4444'}]}},
+  phases:[
+    {id:'drop',name:{es:'Primer movimiento',en:'First move'},from:0,to:3,hold:0.8,text:{es:'<b>{Move1}.</b> El precio se mueve {dirwOpp} con velas amplias.',en:'<b>{Move1}.</b> Price moves {dirwOpp} with wide candles.'}},
+    {id:'base',name:{es:'Base',en:'Base'},from:3,to:6,hold:1.4,text:{es:'<b>Base.</b> Tres velas pequeñas: el precio se detiene. En estas pausas se acumulan órdenes de {side}.',en:'<b>Base.</b> Three small candles: price pauses. Orders from {side} build up in these pauses.'}},
+    {id:'identify',name:{es:'Identificación',en:'Identification'},from:6,to:8,hold:3.2,quiz:true,text:{es:'<b>{Move2}.</b> Salida explosiva {dirw}. La base se convierte en una <b>zona de {zn}</b> ({zone}): patrón {pat}.',en:'<b>{Move2}.</b> An explosive move {dirw}. The base becomes a <b>{zn} zone</b> ({zone}): {pat} pattern.'}},
+    {id:'return',name:{es:'Primer regreso',en:'First return'},from:8,to:12,hold:1.4,text:{es:'<b>Primer regreso.</b> El precio vuelve a la zona por primera vez. Las zonas «frescas» (sin tocar) son las más fiables: cada visita gasta órdenes.',en:'<b>First return.</b> Price comes back to the zone for the first time. "Fresh" (untouched) zones are the most reliable: every visit uses up orders.'}},
+    {id:'resolution',name:{es:'Resolución',en:'Resolution'},from:12,to:16,hold:3,text:{
+      react:{es:'<b>Resolución · reacción.</b> La zona de {zn} aguanta y el precio vuelve a {hi}. Ejemplo: entrada en el borde ({entry}), stop al otro lado ({sl}), objetivo en el {tgt} anterior ({tp}): riesgo-beneficio {rr}.',en:'<b>Resolution · reaction.</b> The {zn} zone holds and price goes back to {hi}. Example: entry at the edge ({entry}), stop on the other side ({sl}), target at the previous {tgt} ({tp}): risk-reward {rr}.'},
+      invalid:{es:'<b>Resolución · invalidación.</b> Una vela <b>cierra</b> al otro lado de la zona ({zedge}): las órdenes se han agotado y la zona deja de ser válida.',en:'<b>Resolution · invalidation.</b> A candle <b>closes</b> beyond the zone ({zedge}): the orders are used up and the zone is no longer valid.'}}}
+  ],
+  elements:[
+    {type:'label',candle:1,price:106.6,pos:'above',at:3,text:'m1',color:'#9BA3AF'},
+    {type:'label',candle:4,price:104.3,pos:'below',at:6,text:'base',color:'#F59E0B'},
+    {type:'label',candle:7,price:107.6,pos:'above',at:8,text:'m2',color:'#22C55E',quiz:true},
+    {id:'z',type:'zone',from:3,top:105.1,bottom:104.3,at:8,label:'zname',quiz:true,labelAt:7.4}],
+  quiz:{target:{candle:4},any:[3,5]},
+  words:words({es:{bull:{dirwOpp:'a la baja',Move1:'Caída',Move2:'Rally',side:'compra',zn:'demanda',pat:'Drop-Base-Rally (DBR)',tgt:'máximo'},bear:{dirwOpp:'al alza',Move1:'Subida',Move2:'Caída',side:'venta',zn:'oferta',pat:'Rally-Base-Drop (RBD)',tgt:'mínimo'},
+      labels:{m1:'{Move1}',base:'Base',m2:'{Move2}',zname:'Zona de {zn}',zinv:'Zona agotada',react:'Reacción',tphit:'Objetivo',inv:'Cierre fuera: inválido',q:'¿Dónde está la base? Toca una vela de la base.',qok:'¡Correcto! Las velas pequeñas entre los dos movimientos forman la zona.',qko:'Casi. La base son las velas pequeñas entre los dos movimientos (te marco la central).'}},
+    en:{bull:{dirwOpp:'lower',Move1:'Drop',Move2:'Rally',side:'buyers',zn:'demand',pat:'Drop-Base-Rally (DBR)',tgt:'high'},bear:{dirwOpp:'higher',Move1:'Rally',Move2:'Drop',side:'sellers',zn:'supply',pat:'Rally-Base-Drop (RBD)',tgt:'low'},
+      labels:{m1:'{Move1}',base:'Base',m2:'{Move2}',zname:'{zn} zone',zinv:'Zone used up',react:'Reaction',tphit:'Target',inv:'Close beyond: invalid',q:'Where is the base? Tap a base candle.',qok:'Correct! The small candles between the two moves form the zone.',qko:'Close. The base is the small candles between the two moves (middle one highlighted).'}}}),
+  criteria:{es:['Una base de 1–4 velas pequeñas.','La salida de la base es <b>explosiva</b> (velas amplias en dirección {dir}).','La zona abarca la base de extremo a extremo.','Las zonas frescas son más fiables; se invalida con un cierre al otro lado.'],
+    en:['A base of 1–4 small candles.','The move out of the base is <b>explosive</b> (wide candles in the {dir} direction).','The zone spans the base from end to end.','Fresh zones are more reliable; it is invalidated by a close beyond it.'],
+    note:{es:'También existen las de continuación: Rally-Base-Rally y Drop-Base-Drop.',en:'Continuation versions also exist: Rally-Base-Rally and Drop-Base-Drop.'}}
+});
+
+/* 11 · CAMBIO DE POLARIDAD (S/R FLIP) */
+register({id:'sr-flip',version:1,abbr:'S/R',category:'structure',mirror:210,
+  name:{es:'Cambio de polaridad (S/R flip)',en:'Role reversal (S/R flip)'},
+  desc:{es:'Una resistencia rota pasa a ser soporte (y al revés).',en:'A broken resistance becomes support (and vice versa).'},
+  keywords:'soporte resistencia cambio de polaridad flip role reversal retest ruptura nivel',
+  candles:[[103.0,103.6,102.8,103.4],[103.4,104.5,103.3,104.3],[104.3,105.0,104.1,104.4],[104.4,104.5,103.6,103.8],[103.8,104.0,103.3,103.7],[103.7,104.6,103.6,104.5],[104.5,105.0,104.3,104.5],[104.5,104.6,103.9,104.2],[104.2,105.0,104.1,104.9],[104.9,106.0,104.8,105.8],[105.8,106.4,105.6,106.2],[106.2,106.3,105.4,105.6]],
+  vars:{lvl:105.0,entry:105.2,sl:104.6,tp:107.0},
+  scenarios:{
+    react:{name:{es:'Se respeta',en:'Holds'},candles:[[105.6,105.7,104.9,105.5],[105.5,106.6,105.4,106.4],[106.4,107.3,106.2,107.1],[107.1,107.6,106.8,107.4]],
+      elements:[{type:'trade',from:12,at:13},{type:'label',candle:14,price:107.3,pos:'above',at:15,text:'tphit',color:'#22C55E'}]},
+    invalid:{name:{es:'Falsa ruptura',en:'False breakout'},candles:[[105.6,105.7,104.4,104.5],[104.5,104.7,103.7,103.9],[103.9,104.2,103.2,103.4],[103.4,103.7,102.9,103.1]],
+      elements:[{type:'label',candle:12,price:104.4,pos:'below',at:13,text:'fail',color:'#EF4444'}]}},
+  phases:[
+    {id:'level',name:{es:'Nivel',en:'Level'},from:0,to:7,hold:1.6,text:{es:'<b>Nivel.</b> El precio choca dos veces con {lvl} y no consigue cerrar {cross}: es una {role0}.',en:'<b>Level.</b> Price hits {lvl} twice and cannot close {cross} it: it is {role0A}.'}},
+    {id:'break',name:{es:'Ruptura',en:'Break'},from:7,to:10,hold:3.2,quiz:true,text:{es:'<b>Ruptura.</b> Una vela <b>cierra</b> {cross} {lvl}: la {role0} se ha roto. Una mecha no basta: lo que cuenta es el cierre.',en:'<b>Break.</b> A candle <b>closes</b> {cross} {lvl}: the {role0} is broken. A wick is not enough: the close is what counts.'}},
+    {id:'retest',name:{es:'Retesteo',en:'Retest'},from:10,to:12,hold:1.4,text:{es:'<b>Retesteo.</b> El precio vuelve al nivel desde el otro lado. Si hay cambio de polaridad, la antigua {role0} ahora actuará como {role1}.',en:'<b>Retest.</b> Price returns to the level from the other side. If the role reverses, the old {role0} will now act as {role1}.'}},
+    {id:'resolution',name:{es:'Resolución',en:'Resolution'},from:12,to:16,hold:3,text:{
+      react:{es:'<b>Resolución · se respeta.</b> El nivel aguanta como {role1} y el precio continúa {dirw}. Ejemplo: entrada {entry}, stop al otro lado del nivel ({sl}), objetivo {tp}: riesgo-beneficio {rr}.',en:'<b>Resolution · holds.</b> The level holds as {role1} and price continues {dirw}. Example: entry {entry}, stop beyond the level ({sl}), target {tp}: risk-reward {rr}.'},
+      invalid:{es:'<b>Resolución · falsa ruptura.</b> El precio vuelve a <b>cerrar</b> al otro lado de {lvl}: la ruptura era falsa y el nivel sigue siendo {role0}.',en:'<b>Resolution · false breakout.</b> Price <b>closes</b> back beyond {lvl}: the breakout was false and the level is still {role0A}.'}}}
+  ],
+  elements:[
+    {type:'label',candle:2,price:105.0,pos:'above',at:3,text:'t1',color:'#9BA3AF'},
+    {type:'label',candle:6,price:105.0,pos:'above',at:7,text:'t2',color:'#9BA3AF'},
+    {type:'hline',price:105.0,from:2,to:9.4,at:7,until:10.6,tone:'opp',label:'r0'},
+    {type:'label',candle:9,price:106.0,pos:'above',at:10,text:'brk',color:'#22C55E',quiz:true},
+    {type:'hline',price:105.0,from:9,at:10,tone:'dir',dash:true},
+    {type:'label',candle:10.6,price:105.0,pos:'below',at:10,text:'r1',color:'#22C55E'}],
+  quiz:{target:{candle:9}},
+  words:words({es:{bull:{cross:'por encima de',role0:'resistencia',role0A:'resistencia',role1:'soporte',Role0:'Resistencia'},bear:{cross:'por debajo de',role0:'soporte',role0A:'soporte',role1:'resistencia',Role0:'Soporte'},
+      labels:{t1:'1',t2:'2',r0:'{Role0}',r1:'Ahora {role1}',brk:'Ruptura',react:'Se respeta',tphit:'Objetivo',fail:'Vuelve dentro: falsa ruptura',q:'¿Qué vela rompe el nivel? Tócala.',qok:'¡Correcto! Es la primera que cierra al otro lado del nivel.',qko:'Casi. La ruptura la confirma la vela que CIERRA al otro lado del nivel (te la marco).'}},
+    en:{bull:{cross:'above',role0:'resistance',role0A:'a resistance',role1:'support',Role0:'Resistance'},bear:{cross:'below',role0:'support',role0A:'a support',role1:'resistance',Role0:'Support'},
+      labels:{t1:'1',t2:'2',r0:'{Role0}',r1:'Now {role1}',brk:'Break',react:'Holds',tphit:'Target',fail:'Back inside: false breakout',q:'Which candle breaks the level? Tap it.',qok:'Correct! It is the first one closing beyond the level.',qko:'Close. The break is confirmed by the candle that CLOSES beyond the level (highlighted).'}}}),
+  criteria:{es:['Un nivel con al menos dos toques claros.','Ruptura con <b>cierre</b> al otro lado (no solo mecha).','Retesteo del nivel desde el otro lado.','Si vuelve a cerrar al otro lado, era una falsa ruptura.'],
+    en:['A level with at least two clear touches.','Break with a <b>close</b> beyond it (not just a wick).','Retest of the level from the other side.','If price closes back beyond it, it was a false breakout.'],
+    note:{es:'Los niveles son zonas, no líneas exactas: es normal que la mecha del retesteo atraviese un poco el nivel.',en:'Levels are zones, not exact lines: it is normal for the retest wick to pierce the level slightly.'}}
+});
+
+/* 12 · DOBLE SUELO / DOBLE TECHO */
+register({id:'double-bottom',version:1,abbr:'W/M',category:'models',mirror:210,
+  name:{es:'Doble suelo / doble techo',en:'Double bottom / top'},
+  desc:{es:'Dos extremos al mismo nivel y ruptura de la línea de cuello.',en:'Two extremes at the same level and a neckline break.'},
+  keywords:'doble suelo doble techo double bottom top w m neckline cuello patron chartista',
+  candles:[[106.0,106.2,105.0,105.2],[105.2,105.4,104.0,104.2],[104.2,104.4,103.0,103.2],[103.2,104.2,103.1,104.0],[104.0,105.0,103.8,104.7],[104.7,104.8,103.9,104.1],[104.1,104.2,103.1,103.3],[103.3,104.1,103.2,103.9],[103.9,104.8,103.8,104.6],[104.6,105.6,104.5,105.4],[105.4,105.8,105.0,105.2],[105.2,105.4,104.8,105.1]],
+  vars:{low:103.0,neck:105.0,tgt:107.0,entry:105.2,sl:104.3,tp:107.0},
+  scenarios:{
+    react:{name:{es:'Objetivo',en:'Target'},candles:[[105.1,106.0,105.0,105.9],[105.9,106.8,105.7,106.6],[106.6,107.3,106.4,107.1],[107.1,107.4,106.7,107.2]],
+      elements:[{type:'trade',from:12,at:12.6},{type:'label',candle:14,price:107.3,pos:'above',at:15,text:'tphit',color:'#22C55E'}]},
+    invalid:{name:{es:'Fallo',en:'Failure'},candles:[[105.1,105.2,104.2,104.4],[104.4,104.5,103.4,103.6],[103.6,103.8,102.6,102.8],[102.8,103.1,102.2,102.5]],
+      elements:[{type:'label',candle:14,price:102.6,pos:'below',at:15,text:'fail',color:'#EF4444'}]}},
+  phases:[
+    {id:'first',name:{es:'Primer extremo',en:'First extreme'},from:0,to:5,hold:1.2,text:{es:'<b>Primer {lowW}.</b> El precio llega a {low} y rebota hasta {neck}.',en:'<b>First {lowW}.</b> Price reaches {low} and bounces to {neck}.'}},
+    {id:'second',name:{es:'Segundo extremo',en:'Second extreme'},from:5,to:8,hold:1.6,text:{es:'<b>Segundo {lowW}.</b> Vuelve al mismo nivel pero no consigue ir más allá: los {sideW} pierden fuerza. Se dibuja la <b>línea de cuello</b> en {neck}.',en:'<b>Second {lowW}.</b> It returns to the same level but cannot go beyond it: {sideW} are losing strength. The <b>neckline</b> is drawn at {neck}.'}},
+    {id:'confirm',name:{es:'Confirmación',en:'Confirmation'},from:8,to:10,hold:3.2,quiz:true,text:{es:'<b>Confirmación.</b> Una vela <b>cierra</b> {cross} la línea de cuello: el <b>{pat}</b> queda confirmado. Objetivo clásico: la altura del patrón proyectada desde la ruptura ({tgt}).',en:'<b>Confirmation.</b> A candle <b>closes</b> {cross} the neckline: the <b>{pat}</b> is confirmed. Classic target: the pattern height projected from the break ({tgt}).'}},
+    {id:'retest',name:{es:'Retesteo',en:'Retest'},from:10,to:12,hold:1.2,text:{es:'<b>Retesteo.</b> El precio vuelve a la línea de cuello, que ahora debería actuar como {role}.',en:'<b>Retest.</b> Price returns to the neckline, which should now act as {role}.'}},
+    {id:'resolution',name:{es:'Resolución',en:'Resolution'},from:12,to:16,hold:3,text:{
+      react:{es:'<b>Resolución · objetivo.</b> El cuello aguanta y el precio alcanza la proyección ({tgt}). Ejemplo: entrada en el retesteo ({entry}), stop al otro lado del cuello ({sl}), objetivo {tp}: riesgo-beneficio {rr}.',en:'<b>Resolution · target.</b> The neckline holds and price reaches the projection ({tgt}). Example: entry on the retest ({entry}), stop beyond the neckline ({sl}), target {tp}: risk-reward {rr}.'},
+      invalid:{es:'<b>Resolución · fallo.</b> El precio vuelve a cerrar al otro lado del cuello y supera los dos {lowsW}: el patrón falla.',en:'<b>Resolution · failure.</b> Price closes back beyond the neckline and goes past both {lowsW}: the pattern fails.'}}}
+  ],
+  elements:[
+    {type:'label',candle:2,price:103.0,pos:'below',at:3,text:'b1',color:'#9BA3AF'},
+    {type:'label',candle:6,price:103.1,pos:'below',at:7,text:'b2',color:'#9BA3AF'},
+    {type:'hline',price:103.0,from:2,to:6.6,at:7,color:'#9BA3AF',dash:true},
+    {type:'hline',price:105.0,from:4,at:8,color:'#F59E0B'},
+    {type:'label',candle:5.5,price:105.0,pos:'above',at:8,text:'neck',color:'#F59E0B'},
+    {type:'label',candle:9,price:104.5,pos:'below',at:10,text:'conf',color:'#22C55E',quiz:true},
+    {type:'arrow',from:[11.6,105.0],to:[11.6,106.9],at:10,label:'meas'},
+    {type:'hline',price:107.0,from:9,at:10,tone:'dir',dash:true,label:'tgtl',labelPos:'left'}],
+  quiz:{target:{candle:9}},
+  words:words({es:{bull:{lowW:'suelo',lowsW:'suelos',LowW:'Suelo',sideW:'vendedores',cross:'por encima de',pat:'doble suelo',role:'soporte'},bear:{lowW:'techo',lowsW:'techos',LowW:'Techo',sideW:'compradores',cross:'por debajo de',pat:'doble techo',role:'resistencia'},
+      labels:{b1:'{LowW} 1',b2:'{LowW} 2',neck:'Línea de cuello',conf:'Confirmación',meas:'Altura',tgtl:'Objetivo (altura)',tphit:'Objetivo alcanzado',fail:'Patrón fallido',q:'¿Qué vela confirma el patrón? Tócala.',qok:'¡Correcto! La que cierra al otro lado de la línea de cuello.',qko:'Casi. Lo confirma la vela que CIERRA al otro lado de la línea de cuello (te la marco).'}},
+    en:{bull:{lowW:'bottom',lowsW:'bottoms',LowW:'Bottom',sideW:'sellers',cross:'above',pat:'double bottom',role:'support'},bear:{lowW:'top',lowsW:'tops',LowW:'Top',sideW:'buyers',cross:'below',pat:'double top',role:'resistance'},
+      labels:{b1:'{LowW} 1',b2:'{LowW} 2',neck:'Neckline',conf:'Confirmation',meas:'Height',tgtl:'Target (height)',tphit:'Target reached',fail:'Pattern failed',q:'Which candle confirms the pattern? Tap it.',qok:'Correct! The one that closes beyond the neckline.',qko:'Close. It is confirmed by the candle that CLOSES beyond the neckline (highlighted).'}}}),
+  criteria:{es:['Dos {lowsW} aproximadamente al mismo nivel.','Una línea de cuello en el extremo entre ambos.','Confirmación solo con el <b>cierre</b> al otro lado del cuello: antes es solo un posible patrón.','Objetivo clásico = altura del patrón; se invalida si supera los dos {lowsW}.'],
+    en:['Two {lowsW} at roughly the same level.','A neckline at the extreme between them.','Confirmed only by a <b>close</b> beyond the neckline: before that it is just a possible pattern.','Classic target = pattern height; invalidated if price goes past both {lowsW}.'],
+    note:{es:'Es la versión chartista del barrido + cambio de estructura: a menudo el segundo extremo barre ligeramente el primero.',en:'It is the classic-charting version of a sweep + structure shift: the second extreme often slightly sweeps the first.'}}
 });
 
 const CATS={zones:{es:'Zonas de interés',en:'Points of interest'},structure:{es:'Estructura',en:'Structure'},liquidity:{es:'Liquidez',en:'Liquidity'},models:{es:'Modelos',en:'Models'}};
@@ -311,17 +543,17 @@ function drawScene(ctx,W,H,D,t,st){
   ctx.font='11px Inter,system-ui,sans-serif';ctx.textBaseline='middle';
   const s=niceStep((y1-y0)/5);for(let p=Math.ceil(y0/s)*s;p<=y1;p+=s){const y=Y(p);ctx.strokeStyle='#ffffff0a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillStyle='#6B7280';ctx.textAlign='left';ctx.fillText(fmtP(p),W-padR+8,y);}
   for(let i=0;i<N;i+=4){ctx.strokeStyle='#ffffff06';ctx.beginPath();ctx.moveTo(X(i),padT);ctx.lineTo(X(i),H-padB);ctx.stroke();}
-  const zl=[];
+  const zl=[],hl=[];
   D.els.filter(e=>e.type==='zone').forEach(e=>{const a=alpha(e);if(a<=0)return;
     const inv=e.invalidAt!=null&&t>=e.invalidAt;let col;
-    if(inv)col='239,68,68';else if(e.color){const h=e.color.replace('#','');col=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).join(',');}else col=D.variant==='bull'?'34,197,94':'239,83,80';
+    if(inv)col='239,68,68';else if(e.tone){col=(e.tone==='opp')===(D.variant==='bull')?'239,83,80':'34,197,94';}else if(e.color){const h=e.color.replace('#','');col=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).join(',');}else col=D.variant==='bull'?'34,197,94':'239,83,80';
     const x0=(e.candle!=null?X(e.candle):X(e.from))-step*.5,x1=e.to!=null?X(e.to):W-padR,ya=Y(e.top),yb=Y(e.bottom);
     ctx.globalAlpha=a;ctx.fillStyle=`rgba(${col},${inv?.07:.14})`;ctx.fillRect(x0,ya,x1-x0,yb-ya);
     ctx.strokeStyle=`rgba(${col},.75)`;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x0,ya);ctx.lineTo(x1,ya);ctx.moveTo(x0,yb);ctx.lineTo(x1,yb);ctx.stroke();
     if(e.id==='z'){ctx.strokeStyle=`rgba(${col},.35)`;ctx.setLineDash([2,4]);const ym=Y((e.top+e.bottom)/2);ctx.beginPath();ctx.moveTo(x0,ym);ctx.lineTo(x1,ym);ctx.stroke();}
     ctx.setLineDash([]);ctx.globalAlpha=1;
     const lx=e.labelAt!=null?X(e.labelAt):(x0+x1)/2;zl.push([inv?label(D,lang,'zinv'):label(D,lang,e.label),lx,D.variant==='bull'?yb-11:ya+11,`rgb(${col})`,inv,a]);});
-  D.els.filter(e=>e.type==='hline').forEach(e=>{const a=alpha(e);if(a<=0)return;ctx.globalAlpha=a;const y=Y(e.price);ctx.strokeStyle=e.color||'#9BA3AF';ctx.setLineDash(e.dash?[6,5]:[]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(e.from)-step*.4,y);ctx.lineTo(e.to!=null?X(e.to):W-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;});
+  D.els.filter(e=>e.type==='hline').forEach(e=>{const a=alpha(e);if(a<=0)return;ctx.globalAlpha=a;const y=Y(e.price),hc=e.tone?((e.tone==='opp')===(D.variant==='bull')?'#EF5350':'#22C55E'):(e.color||'#9BA3AF'),x1=e.to!=null?X(e.to):W-padR;ctx.strokeStyle=hc;ctx.setLineDash(e.dash?[6,5]:[]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(e.from)-step*.4,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);if(e.label)hl.push(e.labelPos==='left'?[label(D,lang,e.label),X(e.from)-step*.4+2,y,hc,a,'left']:[label(D,lang,e.label),x1-4,y,hc,a,'right']);ctx.globalAlpha=1;});
   D.els.filter(e=>e.type==='trade').forEach(e=>{const a=alpha(e);if(a<=0)return;ctx.globalAlpha=a;const x0=X(e.from)-step*.3,x1=W-padR,U=W_UI[lang]||W_UI.es;
     ctx.fillStyle='rgba(34,197,94,.06)';ctx.fillRect(x0,Y(Math.max(e.tp,e.entry)),x1-x0,Math.abs(Y(e.tp)-Y(e.entry)));ctx.fillStyle='rgba(239,68,68,.07)';ctx.fillRect(x0,Y(Math.max(e.sl,e.entry)),x1-x0,Math.abs(Y(e.sl)-Y(e.entry)));
     [[e.tp,'#22C55E',U.tp],[e.entry,'#60A5FA',U.entry],[e.sl,'#EF4444',U.sl]].forEach(([p,c,n])=>{const y=Y(p);ctx.strokeStyle=c;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();pill(n+' '+fmtP(p),x1-4,y,c,'right');});
@@ -329,8 +561,9 @@ function drawScene(ctx,W,H,D,t,st){
   vis.forEach((c,i)=>{const up=c.c>=c.o,col=up?'#26A69A':'#EF5350',x=X(i);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x,Y(c.h));ctx.lineTo(x,Y(c.l));ctx.stroke();
     const yt=Y(Math.max(c.o,c.c)),yb=Y(Math.min(c.o,c.c));ctx.fillStyle=col;ctx.fillRect(x-bw/2,yt,bw,Math.max(1.5,yb-yt));});
   zl.forEach(([tx,x,y,c,inv,a])=>{ctx.globalAlpha=a;pill(tx,x,y,c,'center',inv);ctx.globalAlpha=1;});
+  hl.forEach(([tx,x,y,c,a,al])=>{ctx.globalAlpha=a;pill(tx,x,y,c,al||'right');ctx.globalAlpha=1;});
   D.els.filter(e=>e.type==='outline').forEach(e=>{const a=alpha(e);if(a<=0||!vis[e.candle])return;ctx.globalAlpha=a;const c=D.candles[e.candle],x=X(e.candle);ctx.strokeStyle=e.color;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);rr(x-bw/2-5,Y(c.h)-5,bw+10,Y(c.l)-Y(c.h)+10,5);ctx.stroke();ctx.setLineDash([]);pill(label(D,lang,e.label),x,Y(D.variant==='bull'?c.h:c.l)+(D.variant==='bull'?-18:18),e.color,'center');ctx.globalAlpha=1;});
-  D.els.filter(e=>e.type==='arrow').forEach(e=>{const a=alpha(e);if(a<=0)return;ctx.globalAlpha=a;const ax=X(e.from[0]),ay=Y(e.from[1]),bx=X(e.to[0]),by=Y(e.to[1]);ctx.strokeStyle='#F0F2F5';ctx.fillStyle='#F0F2F5';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();const an=Math.atan2(by-ay,bx-ax);ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-9*Math.cos(an-.45),by-9*Math.sin(an-.45));ctx.lineTo(bx-9*Math.cos(an+.45),by-9*Math.sin(an+.45));ctx.fill();pill(label(D,lang,e.label),ax+2,ay+(by>ay?-12:12),'#F0F2F5','left');ctx.globalAlpha=1;});
+  D.els.filter(e=>e.type==='arrow').forEach(e=>{const a=alpha(e);if(a<=0)return;ctx.globalAlpha=a;const ax=X(e.from[0]),ay=Y(e.from[1]),bx=X(e.to[0]),by=Y(e.to[1]);ctx.strokeStyle='#F0F2F5';ctx.fillStyle='#F0F2F5';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();const an=Math.atan2(by-ay,bx-ax);ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-9*Math.cos(an-.45),by-9*Math.sin(an-.45));ctx.lineTo(bx-9*Math.cos(an+.45),by-9*Math.sin(an+.45));ctx.fill();if(e.label)pill(label(D,lang,e.label),ax+2,ay+(by>ay?-12:12),'#F0F2F5','left');ctx.globalAlpha=1;});
   D.els.filter(e=>e.type==='label').forEach(e=>{const a=alpha(e);if(a<=0)return;ctx.globalAlpha=a;pill(label(D,lang,e.text),X(e.candle),Y(e.price)+(e.pos==='above'?-13:13),e.color||'#9BA3AF','center');ctx.globalAlpha=1;});
   const lc=vis[vis.length-1];if(lc){const y=Y(lc.c),col=lc.c>=lc.o?'#26A69A':'#EF5350';ctx.fillStyle=col;rr(W-padR+2,y-9,padR-6,18,4);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(fmtP(lc.c),W-padR+8,y);ctx.strokeStyle=col+'88';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(X(vis.length-1),y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.setLineDash([]);}
   if(st.mark){const c=D.candles[st.mark.candle],x=X(st.mark.candle);ctx.strokeStyle=st.mark.ok?'#22C55E':'#F59E0B';ctx.lineWidth=2;rr(x-bw/2-6,Y(c.h)-6,bw+12,Y(c.l)-Y(c.h)+12,6);ctx.stroke();}
@@ -441,7 +674,7 @@ function mount(root,o){
   const bar=$('.tdm-bar');let drag=false;const scrub=e=>{const r=bar.getBoundingClientRect();S.pos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*D.TOTAL;S.playing=false;if(S.qs==='ask'){S.qs=null;q.className='tdm-q';}kick();};
   bar.addEventListener('pointerdown',e=>{drag=true;bar.setPointerCapture(e.pointerId);scrub(e);});bar.addEventListener('pointermove',e=>{if(drag)scrub(e);});bar.addEventListener('pointerup',()=>drag=false);
   cv.addEventListener('click',e=>{if(S.qs!=='ask'||!M.quiz)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;S.st.click=[x,y];
-    const idx=Math.round((x-S.X(0))/S.step),ok=idx===M.quiz.target.candle;S.qs=ok?'hit':'miss';S.st.mark={candle:M.quiz.target.candle,ok};q.className='tdm-q on '+(ok?'ok':'ko');q.textContent=label(D,S.lang,ok?'qok':'qko');el.classList.remove('quiz');
+    const idx=Math.round((x-S.X(0))/S.step),ok=idx===M.quiz.target.candle||(M.quiz.any||[]).includes(idx);S.qs=ok?'hit':'miss';S.st.mark={candle:M.quiz.target.candle,ok};q.className='tdm-q on '+(ok?'ok':'ko');q.textContent=label(D,S.lang,ok?'qok':'qko');el.classList.remove('quiz');
     setTimeout(()=>{S.qs='done';S.st.click=null;S.st.mark=null;q.className='tdm-q';kick();},2600);});
   const onFs=()=>{cv.style.height=document.fullscreenElement===el?Math.max(300,window.innerHeight-290)+'px':'';setTimeout(()=>{resize();kick();},60);};
   document.addEventListener('fullscreenchange',onFs);
@@ -454,7 +687,7 @@ function mount(root,o){
   return api;
 }
 function thumb(canvas,id,o){o=o||{};const M=latest(id);if(!M)return;const D=compile(M,o.variant||'bull','react');const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),W=r.width||300,H=r.height||150;canvas.width=W*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
-  const t=M.phases.find(p=>p.quiz)?M.phases.find(p=>p.quiz).to+0.01:D.N*0.7;drawScene(ctx,W,H,D,Math.min(D.N,t+2),{ann:true,lang:o.lang||'es',snap:true});}
+  const qp=M.phases.find(p=>p.quiz),t=M.thumbAt!=null?M.thumbAt:qp?qp.to+2:M.phases[M.phases.length-1].from;drawScene(ctx,W,H,D,Math.min(D.N,t),{ann:true,lang:o.lang||'es',snap:true});}
 function list(lang){lang=lang==='en'?'en':'es';return Object.keys(REG).map(id=>{const m=latest(id);return{id,version:m.version,abbr:m.abbr,name:m.name[lang],desc:m.desc[lang],category:m.category,categoryName:CATS[m.category][lang],keywords:(m.keywords+' '+m.abbr+' '+m.name.es+' '+m.name.en).toLowerCase()};});}
 window.TDModels={register,list,get:(id,v)=>(v&&REG[id]&&REG[id][v])||latest(id),mount,thumb,_compile:compile,_tokens:tokens,_label:label,_phaseText:phaseText,CATS};
 })();
