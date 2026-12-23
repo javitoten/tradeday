@@ -5142,6 +5142,7 @@ function initLandingFX(){
             <tr><td>Métricas avanzadas</td><td><i class="ti ti-minus pp-cross"></i></td><td><i class="ti ti-check pp-check"></i></td></tr>
             <tr><td>Índice de Disciplina</td><td><i class="ti ti-minus pp-cross"></i></td><td><i class="ti ti-check pp-check"></i></td></tr>
             <tr class="bt-launch"><td>Backtesting con velas reales</td><td>1 semana</td><td><i class="ti ti-infinity pp-check"></i></td></tr>
+            <tr><td>Estudio: biblioteca y modelos animados</td><td>1 estudio</td><td><i class="ti ti-infinity pp-check"></i></td></tr>
             <tr><td>Eliminar operaciones y entradas</td><td><i class="ti ti-minus pp-cross"></i></td><td><i class="ti ti-check pp-check"></i></td></tr>
             <tr><td>Futuras funciones Premium</td><td><i class="ti ti-minus pp-cross"></i></td><td><i class="ti ti-check pp-check"></i></td></tr>
           </tbody>
@@ -15327,6 +15328,8 @@ var I18N_EN = {
   'Estadísticas rápidas':'Quick stats',
   'Estructura':'Structure',
   'Estudio':'Study',
+  'Estudio: biblioteca y modelos animados':'Study: library and animated models',
+  '1 estudio':'1 study',
   'Invita y gana':'Invite & earn',
   'Euforia':'Euphoria',
   'Euforia tras ganar':'Euphoria after a win',
@@ -16585,10 +16588,10 @@ async function refShare(via){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(show,1200));else setTimeout(show,1200);
 })();
 
-/* ══ ESTUDIO (20-dic-2026) ══ Biblioteca de estudios + editor por bloques + modelos animados (solo Premium).
+/* ══ ESTUDIO (20-dic-2026) ══ Biblioteca de estudios + editor por bloques + modelos animados. Free limitado (23-dic-2026): 1 estudio + ejemplo, 10 imágenes, solo modelo Order Block (límites en estudio.js; el de estudios también en BD, trigger td_studies_limit).
    El código vive en /estudio.css, /estudio-motor.js y /estudio.js (fuente en 3_ESTUDIO_DEV/) y se carga al entrar.
    Tablas studies / study_folders; imágenes en trade-images/<uid>/study/. */
-const STUDY_V='20261220a';let _tdStudyApp=null,_tdStudyLoading=null;
+const STUDY_V='20261223a';let _tdStudyApp=null,_tdStudyLoading=null;
 function tdLoadStudy(){
   if(window.TDStudy&&window.TDModels)return Promise.resolve();
   if(_tdStudyLoading)return _tdStudyLoading;
@@ -16607,7 +16610,7 @@ async function openStudyView(){
   _tdStudyApp=TDStudy.mount(root,{
     store:TDStudy.supabaseStore(sb,currentUser,SUPABASE_URL),lang,premium:isPremiumUser(),
     scroller:document.getElementById('main-content'),
-    onUpgrade:()=>{try{if(window.posthog)posthog.capture('study_upgrade_click');}catch(_){}openPricingModal();},
+    onUpgrade:(kind)=>{openPricingModal();}, // el evento study_upgrade_click lo envía Estudio (con el motivo)
     track:(e,p)=>{try{if(window.posthog)posthog.capture(e,p);}catch(_){}}
   });
   try{if(window.posthog)posthog.capture('study_open',{premium:isPremiumUser()});}catch(_){}

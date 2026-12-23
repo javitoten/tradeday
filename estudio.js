@@ -41,7 +41,7 @@ const I={
   t1:'Ponle un nombre a tu estudio',t1d:'Por ejemplo: «Barrido de liquidez en Londres».',t2:'Escribe tu primera anotación',t2d:'Escribe directamente. Pulsa «/» para ver todos los bloques.',
   t3:'Añade una captura de tu gráfico',t3d:'Pégala con Cmd/Ctrl+V, arrástrala aquí o usa este botón.',t4:'Inserta un modelo animado',t4d:'Desde «＋» → Modelo animado. Puedes reproducirlo fase a fase.',
   t5:'Organiza tu estudio y programa un repaso',t5d:'Estado, carpeta, etiquetas y fecha de repaso. Todo es opcional.',
-  gateT:'Estudio es parte de TradeDay Premium',gateTx:'Crea tu propia biblioteca de trading: análisis, capturas, conclusiones y modelos animados de Order Block, FVG, BOS, CHOCH, barridos de liquidez y AMD.',gateBtn:'Ver Premium',
+  gateT:'Estudio es parte de TradeDay Premium',gateTx:'Crea tu propia biblioteca de trading: análisis, capturas, conclusiones y modelos animados de Order Block, FVG, BOS, CHOCH, barridos de liquidez y AMD.',gateBtn:'Ver Premium',planFree:'Plan Free',limStudies:'{0}/{1} estudio',limImages:'{0}/{1} imágenes',seePremium:'Premium: sin límites',limT:'Has llegado al límite del plan Free',limStudiesTx:'Con el plan Free puedes tener {0} estudio (además del ejemplo). Hazte Premium para crear todos los que quieras.',limImagesTx:'Con el plan Free puedes guardar {0} imágenes en Estudio. Hazte Premium para subir sin límite.',limModelsTx:'Con el plan Free puedes usar el modelo animado de Order Block. Hazte Premium para desbloquear FVG, BOS, CHOCH, barridos de liquidez y AMD.',notNow:'Ahora no',goPremium:'Ver Premium',lockedModel:'Premium',
   undo:'Deshacer',redo:'Rehacer',copyOf:'Copia de',due:'Repasar',today:'hoy',ago:'hace {0}',min:'{0} min',h:'{0} h',d:'{0} d'},
  en:{title:'Study',subtitle:'Your space to learn, analyse and improve.',newStudy:'New study',search:'Search titles and content…',
   all:'All studies',recent:'Recent',fav:'Favourites',review:'Due for review',archived:'Archived',trash:'Trash',folders:'Folders',tags:'Tags',newFolder:'New folder',
@@ -72,7 +72,7 @@ const I={
   t1:'Give your study a name',t1d:'For example: "London liquidity sweep".',t2:'Write your first note',t2d:'Just type. Press "/" to see all blocks.',
   t3:'Add a screenshot of your chart',t3d:'Paste it with Cmd/Ctrl+V, drop it here or use this button.',t4:'Insert an animated model',t4d:'From "＋" → Animated model. Play it phase by phase.',
   t5:'Organise your study and schedule a review',t5d:'Status, folder, tags and review date. All optional.',
-  gateT:'Study is part of TradeDay Premium',gateTx:'Build your own trading library: analyses, screenshots, conclusions and animated models of Order Blocks, FVGs, BOS, CHOCH, liquidity sweeps and AMD.',gateBtn:'See Premium',
+  gateT:'Study is part of TradeDay Premium',gateTx:'Build your own trading library: analyses, screenshots, conclusions and animated models of Order Blocks, FVGs, BOS, CHOCH, liquidity sweeps and AMD.',gateBtn:'See Premium',planFree:'Free plan',limStudies:'{0}/{1} study',limImages:'{0}/{1} images',seePremium:'Premium: no limits',limT:'You\'ve reached the Free plan limit',limStudiesTx:'On the Free plan you can have {0} study (plus the example). Go Premium to create as many as you want.',limImagesTx:'On the Free plan you can store {0} images in Study. Go Premium for unlimited uploads.',limModelsTx:'On the Free plan you can use the Order Block animated model. Go Premium to unlock FVG, BOS, CHOCH, liquidity sweeps and AMD.',notNow:'Not now',goPremium:'See Premium',lockedModel:'Premium',
   undo:'Undo',redo:'Redo',copyOf:'Copy of',due:'Review',today:'today',ago:'{0} ago',min:'{0} min',h:'{0} h',d:'{0} d'}
 };
 let LANG='es';
@@ -175,6 +175,7 @@ function localStore(){
     async uploadImage(file){const{main}=await prepImage(file);const key='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await idbOp('readwrite',st=>st.put(main,key));return{url:'idb:'+key};},
     async resolveImage(url){if(!/^idb:/.test(url))return url;if(urlCache.has(url))return urlCache.get(url);const b=await idbOp('readonly',st=>st.get(url.slice(4)));if(!b)return'';const u=URL.createObjectURL(b);urlCache.set(url,u);return u;},
     async removeImages(urls){for(const u of urls){if(/^idb:/.test(u))try{await idbOp('readwrite',st=>st.delete(u.slice(4)));}catch(_){}}},
+    async countImages(exclude){let n=0;load().studies.forEach(s=>{if(s.id===exclude)return;const urls=new Set();((s.doc&&s.doc.blocks)||[]).forEach(b=>{if(b&&b.type==='img')(b.items||[]).forEach(i=>{if(i&&i.url&&!/^data:/.test(i.url)){n++;urls.add(i.url);}});});if(s.cover&&s.cover.type==='image'&&s.cover.url&&!/^data:/.test(s.cover.url)&&!urls.has(s.cover.url))n++;});return n;},
     async copyImages(urls){const map={};for(const u of urls){if(!/^idb:/.test(u))continue;const b=await idbOp('readonly',st=>st.get(u.slice(4)));if(!b)continue;const key='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await idbOp('readwrite',st=>st.put(b,key));map[u]='idb:'+key;}return map;}
   };
 }
@@ -201,6 +202,7 @@ function supabaseStore(sb,user,SUPA_URL){
       const path=`${base}${mark}.${ext}`;const{error}=await st.upload(path,main,{contentType:main.type,cacheControl:'31536000'});if(error)throw error;return{url:pubBase+path};},
     async resolveImage(url,thumb){const p0=pathOf(url);if(!p0)return url;let p=p0;if(thumb){const m=/^(.*)_(m|mj)\.[a-z0-9]+$/i.exec(p0);if(m)p=`${m[1]}_t.${m[2]==='m'?'webp':'jpg'}`;}
       const c=sig.get(p);if(c&&c.exp>Date.now())return c.u;const{data,error}=await sb.storage.from(B).createSignedUrl(p,604800);if(error||!data){if(thumb)return this.resolveImage(url,false);return'';}sig.set(p,{u:data.signedUrl,exp:Date.now()+6*86400000});return data.signedUrl;},
+    async countImages(exclude){const{data,error}=await sb.rpc('td_study_image_count',exclude?{p_exclude:exclude}:{});if(error)throw error;return data||0;},
     async copyImages(urls){const st=sb.storage.from(B),map={};for(const u of urls){const p=pathOf(u);if(!p||!p.startsWith(user.id+'/study/'))continue;const m=/^(.*)_(m|mj)\.([a-z0-9]+)$/i.exec(p);
         const base=`${user.id}/study/${Date.now()}_${Math.random().toString(36).slice(2,8)}`;const np=m?`${base}_${m[2]}.${m[3]}`:`${base}.${(p.split('.').pop()||'webp')}`;
         const{error}=await st.copy(p,np);if(error)throw error;if(m){const te=m[2]==='m'?'webp':'jpg';await st.copy(`${m[1]}_t.${te}`,`${base}_t.${te}`).catch(()=>{});}map[u]=pubBase+np;}return map;},
@@ -225,7 +227,8 @@ const ssSet=(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setI
 function mount(root,opts){
   if(ST)destroy();
   LANG=opts.lang==='en'?'en':'es';
-  ST={root,opts,store:opts.store,studies:[],folders:[],view:'all',folder:null,tags:new Set(),q:'',cat:'',status:'',sort:'edited',layout:lsGet('td_study_layout')||'grid',cur:null,players:new Map(),listeners:[]};
+  const LIM=Object.assign({studies:1,images:10,models:['order-block']},opts.limits||{});
+  ST={lim:opts.premium?null:LIM,root,opts,store:opts.store,studies:[],folders:[],view:'all',folder:null,tags:new Set(),q:'',cat:'',status:'',sort:'edited',layout:lsGet('td_study_layout')||'grid',cur:null,players:new Map(),listeners:[]};
   root.classList.add('st-app');
   on(document,'selectionchange',onSelChange);
   on(window,'online',()=>{if(ST.cur&&ST.cur.dirty)save();});
@@ -233,12 +236,12 @@ function mount(root,opts){
   on(window,'beforeunload',()=>{if(ST.cur&&ST.cur.dirty)writeDraft();});
   on(document,'keydown',onGlobalKey,true);
   {let sT;on(SCR()||window,'scroll',()=>{if(!ST||!ST.cur)return;clearTimeout(sT);sT=setTimeout(()=>ssSet('td_study_scroll',String(scrollYNow())),200);},{passive:true});}
-  if(!opts.premium){renderGate();return api;}
+  if(opts.gate){renderGate();return api;}
   loadAll().then(()=>{const last=ssGet(OPEN);if(last&&ST.studies.find(s=>s.id===last&&!s.deleted_at))openStudy(last,true);else renderLibrary();maybeWelcome();})
     .catch(e=>{console.error('[estudio]',e);root.innerHTML='<div class="st-empty" style="margin:40px">'+esc(t('saveErr'))+'</div>';});
   return api;
 }
-const api={setLang(l){LANG=l==='en'?'en':'es';if(!ST)return;if(!ST.opts.premium)return renderGate();if(ST.cur)renderEditor(true);else renderLibrary();ST.players.forEach(p=>p.setLang(LANG));},destroy,openStudy:id=>openStudy(id),newStudy:()=>newStudy(),startTour:()=>showWelcome(true)};
+const api={setLang(l){LANG=l==='en'?'en':'es';if(!ST)return;if(ST.opts.gate)return renderGate();if(ST.cur)renderEditor(true);else renderLibrary();ST.players.forEach(p=>p.setLang(LANG));},destroy,openStudy:id=>openStudy(id),newStudy:()=>newStudy(),startTour:()=>showWelcome(true)};
 function on(target,ev,fn,cap){target.addEventListener(ev,fn,cap);ST.listeners.push([target,ev,fn,cap]);}
 function destroy(){if(!ST)return;if(ST.cur&&ST.cur.dirty){writeDraft();save();}else cleanupImages(ST.cur);ST.listeners.forEach(([t2,e,f,c])=>t2.removeEventListener(e,f,c));destroyPlayers();closePop();hideFbar();ST.root.innerHTML='';ST.root.classList.remove('st-app');ST=null;}
 function destroyPlayers(){if(!ST)return;ST.players.forEach(p=>{try{p.destroy();}catch(_){}});ST.players.clear();}
@@ -297,7 +300,7 @@ function renderLibrary(){
     <aside class="st-nav">${nav}<div class="t">${esc(t('folders'))}<button data-a="newf" title="${esc(t('newFolder'))}">＋</button></div>${folders||''}
       ${allTags.length?`<div class="t">${esc(t('tags'))}</div><div class="st-tags">${allTags.map(x=>`<span class="st-tag ${ST.tags.has(x)?'on':''}" data-tag="${esc(x)}">${esc(x)}</span>`).join('')}</div>`:''}</aside>
     <main class="st-main">
-      <div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><p class="st-h1">${esc(t('title'))}</p><p class="st-sub">${esc(t('subtitle'))}</p></div><button class="st-ic" data-a="help" title="${esc(t('help'))}">?</button></div>
+      <div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><p class="st-h1">${esc(t('title'))}</p><p class="st-sub">${esc(t('subtitle'))}</p>${ST.lim?'<p class="st-plan" id="st-plan"></p>':''}</div><button class="st-ic" data-a="help" title="${esc(t('help'))}">?</button></div>
       <div class="st-bar"><div class="st-search">⌕<input data-a="q" placeholder="${esc(t('search'))}" value="${esc(ST.q)}"></div>
         <select class="st-sel" data-a="cat"><option value="">${esc(t('anyCat'))}</option>${Object.keys(CATS).map(k=>`<option value="${k}" ${ST.cat===k?'selected':''}>${esc(t('cat_'+k))}</option>`).join('')}</select>
         <select class="st-sel" data-a="status"><option value="">${esc(t('anyStatus'))}</option>${Object.keys(STATUS).map(k=>`<option value="${k}" ${ST.status===k?'selected':''}>${esc(t('st_'+k))}</option>`).join('')}</select>
@@ -307,7 +310,7 @@ function renderLibrary(){
       ${due.length&&ST.view!=='review'&&ST.view!=='trash'?`<div class="st-rev"><b>↻ ${esc(t('reviewToday'))}</b>${due.slice(0,4).map(s=>`<span class="chip" data-open="${s.id}">${esc(s.title||t('untitled'))}</span>`).join('')}<a style="margin-left:auto;color:var(--st-tx3);cursor:pointer" data-v="review">${esc(t('seeAll'))} →</a></div>`:''}
       ${L.length?`<div class="st-grid">${L.map(cardHTML).join('')}</div>`:`<div class="st-empty"><b>${esc(empty[0])}</b>${esc(empty[1])}${ST.view==='all'&&!live.length?`<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="st-btn pri" data-a="new">＋ ${esc(t('newStudy'))}</button><button class="st-btn" data-a="demo">${esc(t('wDemo'))}</button></div>`:''}</div>`}
     </main></div><div class="st-mbar"><button data-a="help">?</button><button data-v="review">↻</button><button class="pl" data-a="new">＋</button><button data-v="fav">★</button><button data-v="all">▤</button></div>`;
-  hydrateImgs(ST.root);
+  hydrateImgs(ST.root);planChip();
   const R=ST.root;
   R.onclick=async e=>{const el=e.target.closest('[data-v],[data-f],[data-a],[data-lay],[data-tag],[data-open],[data-menu],[data-fe],.st-card');if(!el)return;
     if(el.dataset.fe){e.stopPropagation();return folderMenu(el.dataset.fe,el);}
@@ -318,7 +321,7 @@ function renderLibrary(){
     if(el.dataset.tag){const g=el.dataset.tag;ST.tags.has(g)?ST.tags.delete(g):ST.tags.add(g);return renderLibrary();}
     if(el.dataset.open)return openStudy(el.dataset.open);
     const a=el.dataset.a;
-    if(a==='new')return newStudy();if(a==='demo')return createDemo();if(a==='help')return showWelcome(true);
+    if(a==='new')return newStudy();if(a==='demo')return createDemo();if(a==='help')return showWelcome(true);if(a==='up'){track('study_upgrade_click',{kind:'chip'});return ST.opts.onUpgrade&&ST.opts.onUpgrade('chip');}
     if(a==='newf'){const n=await promptBox(t('folderName'),'');if(n){const f=await ST.store.createFolder({name:n.slice(0,60),color:FOLDER_COLORS[ST.folders.length%FOLDER_COLORS.length],position:ST.folders.length});ST.folders.push(f);renderLibrary();}return;}
     if(a==='emptytrash'){if(await confirmBox(t('confirmEmptyTrash'))){for(const s of ST.studies.filter(x=>x.deleted_at)){await purgeStudy(s.id);}ST.studies=ST.studies.filter(x=>!x.deleted_at);renderLibrary();}return;}
     if(el.classList.contains('st-card')){const s=ST.studies.find(x=>x.id===el.dataset.id);if(s&&s.deleted_at)return cardMenu(s.id,el);openStudy(el.dataset.id);}
@@ -327,7 +330,7 @@ function renderLibrary(){
   ['cat','status','sort'].forEach(k=>{$(`[data-a="${k}"]`,R).onchange=e=>{ST[k]=e.target.value;renderLibrary();};});
 }
 async function cardMenu(id,anchor){const s=ST.studies.find(x=>x.id===id);if(!s)return;
-  const items=s.deleted_at?[{icon:'↺',label:t('restore'),fn:()=>patchStudy(id,{deleted_at:null},t('restored'))},{icon:'✕',label:t('deleteForever'),cls:'dang',fn:async()=>{if(await confirmBox(t('confirmForever'))){await purgeStudy(id);ST.studies=ST.studies.filter(x=>x.id!==id);renderLibrary();}}}]
+  const items=s.deleted_at?[{icon:'↺',label:t('restore'),fn:()=>{if(!s.is_demo&&!canCreateStudy())return;patchStudy(id,{deleted_at:null},t('restored'));}},{icon:'✕',label:t('deleteForever'),cls:'dang',fn:async()=>{if(await confirmBox(t('confirmForever'))){await purgeStudy(id);ST.studies=ST.studies.filter(x=>x.id!==id);renderLibrary();}}}]
    :[{icon:'↗',label:t('open'),fn:()=>openStudy(id)},{icon:'★',label:t('favorite'),fn:()=>patchStudy(id,{favorite:!s.favorite})},{icon:'⧉',label:t('duplicate'),fn:()=>duplicateStudy(id)},
      {icon:'⌂',label:s.archived_at?t('unarchive'):t('archive'),fn:()=>patchStudy(id,{archived_at:s.archived_at?null:new Date().toISOString()},s.archived_at?null:t('archivedOk'))},{icon:'🗑',label:t('toTrash'),cls:'dang',fn:()=>patchStudy(id,{deleted_at:new Date().toISOString()},t('deleted'))}];
   pop(anchor,items);}
@@ -336,17 +339,33 @@ async function folderMenu(id,anchor){const f=ST.folders.find(x=>x.id===id);if(!f
     {group:''},...FOLDER_COLORS.map(c=>({icon:`<span class="st-dot" style="background:${c}"></span>`,label:c===f.color?'✓':'',fn:async()=>{await ST.store.updateFolder(id,{color:c});f.color=c;renderLibrary();}})),
     {icon:'✕',label:t('deleteFolder'),cls:'dang',fn:async()=>{if(await confirmBox(t('confirmFolder'))){await ST.store.deleteFolder(id);ST.folders=ST.folders.filter(x=>x.id!==id);ST.studies.forEach(s=>{if(s.folder_id===id)s.folder_id=null;});if(ST.folder===id){ST.view='all';ST.folder=null;}renderLibrary();}}}]);}
 async function patchStudy(id,patch,msg){const s=ST.studies.find(x=>x.id===id);if(!s)return;const r=await ST.store.updateStudy(id,patch,ST.cur&&ST.cur.row.id===id?ST.cur.rev:null);if(r.ok){Object.assign(s,patch,{rev:r.rev,updated_at:r.row?r.row.updated_at:new Date().toISOString()});if(ST.cur&&ST.cur.row.id===id){Object.assign(ST.cur.row,patch);ST.cur.rev=r.rev;}}
-  if(msg)toast(msg,patch.deleted_at?t('restore'):null,patch.deleted_at?()=>patchStudy(id,{deleted_at:null},t('restored')):null);if(!ST.cur)renderLibrary();}
+  if(!r.ok&&isLimitErr(r.error)){upsell('studies');if(!ST.cur)renderLibrary();return;}
+  if(msg)toast(msg,patch.deleted_at?t('restore'):null,patch.deleted_at?()=>{if(!s.is_demo&&!canCreateStudy())return;patchStudy(id,{deleted_at:null},t('restored'));}:null);if(!ST.cur)renderLibrary();}
 async function newStudy(){
+  if(!canCreateStudy())return false;
   const folder_id=ST.view==='folder'?ST.folder:null;
-  const row=await ST.store.createStudy({title:'',doc:{schema:1,blocks:[{id:bid(),type:'p',html:''}]},folder_id,status:'pending',tags:[...ST.tags]});
-  ST.studies.push(metaOf(row));track('study_created');await openStudy(row.id,false,true);
+  let row;try{row=await ST.store.createStudy({title:'',doc:{schema:1,blocks:[{id:bid(),type:'p',html:''}]},folder_id,status:'pending',tags:[...ST.tags]});}catch(e){if(isLimitErr(e)){upsell('studies');return false;}toast(t('saveErr'));return false;}
+  ST.studies.push(metaOf(row));track('study_created');await openStudy(row.id,false,true);return true;
 }
-async function duplicateStudy(id){const full=await ST.store.getStudy(id);if(!full)return;let doc=full.doc,cover=full.cover;
-  const urls=[...imgUrlsOf(doc&&doc.blocks,cover)];if(urls.length&&ST.store.copyImages){let map={};try{map=await ST.store.copyImages(urls);}catch(e){console.warn(e);toast(t('saveErr'));return;}
+async function duplicateStudy(id){if(!canCreateStudy())return;const full=await ST.store.getStudy(id);if(!full)return;let doc=full.doc,cover=full.cover;
+  const urls=[...imgUrlsOf(doc&&doc.blocks,cover)];if(ST.lim&&urls.length&&(await imagesUsed(null))+urls.length>ST.lim.images){upsell('images');return;}let copied=false;
+  if(urls.length&&ST.store.copyImages){let map={};try{map=await ST.store.copyImages(urls);copied=true;}catch(e){console.warn(e);toast(t('saveErr'));return;}
     doc=JSON.parse(JSON.stringify(doc||{schema:1,blocks:[]}));(doc.blocks||[]).forEach(b=>{if(b.type==='img')b.items.forEach(i=>{if(map[i.url])i.url=map[i.url];});});if(cover&&map[cover.url])cover=Object.assign({},cover,{url:map[cover.url]});}
-  const row=await ST.store.createStudy({title:(t('copyOf')+' '+(full.title||t('untitled'))).slice(0,300),doc,cover,category:full.category,tags:full.tags,folder_id:full.folder_id,status:full.status,search_text:full.search_text});ST.studies.push(metaOf(row));toast(t('duplicated'));if(!ST.cur)renderLibrary();}
+  let row;try{row=await ST.store.createStudy({title:(t('copyOf')+' '+(full.title||t('untitled'))).slice(0,300),doc,cover,category:full.category,tags:full.tags,folder_id:full.folder_id,status:full.status,search_text:full.search_text});}catch(e){if(copied&&ST.store.removeImages)ST.store.removeImages([...imgUrlsOf(doc.blocks,cover)]).catch(()=>{});if(isLimitErr(e)){upsell('studies');return;}toast(t('saveErr'));return;}ST.studies.push(metaOf(row));toast(t('duplicated'));if(!ST.cur)renderLibrary();}
 const metaOf=r=>{const o=Object.assign({},r);delete o.doc;return o;};
+/* ── Plan Free: límites (Premium = ST.lim null) ── */
+const ownCount=()=>ST.studies.filter(s=>!s.is_demo&&!s.deleted_at).length;
+function canCreateStudy(){if(!ST.lim)return true;if(ownCount()>=ST.lim.studies){upsell('studies');return false;}return true;}
+function modelAllowed(id){return !ST.lim||ST.lim.models.includes(id);}
+function isLimitErr(e){return /td_study_limit/.test(String((e&&(e.message||e.details))||e||''));}
+function upsell(kind){track('study_limit_hit',{kind});const d=document.createElement('div');d.className='st-conf';d.setAttribute('data-no-i18n','');
+  const tx=kind==='images'?t('limImagesTx',ST.lim.images):kind==='models'?t('limModelsTx'):t('limStudiesTx',ST.lim.studies);
+  d.innerHTML=`<div class="box st-up"><div class="st-up-ic">♛</div><b>${esc(t('limT'))}</b><p>${esc(tx)}</p><div class="acts"><button class="st-btn" data-a="0">${esc(t('notNow'))}</button><button class="st-btn pri" data-a="1">${esc(t('goPremium'))}</button></div></div>`;
+  d.onclick=e=>{const b=e.target.closest('[data-a]');if(b||e.target===d){d.remove();if(b&&b.dataset.a==='1'){track('study_upgrade_click',{kind});ST.opts.onUpgrade&&ST.opts.onUpgrade(kind);}}};document.body.appendChild(d);}
+async function imagesUsed(excludeId){try{return await ST.store.countImages(excludeId);}catch(e){console.warn('[estudio] contar imágenes',e);return 0;}}
+function curImageCount(C){const urls=new Set();let n=0;C.blocks.forEach(b=>{if(b.type==='img')b.items.forEach(i=>{if(i.url&&/^data:/.test(i.url))return;n++;if(i.url)urls.add(i.url);});});if(C.row.cover&&C.row.cover.type!=='auto'&&C.row.cover.url&&!urls.has(C.row.cover.url)&&!/^data:/.test(C.row.cover.url))n++;return n;}
+async function planChip(){const el=$('#st-plan',ST.root);if(!el||!ST.lim)return;const used=await imagesUsed(null);if(!el.isConnected)return;
+  el.innerHTML=`<b>${esc(t('planFree'))}</b> · ${esc(t('limStudies',Math.min(ownCount(),99),ST.lim.studies))} · ${esc(t('limImages',used,ST.lim.images))} · <a data-a="up">${esc(t('seePremium'))} →</a>`;}
 /* Imágenes propias del estudio (las data: del ejemplo no cuentan) */
 function imgUrlsOf(blocks,cover){const u=new Set();(blocks||[]).forEach(b=>{if(b&&b.type==='img')(b.items||[]).forEach(i=>{if(i&&i.url&&!/^data:/.test(i.url))u.add(i.url);});});if(cover&&cover.url&&!/^data:/.test(cover.url))u.add(cover.url);return u;}
 async function purgeStudy(id){let full=null;try{full=await ST.store.getStudy(id);}catch(_){}await ST.store.deleteStudy(id);
@@ -627,6 +646,7 @@ function syncTx(tx){const w=tx.closest('.st-blk');const b=ST.cur.blocks.find(x=>
 function pickImages(afterId,intoId,replaceId){ST._pickAfter=afterId;ST._pickInto=intoId||null;ST._pickReplace=replaceId||null;const f=$('#st-file',ST.root);f&&f.click();}
 async function addImages(files,afterId,intoId){
   const C=ST.cur;const ok=[];for(const f of files){if(!/^image\/(png|jpe?g|webp|gif)$/i.test(f.type)){toast(t('notImage'));continue;}if(f.size>15*1024*1024){toast(t('tooBig'));continue;}ok.push(f);}if(!ok.length)return;
+  if(ST.lim){const used=(await imagesUsed(C.row.id))+curImageCount(C);const left=ST.lim.images-used;if(left<=0){ST._coverPick=false;ST._pickReplace=null;upsell('images');return;}if(ok.length>left){ok.splice(left);toast(t('limImagesTx',ST.lim.images));}}
   if(ST._coverPick){ST._coverPick=false;try{const{url}=await ST.store.uploadImage(ok[0]);C.known&&C.known.add(url);C.row.cover={type:'image',url};markDirty();renderEditor(true);}catch(e){toast(t('uploadErr'));}return;}
   let b=intoId&&C.blocks.find(x=>x.id===intoId&&x.type==='img');const rep=ST._pickReplace&&C.blocks.find(x=>x.id===ST._pickReplace);ST._pickReplace=null;
   const items=ok.map(f=>({url:'',cap:'',local:URL.createObjectURL(f),_f:f}));
@@ -650,12 +670,13 @@ function modelPicker(onPick){
   document.body.appendChild(d);const grid=$('.st-mlib',d),prev=$('.prev',d);let player=null;
   const close=()=>{player&&player.destroy();d.remove();};
   const render=()=>{const nq=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const L=list.filter(m=>(!cat||m.category===cat)&&(!nq||m.keywords.normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(nq)));
-    grid.innerHTML=L.length?L.map(m=>`<div class="st-mcard"><canvas data-th="${m.id}"></canvas><div class="in"><b>${esc(m.name)} <em>${esc(m.abbr)}</em></b><p>${esc(m.desc)}</p><div class="acts"><button class="st-btn sm" data-view="${m.id}">▶ ${esc(t('view'))}</button><button class="st-btn sm pri" data-ins="${m.id}">＋ ${esc(t('insert'))}</button></div></div></div>`).join(''):`<div class="st-empty">${esc(t('noResults'))}</div>`;
+    grid.innerHTML=L.length?L.map(m=>`<div class="st-mcard"><canvas data-th="${m.id}"></canvas><div class="in"><b>${esc(m.name)} <em>${esc(m.abbr)}</em></b><p>${esc(m.desc)}</p><div class="acts"><button class="st-btn sm" data-view="${m.id}">▶ ${esc(t('view'))}</button>${modelAllowed(m.id)?`<button class="st-btn sm pri" data-ins="${m.id}">＋ ${esc(t('insert'))}</button>`:`<button class="st-btn sm st-lock" data-lock="${m.id}">♛ ${esc(t('lockedModel'))}</button>`}</div></div></div>`).join(''):`<div class="st-empty">${esc(t('noResults'))}</div>`;
     requestAnimationFrame(()=>$$('canvas[data-th]',grid).forEach(c=>TDModels.thumb(c,c.dataset.th,{lang:LANG})));};
   render();$('input',d).oninput=e=>{q=e.target.value;render();};setTimeout(()=>$('input',d).focus(),30);
   d.onclick=e=>{if(e.target===d||e.target.closest('.x'))return close();const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;$$('.cats button',d).forEach(b=>b.classList.toggle('on',b===c));render();return;}
     const v=e.target.closest('[data-view]');if(v){player&&player.destroy();prev.style.marginTop='14px';player=TDModels.mount(prev,{model:v.dataset.view,lang:LANG});prev.scrollIntoView({behavior:'smooth',block:'nearest'});player.play();return;}
-    const ins=e.target.closest('[data-ins]');if(ins){const m=list.find(x=>x.id===ins.dataset.ins);close();onPick(m);}};
+    const lk=e.target.closest('[data-lock]');if(lk){close();upsell('models');return;}
+    const ins=e.target.closest('[data-ins]');if(ins){if(!modelAllowed(ins.dataset.ins)){close();upsell('models');return;}const m=list.find(x=>x.id===ins.dataset.ins);close();onPick(m);}};
   d.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 }
 
@@ -697,7 +718,9 @@ function demoSvg(){let s=9,r=()=>{s=(s*16807)%2147483647;return s/2147483647;},p
   {const lo=Math.min(...seq.map(q=>q[2])),hi=Math.max(...seq.map(q=>q[1]));Y=v=>325-(v-lo)/(hi-lo)*265;}
   seq.forEach(([o,h,l,c],i)=>{const x=20+i*15,col=c>=o?'#26A69A':'#EF5350';b+=`<line x1="${x+4.5}" x2="${x+4.5}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x}" y="${Y(Math.max(o,c))}" width="9" height="${Math.max(2,Math.abs(Y(o)-Y(c)))}" fill="${col}"/>`;});
   const ob=seq[14];return'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#0B0D12"/><rect x="${20+14*15-3}" y="${Y(ob[1])}" width="420" height="${Y(ob[2])-Y(ob[1])}" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".6" stroke-dasharray="5 4"/>${b}<text x="16" y="26" fill="#9BA3AF" font-family="Arial" font-size="14">NAS100 · 15m · ejemplo</text><text x="${20+14*15+6}" y="${Y(ob[2])+16}" fill="#22C55E" font-family="Arial" font-size="13" font-weight="bold">OB</text></svg>`);}
-async function createDemo(){const es=LANG!=='en';const P=h=>({id:bid(),type:'p',html:h});
+async function createDemo(){
+  const ex=ST.studies.find(s=>s.is_demo);if(ex){if(ex.deleted_at)await patchStudy(ex.id,{deleted_at:null});return openStudy(ex.id);}
+  const es=LANG!=='en';const P=h=>({id:bid(),type:'p',html:h});
   const blocks=[{id:bid(),type:'call',style:'note',html:es?'Este es un <b>estudio de ejemplo</b> para que veas lo que puedes hacer. Edítalo, cópialo o elimínalo cuando quieras.':'This is an <b>example study</b> to show what you can do. Edit, copy or delete it whenever you like.'},
     P(es?'Un <b>Order Block</b> es la última vela contraria antes de un impulso que rompe estructura. Lo estudio para entrar en retrocesos con un stop pequeño.':'An <b>Order Block</b> is the last opposite candle before an impulse that breaks structure. I study it to enter pullbacks with a tight stop.'),
     {id:bid(),type:'h2',html:es?'Cómo se forma':'How it forms'},{id:bid(),type:'model',model:'order-block',version:1,variant:'bull',scenario:'react'},
@@ -707,7 +730,7 @@ async function createDemo(){const es=LANG!=='en';const P=h=>({id:bid(),type:'p',
     {id:bid(),type:'todo',done:true,html:es?'Hay ruptura de estructura con cierre':'There is a break of structure with a close'},{id:bid(),type:'todo',done:true,html:es?'La zona no se ha tocado todavía':'The zone has not been touched yet'},{id:bid(),type:'todo',done:false,html:es?'Confirmación en temporalidad menor':'Lower-timeframe confirmation'},
     P('')];
   const title=es?'Ejemplo · Order Block en NAS100':'Example · Order Block on NAS100';
-  const row=await ST.store.createStudy({title,doc:{schema:1,blocks},search_text:docSearchText(title,blocks),category:'technical',tags:[es?'Ejemplo':'Example','OB'],status:'studying',is_demo:true});
+  let row;try{row=await ST.store.createStudy({title,doc:{schema:1,blocks},search_text:docSearchText(title,blocks),category:'technical',tags:[es?'Ejemplo':'Example','OB'],status:'studying',is_demo:true});}catch(e){await loadAll().catch(()=>{});const d2=ST.studies.find(s=>s.is_demo&&!s.deleted_at);if(d2)return openStudy(d2.id);toast(t('saveErr'));return;}
   ST.studies.push(metaOf(row));track('demo_opened');openStudy(row.id);}
 
 /* ── tutorial interactivo (5 pasos) ── */
@@ -718,7 +741,7 @@ function showWelcome(force){if(!force&&lsGet(TOUR))return;$$('.st-welcome').forE
   document.body.appendChild(d);d.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;d.remove();const a=b.dataset.a;
     if(a==='s'){lsSet(TOUR,{done:true,skipped:true});track('tutorial_skip');return;}
     if(a==='d'){lsSet(TOUR,{done:true,demo:true});await createDemo();return;}
-    lsSet(TOUR,{step:0});track('tutorial_start');await newStudy();};}
+    lsSet(TOUR,{step:0});track('tutorial_start');if(!(await newStudy()))lsSet(TOUR,{done:true});};}
 function tourResume(){const tr=lsGet(TOUR);if(!tr||tr.done||tr.step==null)return;setTimeout(()=>showTip(tr.step),250);}
 let tipEl=null,glowEl=null;
 function clearTip(){if(tipEl){tipEl.remove();tipEl=null;}if(glowEl){glowEl.classList.remove('st-glow');glowEl=null;}}
